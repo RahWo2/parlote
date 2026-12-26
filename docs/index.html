@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Parlote : tes appels Discord deviennent des prompts</title>
-<meta name="description" content="Parlote écoute tes appels Discord sur ton PC, range les idées par thème et prépare les prompts pour Claude Code. Gratuit, pour Windows.">
+<meta name="description" content="Parlote écoute tes appels Discord sur ton PC, range les idées par thème et prépare les prompts pour Claude Code. Pour Windows, avec un abonnement Claude payant.">
 <meta property="og:title" content="Parlote">
 <meta property="og:description" content="Lancez des idées sur Discord, repars avec un prompt pour Claude Code.">
 <meta property="og:image" content="https://rahwo2.github.io/parlote/capture.png">
@@ -35,6 +35,8 @@ h1{font-size:clamp(42px,6.6vw,82px)}
 .gros{display:inline-block;padding:15px 24px;border-radius:12px;background:var(--fluo);color:var(--encre);font-weight:660;font-size:18px;text-decoration:none;transition:background .2s,transform .12s}
 .gros:hover{background:#fff}.gros:active{transform:scale(.98)}
 .haut small{display:block;margin-top:12px;font-size:15px;color:var(--doux)}
+
+.haut .besoin{margin:16px 0 0;padding:12px 16px;border-left:4px solid var(--fluo);background:var(--feuille);border-radius:0 10px 10px 0;font-size:16px;line-height:1.45;color:var(--clair)}
 
 /* démonstration */
 .demo{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.62fr) minmax(0,1.1fr);gap:0;background:var(--creux);border-radius:18px;overflow:hidden}
@@ -81,7 +83,8 @@ footer{padding-block:30px 40px;color:var(--doux);font-size:15px}footer p{margin:
     <div>
       <p>Parlote écoute tes appels Discord sur ton PC, range les idées par thème et prépare les prompts pour Claude Code.</p>
       <a class="gros" href="https://github.com/RahWo2/parlote/raw/main/telecharger/Parlote.exe">Télécharger pour Windows</a>
-      <small>Gratuit, 38 Mo. Windows 10 ou 11.</small>
+      <small>Appli gratuite, 38 Mo. Windows 10 ou 11.</small>
+      <p class="besoin"><b>Il faut un abonnement Claude payant</b>, Pro ou Max par exemple : c’est lui qui donne accès à Claude Code, qui trie les idées.</p>
     </div>
   </div>
   <section class="demo" aria-label="Exemple">
@@ -120,9 +123,10 @@ footer{padding-block:30px 40px;color:var(--doux);font-size:15px}footer p{margin:
   <div id="installer">
     <h2>Installer Parlote</h2>
     <ul>
+      <li><b>Un abonnement Claude payant est obligatoire pour le tri</b> (Pro, Max, Ultra, Team ou Enterprise). Il comprend Claude Code. Le compte Claude gratuit ne suffit pas : l’appli écrirait vos paroles, sans trier les idées.</li>
       <li>Télécharge <b>Parlote.exe</b> et ouvre-le. Il n’est pas signé : le navigateur et Windows peuvent t’avertir que le fichier est peu connu. Le code est ouvert si tu veux vérifier.</li>
       <li>Au premier lancement, l’appli télécharge le modèle de reconnaissance vocale Whisper (574 Mo).</li>
-      <li>Le tri utilise Claude Code, avec ton abonnement Claude. S’il manque, Parlote propose de l’installer.</li>
+      <li>Si Claude Code n’est pas sur ton PC, Parlote propose de l’installer et de te connecter à ton compte.</li>
       <li>Une carte graphique récente est conseillée. Sans elle, le texte arrive avec du retard.</li>
     </ul>
     <a class="gros" href="https://github.com/RahWo2/parlote/raw/main/telecharger/Parlote.exe">Télécharger pour Windows</a>
