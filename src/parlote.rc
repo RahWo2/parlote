@@ -1,0 +1,15 @@
+#include <windows.h>
+1 ICON "parlote.ico"
+1 24 "parlote.manifest"
+1 VERSIONINFO
+FILEVERSION 1,0,0,0
+PRODUCTVERSION 1,0,0,0
+BEGIN
+ BLOCK "StringFileInfo" BEGIN BLOCK "040C04B0" BEGIN
+  VALUE "FileDescription", "Parlote"
+  VALUE "ProductName", "Parlote"
+  VALUE "FileVersion", "1.0"
+  VALUE "OriginalFilename", "Parlote.exe"
+ END END
+ BLOCK "VarFileInfo" BEGIN VALUE "Translation", 0x40C, 1200 END
+END

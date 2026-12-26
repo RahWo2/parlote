@@ -1,0 +1,7 @@
+obj/
+wcpp/
+b_vk/
+vkwin/
+src/page.html
+*.o
+/Parlote.exe
