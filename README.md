@@ -4,7 +4,9 @@
 
 Parlote est une appli Windows qui écoute tes appels Discord, range les idées par thème et prépare les prompts à coller dans Claude Code.
 
-> **Il faut un abonnement Claude payant** (Pro ou Max, par exemple). C'est lui qui donne accès à Claude Code, qui trie les idées. Le compte Claude gratuit ne suffit pas.
+> **Avec un abonnement Claude payant** (Pro ou Max, par exemple), le tri est automatique : il passe par Claude Code, qui est réservé aux abonnés.
+>
+> **Avec un compte Claude gratuit**, le tri se fait en deux copier-coller avec claude.ai, pour environ une heure de conversation.
 
 [Voir la page de Parlote](https://rahwo2.github.io/parlote/) ou [télécharger Parlote.exe](https://github.com/RahWo2/parlote/raw/main/telecharger/Parlote.exe) (38 Mo)
 
@@ -22,7 +24,16 @@ Parlote est une appli Windows qui écoute tes appels Discord, range les idées p
 
 1. Télécharge `Parlote.exe` et ouvre-le. Il n'est pas signé : ton navigateur et Windows peuvent t'avertir que le fichier est peu connu.
 2. Au premier lancement, l'appli télécharge le modèle vocal Whisper (574 Mo) depuis Hugging Face.
-3. Le tri utilise [Claude Code](https://code.claude.com/docs/en/overview) et consomme ton [abonnement Claude payant](https://claude.com/pricing). Si Claude Code manque, Parlote propose de l'installer.
+3. Au premier tri, si Claude Code n'est pas sur ton PC, Parlote te demande si tu as un abonnement ou un compte gratuit. Tu peux changer dans les réglages.
+
+| | Abonnement Claude payant | Compte Claude gratuit |
+|---|---|---|
+| Tri des idées | Automatique, avec [Claude Code](https://code.claude.com/docs/en/overview) | Deux copier-coller avec [claude.ai](https://claude.ai) |
+| À installer en plus | Claude Code (Parlote le propose) | Rien |
+| Durée d'un enregistrement | Selon ton [abonnement](https://claude.com/pricing) | Environ une heure au maximum |
+| Où coller le prompt | Claude Code | claude.ai |
+
+L'heure de conversation est une estimation : Anthropic ne publie pas de limite fixe pour les comptes gratuits, et elle varie.
 
 Il faut Windows 10 ou 11 en 64 bits. Une carte graphique récente est conseillée : sans elle, le texte arrive avec du retard.
 

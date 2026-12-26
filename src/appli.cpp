@@ -59,7 +59,7 @@ struct Conv { std::string id,titre; int64_t debut=0,fin=0; std::vector<Ligne> l;
 static json jl(const Ligne& x){ return {{"id",x.id},{"t",x.t},{"ms",x.ms},{"qui",x.qui},{"langue",x.langue},{"texte",x.texte},{"garde",x.garde}}; }
 static json jc(const Conv& c,bool tout){ json r={{"id",c.id},{"titre",c.titre},{"debut",c.debut},{"fin",c.fin},{"nb",c.l.size()}}; if(tout){ r["tri"]=c.tri; r["lignes"]=json::array(); for(auto&x:c.l) r["lignes"].push_back(jl(x)); } return r; }
 static std::recursive_mutex g_m; static std::map<std::string,Conv> g_convs; static std::string g_active; static int64_t g_marque=0;
-static json g_reg={{"source","discord"},{"micro",""},{"langue","auto"},{"vocabulaire","Claude Code, prompt, GitHub, Supabase, Ambumaps, interface, bug, API, front-end, back-end, commit"},{"projet",""},{"langue_prompt","fr"},{"mon_nom","Moi"}};
+static json g_reg={{"source","discord"},{"micro",""},{"langue","auto"},{"vocabulaire",""},{"projet",""},{"langue_prompt","fr"},{"tri","auto"},{"mon_nom","Moi"}};
 
 static bool id_ok(const std::string& s){ if(s.empty()||s.size()>40) return false; for(char c:s) if(!isalnum((unsigned char)c)&&c!='-') return false; return true; }
 static void sauver(const Conv& c){
@@ -76,7 +76,9 @@ static void charger(){
       if(j.contains("tri")&&j["tri"].is_object()) c.tri=j["tri"];
       if(!c.fin) c.fin=c.l.empty()?c.debut:c.l.back().t+c.l.back().ms; g_convs[c.id]=c;
     }catch(...){ journal("conversation illisible ignoree"); } }
-  try{ json r=json::parse(lire_f(g_dir/L"reglages.json")); for(auto& k:g_reg.items()) if(r.contains(k.key())&&r[k.key()].type()==k.value().type()) g_reg[k.key()]=r[k.key()]; }catch(...){}
+  try{ json r=json::parse(lire_f(g_dir/L"reglages.json")); for(auto& k:g_reg.items()) if(r.contains(k.key())&&r[k.key()].type()==k.value().type()) g_reg[k.key()]=r[k.key()];
+    if(g_reg["vocabulaire"]=="Claude Code, prompt, GitHub, Supabase, Ambumaps, interface, bug, API, front-end, back-end, commit") g_reg["vocabulaire"]=""; // liste d’exemple des premières versions : la case est vide désormais
+  }catch(...){}
 }
 
 // ---------- modèle ----------
@@ -263,6 +265,10 @@ static void console_claude(bool connecter){ // ouvre une fenêtre que l'utilisat
   std::wstring c=trouver_claude(), a=connecter&&!c.empty()?L"/k \"\""+c+L"\"\"":L"/k winget install --id Anthropic.ClaudeCode -e";
   ShellExecuteW(nullptr,L"open",L"cmd.exe",a.c_str(),w16(dossier(FOLDERID_Profile)).c_str(),SW_SHOWNORMAL);
 }
+static json lire_presse(){ // le texte copié, seulement quand on clique sur « Coller la réponse », et seulement s'il ressemble à un tri
+  std::string t; for(int i=0;i<20;i++){ if(!OpenClipboard(nullptr)){ Sleep(25); continue; } if(HANDLE h=GetClipboardData(CF_UNICODETEXT)) if(auto p=(const wchar_t*)GlobalLock(h)){ size_t n=GlobalSize(h)/sizeof(wchar_t); t=u8(std::wstring(p,wcsnlen(p,n)).c_str()); GlobalUnlock(h); } CloseClipboard(); break; }
+  bool bon=t.find("\"projets\"")!=std::string::npos||t.find("<conversation>")!=std::string::npos; return {{"texte",bon?t:std::string()}};
+}
 static json demander_claude(const std::string& demande){
   static std::mutex un; std::unique_lock<std::mutex> seul(un,std::try_to_lock); if(!seul) return {{"etat","occupe"}};
   std::wstring exe=trouver_claude(); if(exe.empty()) return {{"etat","absent"}}; if(demande.empty()) return {{"etat","erreur"},{"texte","demande vide"}};
@@ -338,7 +344,8 @@ static int appli(){
   S.Post("/api/reglages",[&](const httplib::Request& q,httplib::Response& r){ json b=corps(q); bool son=false; { std::lock_guard<std::recursive_mutex> l(g_m); for(auto&k:b.items()) if(g_reg.contains(k.key())&&g_reg[k.key()].type()==k.value().type()){ if((k.key()=="micro"||k.key()=="source")&&g_reg[k.key()]!=k.value()) son=true; g_reg[k.key()]=k.value(); } ecrire(g_dir/L"reglages.json",g_reg.dump(1,' ',false,json::error_handler_t::replace)); } if(son&&g_ecoute) ouvrir_captures(); std::lock_guard<std::recursive_mutex> l(g_m); rep(r,g_reg); });
   S.Post("/api/modele",[&](const httplib::Request& q,httplib::Response& r){ if(corps(q).value("arreter",false)){ g_dl_stop=true; return rep(r,jmod()); } if(!modele_la()&&!g_dl.exchange(true)){ g_dl_stop=false; { std::lock_guard<std::recursive_mutex> l(g_m); g_dl_err=""; } std::thread(telecharger).detach(); } rep(r,jmod()); });
   S.Get("/api/claude",[&](const httplib::Request&,httplib::Response& r){ rep(r,{{"present",!trouver_claude().empty()}}); });
-  S.Post("/api/claude",[&](const httplib::Request& q,httplib::Response& r){ console_claude(corps(q).value("connecter",false)); rep(r,json::object()); });
+  S.Post("/api/claude",[&](const httplib::Request& q,httplib::Response& r){ json b=corps(q); if(b.value("site",false)) ShellExecuteW(nullptr,L"open",L"https://claude.ai/new",nullptr,nullptr,SW_SHOWNORMAL); else console_claude(b.value("connecter",false)); rep(r,json::object()); });
+  S.Post("/api/presse",[&](const httplib::Request&,httplib::Response& r){ rep(r,lire_presse()); });
   S.Post("/api/trier",[&](const httplib::Request& q,httplib::Response& r){ rep(r,demander_claude(corps(q).value("demande",""))); });
   S.Post("/api/dossier",[&](const httplib::Request&,httplib::Response& r){ ShellExecuteW(nullptr,L"open",g_docs.c_str(),nullptr,nullptr,SW_SHOWNORMAL); rep(r,json::object()); });
 

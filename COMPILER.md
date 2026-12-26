@@ -5,7 +5,7 @@ Appli Windows en C++ (un seul .exe). La fenêtre est une page HTML ouverte dans 
 - `src/audio.cpp` : micro et son de Discord (WASAPI, boucle audio par processus)
 - `src/appli.cpp` : découpage de la parole, conversations, téléchargement du modèle, serveur local, raccourci Ctrl+Alt+G
 - `src/moteur.cpp` : transcription avec whisper.cpp, dans un processus séparé
-- `src/tri.js` : la demande de tri envoyée à Claude Code (`claude -p`, sans aucun outil)
+- `src/tri.js` : la demande de tri, envoyée à Claude Code (`claude -p`, sans aucun outil) ou copiée pour claude.ai avec un compte gratuit
 - `src/page.src.html` : toute l'interface et les textes des prompts
 
 ## Compiler

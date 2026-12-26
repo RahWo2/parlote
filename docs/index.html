@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Parlote : tes appels Discord deviennent des prompts</title>
-<meta name="description" content="Parlote écoute tes appels Discord sur ton PC, range les idées par thème et prépare les prompts pour Claude Code. Pour Windows, avec un abonnement Claude payant.">
+<meta name="description" content="Parlote écoute tes appels Discord sur ton PC, range les idées par thème et prépare les prompts pour Claude Code. Pour Windows, avec un abonnement Claude ou un compte gratuit.">
 <meta property="og:title" content="Parlote">
 <meta property="og:description" content="Lancez des idées sur Discord, repars avec un prompt pour Claude Code.">
 <meta property="og:image" content="https://rahwo2.github.io/parlote/capture.png">
@@ -84,7 +84,7 @@ footer{padding-block:30px 40px;color:var(--doux);font-size:15px}footer p{margin:
       <p>Parlote écoute tes appels Discord sur ton PC, range les idées par thème et prépare les prompts pour Claude Code.</p>
       <a class="gros" href="https://github.com/RahWo2/parlote/raw/main/telecharger/Parlote.exe">Télécharger pour Windows</a>
       <small>Appli gratuite, 38 Mo. Windows 10 ou 11.</small>
-      <p class="besoin"><b>Il faut un abonnement Claude payant</b>, Pro ou Max par exemple : c’est lui qui donne accès à Claude Code, qui trie les idées.</p>
+      <p class="besoin"><b>Avec un abonnement Claude payant</b>, le tri est automatique. <b>Avec un compte Claude gratuit</b>, il se fait en deux copier-coller, pour environ une heure de conversation.</p>
     </div>
   </div>
   <section class="demo" aria-label="Exemple">
@@ -123,10 +123,12 @@ footer{padding-block:30px 40px;color:var(--doux);font-size:15px}footer p{margin:
   <div id="installer">
     <h2>Installer Parlote</h2>
     <ul>
-      <li><b>Un abonnement Claude payant est obligatoire pour le tri</b> (Pro, Max, Ultra, Team ou Enterprise). Il comprend Claude Code. Le compte Claude gratuit ne suffit pas : l’appli écrirait vos paroles, sans trier les idées.</li>
+      <li><b>Avec un abonnement Claude payant</b> (Pro ou Max par exemple), le tri est automatique : il passe par Claude Code, qui est réservé aux abonnés.</li>
+      <li><b>Avec un compte Claude gratuit</b>, Parlote copie la conversation, tu la colles sur claude.ai, puis tu rapportes la réponse. Reste sous une heure par enregistrement : au-delà, tu risques d’atteindre la limite du compte gratuit, qui varie.</li>
+      <li>Coller ensuite le prompt dans Claude Code demande un abonnement. Avec un compte gratuit, colle-le dans claude.ai.</li>
       <li>Télécharge <b>Parlote.exe</b> et ouvre-le. Il n’est pas signé : le navigateur et Windows peuvent t’avertir que le fichier est peu connu. Le code est ouvert si tu veux vérifier.</li>
       <li>Au premier lancement, l’appli télécharge le modèle de reconnaissance vocale Whisper (574 Mo).</li>
-      <li>Si Claude Code n’est pas sur ton PC, Parlote propose de l’installer et de te connecter à ton compte.</li>
+      <li>Au premier tri, si Claude Code n’est pas sur ton PC, Parlote te demande si tu as un abonnement ou un compte gratuit. Tu peux changer dans les réglages.</li>
       <li>Une carte graphique récente est conseillée. Sans elle, le texte arrive avec du retard.</li>
     </ul>
     <a class="gros" href="https://github.com/RahWo2/parlote/raw/main/telecharger/Parlote.exe">Télécharger pour Windows</a>

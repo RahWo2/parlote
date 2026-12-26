@@ -107,6 +107,17 @@ kbd{font:560 .92em Bricolage,sans-serif;border:1px solid var(--trait);border-bot
 .etape p{margin:0 0 18px;color:var(--doux);font-size:16px}
 .etape .rang{margin-top:0}
 .etape blockquote{margin:0 0 18px;padding:10px 14px;background:var(--feuille);border-radius:8px;font-size:14px;overflow-wrap:anywhere}
+.etape .long{color:var(--encre);background:var(--feuille);border-radius:8px;padding:10px 14px;font-size:15px}
+/* tri avec un compte gratuit : trois gestes, dans l’ordre */
+.gestes{list-style:none;margin:4px 0 20px;padding:0}
+.gestes li{display:grid;grid-template-columns:34px minmax(0,1fr);padding:14px 0;border-top:1px solid var(--trait)}
+.gestes li>b{font-size:18px;font-weight:660;line-height:26px;color:var(--doux);font-variant-numeric:tabular-nums}
+.gestes h3,.voies h3{margin:0;font-size:18px;font-weight:660;letter-spacing:-.015em;line-height:26px}
+.gestes h3 span{background:linear-gradient(var(--fluo),var(--fluo)) no-repeat 0 60%/0% 86%;border-radius:2px;padding:1px 3px;margin-left:-3px;transition:background-size .5s cubic-bezier(.3,.1,.2,1),color .3s}
+.gestes li.la h3 span{background-size:100% 86%;color:var(--sur-fluo)}
+.gestes p,.voies p{margin:2px 0 10px;font-size:15px}
+.gestes li.simple p{margin-bottom:0}
+.voies{display:grid;gap:22px;margin:0 0 20px} .voies>div{border-top:1px solid var(--trait);padding-top:16px}
 .traits{display:grid;gap:12px;margin:4px 0 22px}
 .traits span{height:20px;border-radius:2px;background:linear-gradient(var(--fluo),var(--fluo)) no-repeat 0 0/0% 100%,var(--feuille);animation:surligne 3.2s cubic-bezier(.4,.1,.2,1) infinite}
 .traits span:nth-child(1){width:78%}.traits span:nth-child(2){width:56%;animation-delay:.45s}.traits span:nth-child(3){width:68%;animation-delay:.9s}
@@ -254,6 +265,7 @@ dialog p{margin:0 0 14px}
     <label class="champ">Voix de mes amis<select id="r-source"><option value="discord">Discord seulement</option><option value="tout">Tout le son du PC (Discord dans le navigateur)</option></select></label>
     <label class="champ">On parle<select id="r-langue"><option value="auto">Français et anglais</option><option value="fr">Français</option><option value="en">Anglais</option></select></label>
     <label class="champ">Mots à bien reconnaître<textarea id="r-voc" rows="3" maxlength="500" spellcheck="false"></textarea><small>Noms de projets, d’outils, de jeux, séparés par des virgules.</small></label>
+    <label class="champ">Tri des idées<select id="r-tri"><option value="auto">Automatique, avec un abonnement Claude</option><option value="site">Avec un compte Claude gratuit</option></select></label>
     <label class="champ">Langue du prompt<select id="r-lp"><option value="fr">Français</option><option value="en">Anglais</option></select></label>
     <label class="champ">Mon nom dans les notes<input id="r-nom" maxlength="30" spellcheck="false"></label>
   </div>
@@ -292,7 +304,7 @@ function demande(c){
   const v={NOM:nom(),MOTS:E.reglages.vocabulaire||"aucun",LANGUE:E.reglages.langue_prompt==="en"?"anglais":"français",AVANT:vu,TEXTE:l}; return DEMANDE.replace(/\{\{(\w+)\}\}/g,(m,k)=>v[k]??m);
 }
 function comprendre(t,c){ // la réponse de Claude, vérifiée champ par champ
-  const a=t.indexOf("{"), z=t.lastIndexOf("}"); if(a<0||z<a) throw 0; const j=JSON.parse(t.slice(a,z+1)); if(!Array.isArray(j.projets)) throw 0;
+  const a=t.indexOf("{"), z=t.lastIndexOf("}"); if(a<0||z<a) throw 0; let j; t=t.slice(a,z+1); try{ j=JSON.parse(t) }catch{ j=JSON.parse(t.replace(/,(\s*[}\]])/g,"$1")) } if(!Array.isArray(j.projets)) throw 0;
   const vieux=c.tri&&c.tri.projets||[], avant=new Map(vieux.flatMap(p=>toutes(p).map(i=>[norme(i.titre),i]))), themesAv=new Map(vieux.flatMap(p=>p.themes.map(t=>[norme(t.nom),t]))), ids=new Set(c.lignes.map(x=>x.id)), projets=[];
   const idee=i=>{ const s=["retenue","a_decider","ecartee"].includes(i.statut)?i.statut:"a_decider", titre=txt(i.titre,120), v=avant.get(norme(titre));
     return {titre,genre:["fonction","bug","interface"].includes(i.genre)?i.genre:"autre",statut:s,detail:txt(i.detail,900),points:listeTxt(i.points,12),questions:listeTxt(i.questions,3),phrases:Array.isArray(i.phrases)?i.phrases.map(Number).filter(n=>ids.has(n)):[],prise:v&&v.statut===s?v.prise:s==="retenue"} };
@@ -303,23 +315,46 @@ function comprendre(t,c){ // la réponse de Claude, vérifiée champ par champ
   const T=projets.flatMap(p=>p.themes); if(!T.some(t=>t.ouvert)){ if(T.reduce((a,t)=>a+t.idees.length,0)<=5) T.forEach(t=>t.ouvert=true); else if(T[0]) T[0].ouvert=true }
   return {titre:txt(j.titre,120),langue:E.reglages.langue_prompt,nb:c.lignes.length,projets};
 }
-async function trier(){
-  if(!conv||!conv.lignes.length||tri.etat==="en_cours") return; const c=conv; tri={etat:"en_cours",id:c.id}; montrer("idees"); let r;
-  try{ for(let essai=0;essai<2;essai++){ r=await api("trier",{demande:demande(c)}); if(r.etat!=="ok") break; try{ r.tri=comprendre(r.texte,c); break }catch{ r={etat:"erreur",texte:"Claude a répondu dans un format inattendu."} } } }catch{ r={etat:"erreur",texte:"Parlote n’a pas pu parler à Claude Code."} }
-  if(r.tri){ c.tri=r.tri; tri={etat:"",id:""}; choisi=0; pas=0; copies.clear(); const m={id:c.id,tri:c.tri}; const s=E.conversations.find(x=>x.id===c.id); if(!c.titre&&c.tri.titre){ m.titre=c.titre=c.tri.titre; if(s) s.titre=c.titre } api("conversation",m); if(conv&&conv.id===c.id){ conv.tri=c.tri; conv.titre=c.titre; fige=false; vue(); dessinerIdees(true); majPrompt() } else dessinerListe() }
-  else { tri={etat:r.etat,id:c.id,msg:r.texte||""}; dessinerIdees() }
-  vueTri();
+function recevoir(c,t,nb){ // un tri vient d'arriver, de Claude Code ou de claude.ai
+  t.nb=nb; c.tri=t; tri={etat:"",id:""}; choisi=0; pas=0; copies.clear(); const m={id:c.id,tri:t}, s=E.conversations.find(x=>x.id===c.id); if(!c.titre&&t.titre){ m.titre=c.titre=t.titre; if(s) s.titre=c.titre }
+  api("conversation",m); if(conv&&conv.id===c.id){ conv.tri=t; conv.titre=c.titre; fige=false; vue(); dessinerIdees(true); majPrompt() } else dessinerListe(); vueTri();
 }
+async function trier(){
+  if(!conv||!conv.lignes.length||tri.etat==="en_cours") return; if(E.reglages.tri==="site") return trierSite(); const c=conv, nb=c.lignes.length; tri={etat:"en_cours",id:c.id}; montrer("idees"); let r;
+  try{ for(let essai=0;essai<2;essai++){ r=await api("trier",{demande:demande(c)}); if(r.etat!=="ok") break; try{ r.tri=comprendre(r.texte,c); break }catch{ r={etat:"erreur",texte:"Claude a répondu dans un format inattendu."} } } }catch{ r={etat:"erreur",texte:"Parlote n’a pas pu parler à Claude Code."} }
+  if(r.tri) return recevoir(c,r.tri,nb); tri={etat:r.etat,id:c.id,msg:r.texte||""}; dessinerIdees(); vueTri();
+}
+/* Avec un compte gratuit, Claude Code n'est pas disponible : la demande passe par claude.ai, à la main. */
+function trierSite(garder){ if(!conv||!conv.lignes.length) return; if(garder) regle({tri:"site"}); tri={etat:"site",id:conv.id,copie:false,msg:""}; montrer("idees") }
+const demandeSite=c=>demande(c).replace("Réponds uniquement avec ce JSON, sans rien autour :","Réponds uniquement avec ce JSON, directement dans ta réponse, dans un seul bloc de code. N’écris rien d’autre et ne crée ni fichier ni artéfact :");
+const longue=c=>c.lignes.reduce((n,x)=>n+x.texte.length,0)>50000; // environ une heure de paroles sans pause
+function coller(t){
+  const c=conv; t=t||""; let faute="";
+  if(t.includes("<conversation>")) faute="Le texte copié est encore celui de Parlote. Copie la réponse de Claude, avec l’icône de copie sous son message.";
+  else try{ return recevoir(c,comprendre(t,c),tri.nb||c.lignes.length) }catch{ faute=t.includes('"projets"')?"Il manque la fin de la réponse. Attends que Claude ait fini d’écrire, puis copie-la en entier.":"Le texte copié n’est pas la réponse de Claude. Copie-la avec l’icône de copie sous son message, puis réessaie." }
+  tri.msg=faute; dessinerIdees();
+}
+function gestes(){
+  const o=un("ol","gestes"), fait=tri.copie, geste=(n,la,titre,texte,...b)=>{ const l=un("li",(la?"la":"")+(b.length?"":" simple")), d=un("div"), h=un("h3"); h.append(un("span","",titre)); d.append(h,un("p","",texte),...b); l.append(un("b","",n),d); return l };
+  o.append(geste(1,!fait,"Copie la conversation","Parlote la copie avec les consignes de tri, puis ouvre claude.ai dans ton navigateur.",bouton(fait?"Copier à nouveau":"Copier et ouvrir Claude",async()=>{ tri.nb=conv.lignes.length; await copier(demandeSite(conv)); tri.copie=true; tri.msg=""; api("claude",{site:true}); dessinerIdees() },fait?"lien":undefined)),
+    geste(2,fait,"Colle-la dans Claude","Fais Ctrl + V dans la case de message, puis envoie. Si le texte se range en pièce jointe, écris « Fais le tri » à côté."),
+    geste(3,fait,"Rapporte la réponse","Quand Claude a fini, clique sur l’icône de copie sous sa réponse. Reviens ici et colle-la.",bouton("Coller la réponse",async()=>{ let r={}; try{ r=await api("presse",{}) }catch{} coller(r.texte) },fait?undefined:"lien")));
+  return o;
+}
+addEventListener("paste",e=>{ if(tri.etat==="site"&&conv&&tri.id===conv.id&&onglet==="idees"&&!e.target.closest?.("input,textarea")){ e.preventDefault(); coller(e.clipboardData.getData("text")) } });
 let ts; const garderTri=()=>{ clearTimeout(ts); const id=conv.id,t=conv.tri; ts=setTimeout(()=>api("conversation",{id,tri:t}),300) };
 function etape(titre,texte,...b){ const d=un("div","etape"); d.append(un("h2","",titre)); if(texte) d.append(un("p","",texte)); if(b.length){ const g=un("div","rang"); g.append(...b); d.append(g) } return d }
 const bouton=(t,f,c)=>{ const b=un("button",c===undefined?"gros":c,t); b.onclick=()=>f(b); return b };
-const main=()=>bouton("Copier pour Claude",async b=>{ await copier(demande(conv).replace(/Réponds uniquement avec ce JSON[\s\S]*?"projets":\[\]\}\./,"Présente les idées par projet et par thème, puis écris pour chaque thème un prompt prêt à coller dans Claude Code.")); b.textContent="Copié, colle-le dans Claude"; setTimeout(()=>b.textContent="Copier pour Claude",2600) },"lien");
+const gratuit=(t,garder,c)=>bouton(t,()=>trierSite(garder),c);
 function dessinerIdees(neuf){
   const z=$("#idees"); if(!conv) return z.replaceChildren(); const ici=tri.id===conv.id?tri.etat:"";
   if(ici==="en_cours"){ const d=etape("Claude trie vos idées","Il range vos idées par thème et laisse les blagues de côté. Ça prend en général moins d’une minute."), t=un("div","traits"); t.setAttribute("aria-hidden","true"); t.append(un("span"),un("span"),un("span")); d.insertBefore(t,d.children[1]); return z.replaceChildren(d) }
-  if(ici==="absent") return z.replaceChildren(etape("Il manque Claude Code sur ce PC","C’est lui qui trie les idées, avec ton abonnement Claude. L’installation s’ouvre dans une fenêtre noire. Quand elle est finie, reviens ici.",bouton("Installer Claude Code",()=>{ api("claude",{}); guette=true }),bouton("Réessayer",trier,"lien"),main()));
-  if(ici==="connexion") return z.replaceChildren(etape("Connecte Claude Code à ton compte","Une fenêtre noire va s’ouvrir et te guider jusqu’à la page de connexion. Une fois connecté, ferme-la et reviens ici.",bouton("Me connecter",()=>api("claude",{connecter:true})),bouton("Réessayer le tri",trier,"lien"),main()));
-  if(ici==="erreur"||ici==="occupe"){ const d=etape("Le tri n’a pas abouti",ici==="occupe"?"Un autre tri est déjà en cours. Attends qu’il se termine.":"Claude Code a répondu :",bouton("Réessayer",trier),main()); if(ici==="erreur") d.insertBefore(un("blockquote","",tri.msg||"Rien du tout."),d.lastChild); return z.replaceChildren(d) }
+  if(ici==="absent"){ const d=etape("Comment veux-tu trier les idées ?"), v=un("div","voies"), voie=(t,x,...b)=>{ const e=un("div"), g=un("div","rang"); g.append(...b); e.append(un("h3","",t),un("p","",x),g); return e };
+    v.append(voie("Avec un abonnement Claude","Le tri se fait tout seul, sans rien copier. Il faut installer Claude Code : une fenêtre noire s’ouvre, et quand elle a fini, reviens ici.",bouton("Installer Claude Code",()=>{ api("claude",{}); guette=true }),bouton("Réessayer",trier,"lien")),voie("Avec un compte Claude gratuit","Tu copies la conversation dans claude.ai, puis tu rapportes la réponse dans Parlote. Compte une heure de conversation au maximum.",gratuit("Utiliser mon compte gratuit",true))); d.append(v); return z.replaceChildren(d) }
+  if(ici==="connexion") return z.replaceChildren(etape("Connecte Claude Code à ton compte","Il faut un abonnement Claude. Une fenêtre noire va s’ouvrir et te guider jusqu’à la page de connexion. Une fois connecté, ferme-la et reviens ici.",bouton("Me connecter",()=>api("claude",{connecter:true})),bouton("Réessayer le tri",trier,"lien"),gratuit("J’ai un compte gratuit",true,"lien")));
+  if(ici==="erreur"||ici==="occupe"){ const d=etape("Le tri n’a pas abouti",ici==="occupe"?"Un autre tri est déjà en cours. Attends qu’il se termine.":"Claude Code a répondu :",bouton("Réessayer",trier),gratuit("Passer par claude.ai",false,"lien")); if(ici==="erreur") d.insertBefore(un("blockquote","",tri.msg||"Rien du tout."),d.lastChild); return z.replaceChildren(d) }
+  if(ici==="site"){ const d=etape("Trie avec ton compte Claude","Un compte gratuit suffit. Parlote range ensuite les idées par thème."), g=un("div","rang"); if(longue(conv)) d.append(un("p","long","Cette conversation dépasse une heure de paroles. Avec un compte gratuit, Claude peut la refuser ou s’arrêter avant la fin."));
+    d.append(gestes()); if(tri.msg){ const m=un("blockquote","",tri.msg); m.setAttribute("role","alert"); d.append(m) } g.append(bouton("J’ai un abonnement",()=>{ regle({tri:"auto"}); trier() },"lien")); if(conv.tri) g.append(bouton("Annuler",()=>{ tri={etat:"",id:""}; dessinerIdees(); vueTri() },"lien")); d.append(g); return z.replaceChildren(d) }
   if(!conv.tri) return z.replaceChildren(conv.id===E.active?etape("Les idées se trieront à la fin",(E.sources.amis==="seul"?"Parle normalement":"Parlez normalement")+". Vous pouvez sauter d’un sujet à l’autre : à la fin, Claude range chaque idée dans son thème. Tu peux aussi trier maintenant ce qui a déjà été dit.",...(conv.lignes.length?[bouton("Trier maintenant",trier)]:[])):etape("Les idées ne sont pas encore triées","",bouton("Trier les idées",trier)));
   if(!idees().length) return z.replaceChildren(etape("Aucune idée à construire dans cet appel","Tout le texte est dans l’onglet Conversation. Surligne une phrase pour dire à Claude qu’elle compte, puis relance le tri.",bouton("Retrier",trier)));
   const G={fonction:"Nouvelle fonction",bug:"Bug",interface:"Interface",autre:"Autre"}; let k=0;
@@ -340,7 +375,7 @@ function touche(structure){ // un choix a changé : idées surlignées, prompt e
   copies.clear(); fige=false; garderTri(); if(structure){ const h=$("#idees").scrollTop; dessinerIdees(); $("#idees").scrollTop=h } else for(const e of document.querySelectorAll(".theme")) [...e.querySelectorAll(".idee")].forEach((a,n)=>{ const l=[...vives(e.t),...e.t.idees.filter(i=>i.statut==="ecartee")], on=e.t.choisi&&l[n].prise; a.classList.toggle("prise",on); a.querySelector("h3 button").setAttribute("aria-pressed",on) }); vueTri(); majPrompt() }
 function relire(ids){ montrer("texte"); const e=ids.map(i=>document.querySelector(`.ligne[data-id="${i}"]`)).filter(Boolean); if(!e.length) return; e[0].scrollIntoView({block:"center"}); e.forEach(x=>{ x.classList.remove("vue"); void x.offsetWidth; x.classList.add("vue"); setTimeout(()=>x.classList.remove("vue"),2500) }) }
 function vueTri(){ const c=conv, n=idees().reduce((a,p)=>a+toutes(p).filter(i=>i.statut!=="ecartee").length,0), b=$("#b-trier"); $("#o-idees").replaceChildren("Idées"+(n?` (${n})`:"")); $("#o-texte").replaceChildren("Conversation"); for(const o of ["idees","texte"]){ const t=$("#o-"+o); t.setAttribute("aria-selected",onglet===o); if(onglet===o) t.append(un("i")) }
-  b.hidden=!c||!c.lignes.length||finition||tri.etat==="en_cours"||(!c.tri&&onglet==="idees"); b.textContent=c&&c.tri?(c.lignes.length>c.tri.nb?"Retrier avec la suite":sansTheme()?"Ranger par thème":"Retrier"):"Trier les idées" }
+  b.hidden=!c||!c.lignes.length||finition||tri.etat==="en_cours"||(onglet==="idees"&&(!c.tri||tri.etat==="site"&&tri.id===c.id)); b.textContent=c&&c.tri?(c.lignes.length>c.tri.nb?"Retrier avec la suite":sansTheme()?"Ranger par thème":"Retrier"):"Trier les idées" }
 function montrer(o){ onglet=o; $("#idees").hidden=!conv||o!=="idees"; $("#texte").hidden=!conv||o!=="texte"; if(o==="idees") dessinerIdees(); vueTri() }
 $("#o-idees").onclick=()=>montrer("idees"); $("#o-texte").onclick=()=>montrer("texte"); $("#b-trier").onclick=trier;
 $("#onglets").onkeydown=e=>{ if((e.key==="ArrowLeft"||e.key==="ArrowRight")&&e.target.role==="tab"){ montrer(onglet==="idees"?"texte":"idees"); $("#o-"+onglet).focus() } };
@@ -454,8 +489,8 @@ document.querySelectorAll("dialog").forEach(d=>d.addEventListener("click",e=>{ i
 /* ---------- réglages ---------- */
 let tr,at={}; function regle(o,ms){ Object.assign(E.reglages,o); Object.assign(at,o); clearTimeout(tr); tr=setTimeout(()=>{ const b=at; at={}; api("reglages",b) },ms||0) }
 $("#b-reglages").onclick=async()=>{ E.micros=(await api("etat")).micros; remplir(); $("#d-reg").showModal() };
-function remplir(){ const r=E.reglages, s=$("#r-micro"); s.replaceChildren(new Option("Celui de Windows par défaut","")); for(const m of E.micros) s.add(new Option(m.nom,m.id)); s.value=r.micro; if(s.selectedIndex<0) s.value=""; $("#r-source").value=r.source; $("#r-langue").value=r.langue; $("#r-voc").value=r.vocabulaire; $("#r-nom").value=r.mon_nom; $("#r-lp").value=r.langue_prompt }
-$("#r-micro").onchange=e=>regle({micro:e.target.value}); $("#r-source").onchange=e=>regle({source:e.target.value}); $("#r-langue").onchange=e=>regle({langue:e.target.value}); $("#r-lp").onchange=e=>regle({langue_prompt:e.target.value}); $("#r-voc").oninput=e=>regle({vocabulaire:e.target.value},500);
+function remplir(){ const r=E.reglages, s=$("#r-micro"); s.replaceChildren(new Option("Celui de Windows par défaut","")); for(const m of E.micros) s.add(new Option(m.nom,m.id)); s.value=r.micro; if(s.selectedIndex<0) s.value=""; $("#r-source").value=r.source; $("#r-langue").value=r.langue; $("#r-voc").value=r.vocabulaire; $("#r-nom").value=r.mon_nom; $("#r-lp").value=r.langue_prompt; $("#r-tri").value=r.tri==="site"?"site":"auto" }
+$("#r-micro").onchange=e=>regle({micro:e.target.value}); $("#r-source").onchange=e=>regle({source:e.target.value}); $("#r-langue").onchange=e=>regle({langue:e.target.value}); $("#r-lp").onchange=e=>regle({langue_prompt:e.target.value}); $("#r-tri").onchange=e=>{ regle({tri:e.target.value}); if(tri.etat&&tri.etat!=="en_cours"){ tri={etat:"",id:""}; dessinerIdees(); vueTri() } }; $("#r-voc").oninput=e=>regle({vocabulaire:e.target.value},500);
 $("#r-nom").oninput=e=>{ regle({mon_nom:e.target.value.trim()||"Moi"},500); vue(); dessiner() }; $("#b-dossier").onclick=()=>api("dossier",{});
 
 /* ---------- direct ---------- */
