@@ -143,6 +143,8 @@ Fullførte
 Gjort: {0} av {1}
 Merk som gjort
 Merk som ikke gjort
+Slett denne ideen
+Idé slettet
 Slette dette prosjektet?
 Ideene slettes for godt. Teksten i samtalene blir værende.
 Ideene forsvinner også fra prosjektene.

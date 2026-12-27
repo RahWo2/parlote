@@ -143,6 +143,8 @@ Dokončené
 Hotovo: {0} z {1}
 Označiť ako hotové
 Vrátiť medzi nehotové
+Odstrániť tento nápad
+Nápad odstránený
 Odstrániť tento projekt?
 Jeho nápady budú navždy zmazané. Text konverzácií zostane.
 Jej nápady zmiznú aj z projektov.

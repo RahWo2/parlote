@@ -143,6 +143,8 @@ Pabeigtie
 Paveikts: {0} no {1}
 Atzīmēt kā paveiktu
 Atzīmēt kā nepaveiktu
+Dzēst šo ideju
+Ideja izdzēsta
 Vai dzēst šo projektu?
 Tā idejas tiks dzēstas neatgriezeniski. Sarunu teksts paliks.
 Tās idejas pazudīs arī no projektiem.

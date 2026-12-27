@@ -143,6 +143,8 @@ Užbaigti
 Atlikta: {0} iš {1}
 Pažymėti kaip atliktą
 Grąžinti į neatliktus
+Ištrinti šią idėją
+Idėja ištrinta
 Ištrinti šį projektą?
 Jo idėjos bus ištrintos visam laikui. Pokalbių tekstas liks.
 Jo idėjos dings ir iš projektų.

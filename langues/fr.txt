@@ -143,6 +143,8 @@ Terminés
 Fait : {0} sur {1}
 Marquer comme fait
 Remettre à faire
+Supprimer cette idée
+Idée supprimée
 Supprimer ce projet ?
 Ses idées seront effacées pour de bon. Le texte des conversations reste.
 Ses idées disparaîtront aussi des projets.

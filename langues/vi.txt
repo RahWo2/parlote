@@ -143,6 +143,8 @@ Dự án
 Đã xong: {0} trên {1}
 Đánh dấu đã xong
 Đánh dấu chưa xong
+Xóa ý tưởng này
+Đã xóa ý tưởng
 Xóa dự án này?
 Các ý tưởng của dự án sẽ bị xóa vĩnh viễn. Văn bản cuộc trò chuyện vẫn còn.
 Các ý tưởng của nó cũng sẽ biến mất khỏi dự án.

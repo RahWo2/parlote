@@ -143,6 +143,8 @@ Terminate
 Făcut: {0} din {1}
 Marchează ca făcut
 Marchează ca nefăcut
+Șterge această idee
+Idee ștearsă
 Ștergi acest proiect?
 Ideile lui vor fi șterse definitiv. Textul conversațiilor rămâne.
 Ideile ei vor dispărea și din proiecte.

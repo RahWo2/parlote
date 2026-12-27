@@ -143,6 +143,8 @@ Ukończone
 Zrobione: {0} z {1}
 Oznacz jako zrobione
 Przywróć do zrobienia
+Usuń ten pomysł
+Pomysł usunięty
 Usunąć ten projekt?
 Jego pomysły zostaną trwale usunięte. Tekst rozmów pozostanie.
 Jej pomysły znikną też z projektów.

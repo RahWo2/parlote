@@ -143,6 +143,8 @@ Completati
 Fatto: {0} di {1}
 Segna come fatto
 Segna come da fare
+Elimina questa idea
+Idea eliminata
 Eliminare questo progetto?
 Le sue idee saranno cancellate per sempre. Il testo delle conversazioni resta.
 Le sue idee spariranno anche dai progetti.

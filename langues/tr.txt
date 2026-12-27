@@ -143,6 +143,8 @@ Tamamlananlar
 Yapıldı: {0} / {1}
 Yapıldı olarak işaretle
 Yapılmadı olarak işaretle
+Bu fikri sil
+Fikir silindi
 Bu proje silinsin mi?
 Fikirleri kalıcı olarak silinecek. Konuşmaların metni kalır.
 Fikirleri projelerden de kaybolacak.

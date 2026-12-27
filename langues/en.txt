@@ -143,6 +143,8 @@ Finished
 Done: {0} of {1}
 Mark as done
 Mark as not done
+Delete this idea
+Idea deleted
 Delete this project?
 Its ideas will be erased for good. The text of the conversations stays.
 Its ideas will also disappear from your projects.

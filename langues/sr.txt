@@ -143,6 +143,8 @@ Završeni
 Gotovo: {0} od {1}
 Označi kao gotovo
 Vrati u nedovršeno
+Obriši ovu ideju
+Ideja obrisana
 Obrisati ovaj projekat?
 Njegove ideje biće trajno obrisane. Tekst razgovora ostaje.
 Njegove ideje nestaće i iz projekata.

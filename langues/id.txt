@@ -143,6 +143,8 @@ Selesai
 Selesai: {0} dari {1}
 Tandai selesai
 Tandai belum selesai
+Hapus ide ini
+Ide dihapus
 Hapus proyek ini?
 Ide-idenya akan dihapus permanen. Teks percakapan tetap ada.
 Ide-idenya juga akan hilang dari proyek.

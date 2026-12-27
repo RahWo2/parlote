@@ -143,6 +143,8 @@ Terminados
 Hecho: {0} de {1}
 Marcar como hecho
 Volver a pendiente
+Eliminar esta idea
+Idea eliminada
 ¿Eliminar este proyecto?
 Sus ideas se borrarán para siempre. El texto de las conversaciones se conserva.
 Sus ideas también desaparecerán de los proyectos.

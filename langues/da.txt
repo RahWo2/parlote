@@ -143,6 +143,8 @@ Afsluttede
 Klaret: {0} af {1}
 Markér som klaret
 Markér som ikke klaret
+Slet denne idé
+Idé slettet
 Slet dette projekt?
 Dets idéer slettes for altid. Samtalernes tekst bliver.
 Dens idéer forsvinder også fra projekterne.

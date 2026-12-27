@@ -70,7 +70,7 @@ button:disabled{cursor:default;opacity:.5}
 .bilan i{position:absolute;inset-inline-start:0;bottom:-1px;height:3px;width:var(--p);background:var(--amis);border-radius:2px;transition:width .5s cubic-bezier(.2,.8,.2,1)}
 
 /* conversation */
-.centre{display:flex;flex-direction:column;min-width:0;min-height:0}
+.centre{position:relative;display:flex;flex-direction:column;min-width:0;min-height:0}
 .tete{display:flex;align-items:center;gap:16px;padding:16px 28px 12px}
 .titre{flex:1;min-width:0;background:none;border:0;padding:4px 0;font-weight:650;font-size:21px;letter-spacing:-.015em;text-overflow:ellipsis}
 .titre::placeholder{color:var(--encre);opacity:1}
@@ -151,7 +151,11 @@ kbd{font:560 .92em var(--ui);border:1px solid var(--trait);border-bottom-width:2
 .projet{margin:0 0 34px}
 .projet>input{display:block;width:100%;background:none;border:0;padding:0 0 12px;font-weight:700;font-size:24px;letter-spacing:-.03em}
 .projet>input:focus{outline:0;box-shadow:0 2px 0 var(--moi)}
-.idee{display:grid;grid-template-columns:30px minmax(0,62ch);margin:0 0 22px}
+.idee{display:grid;grid-template-columns:30px minmax(0,62ch) 30px;margin:0 0 22px}
+.idee .ote{align-self:start;justify-self:end;width:28px;height:28px;border-radius:7px;color:var(--doux);opacity:.6;display:grid;place-content:center;transition:color .2s,opacity .2s,background .2s} .idee .ote::before{content:"";width:13px;height:13px;background:linear-gradient(45deg,transparent 45%,currentColor 45% 55%,transparent 55%),linear-gradient(-45deg,transparent 45%,currentColor 45% 55%,transparent 55%)}
+.idee:hover .ote{opacity:1} .idee .ote:hover,.idee .ote:focus-visible{color:var(--rouge);opacity:1;background:color-mix(in srgb,var(--rouge) 14%,transparent)}
+.toast{position:absolute;inset-inline:0;bottom:20px;z-index:4;margin-inline:auto;width:fit-content;max-width:calc(100% - 40px);display:flex;align-items:center;gap:16px;padding:11px 18px;border-radius:10px;background:var(--action);color:var(--sur-action);font-weight:560;box-shadow:0 10px 30px rgb(5 12 28/.35);opacity:0;visibility:hidden;transform:translateY(14px);transition:opacity .25s,transform .3s cubic-bezier(.2,.8,.2,1),visibility .3s}
+.toast.la{opacity:1;visibility:visible;transform:none} .toast .lien,.toast .lien:hover{color:inherit;text-decoration-color:currentColor;font-weight:640}
 /* la case ronde raye l’idée ; les cases carrées, à droite, choisissent ce qui va dans le prompt */
 .idee>input{appearance:none;width:20px;height:20px;margin:4px 0 0;border:2px solid var(--doux);border-radius:50%;display:grid;place-content:center;cursor:pointer;transition:background .2s,border-color .2s}
 .idee>input::before{content:"";width:4px;height:8px;margin-top:-2px;border:solid var(--feuille);border-width:0 2.5px 2.5px 0;transform:rotate(45deg) scale(0);transition:transform .25s cubic-bezier(.2,.8,.2,1.4)}
@@ -288,6 +292,7 @@ html:lang(ar) *,html:lang(hi) *,html:lang(th) *,html:lang(ja) *,html:lang(ko) *,
     <div class="bilan" id="bilan" hidden><span></span><i aria-hidden="true"></i></div>
     <section class="idees" id="idees" role="tabpanel" aria-labelledby="o-idees" hidden></section>
     <section class="texte" id="texte" role="tabpanel" aria-labelledby="o-texte" hidden><div id="tours"></div><div class="encours" id="encours"></div></section>
+    <div class="toast" id="toast"><span role="status"></span><button class="lien" id="b-annuler">Annuler</button></div>
   </main>
 
   <aside class="prompt" aria-label="Prompt pour Claude Code">
@@ -369,22 +374,22 @@ const txt=(x,n)=>typeof x==="string"?x.trim().slice(0,n||400):"", listeTxt=(x,n)
 const pseudo=n=>{ const p=n.replace(/[\n\r:<>«»“”"]/g," ").trim()||(FR?"Ami":"Friend"); return p===nom()?p+(FR?" (ami)":" (friend)"):p };
 function demande(c){
   const D=DEMANDES[FR?"fr":"en"], net=x=>x.replace(/[\n\r<>«»“”"]/g," ").trim(), connus=lireProjets(c.id).filter(P=>net(P.nom)).slice(0,12).map(P=>D.connu(net(P.nom),[...new Set(P.groupes.map(g=>net(g[0].t.nom)).filter(Boolean))].slice(0,12)));
-  const tri=(connus.length?D.connus(connus.join(" ; ")):"")+(c.tri&&c.tri.projets&&c.tri.projets.length?D.avant+JSON.stringify({projets:c.tri.projets.map(p=>({nom:p.nom,themes:p.themes.map(t=>({nom:t.nom,idees:t.idees.map(i=>({titre:i.titre,statut:i.statut,detail:i.detail}))}))}))})+"\n":"");
+  const tri=(connus.length?D.connus(connus.join(" ; ")):"")+(c.tri&&c.tri.supprimees&&c.tri.supprimees.length?D.retirees(c.tri.supprimees.slice(-40).map(x=>D.g(net(x))).join(", ")):"")+(c.tri&&c.tri.projets&&c.tri.projets.length?D.avant+JSON.stringify({projets:c.tri.projets.map(p=>({nom:p.nom,themes:p.themes.map(t=>({nom:t.nom,idees:t.idees.map(i=>({titre:i.titre,statut:i.statut,detail:i.detail}))}))}))})+"\n":"");
   const l=c.lignes.map(x=>`${x.id}. ${x.garde?"★ ":""}${x.qui==="moi"?nom():x.nom?pseudo(x.nom):D.amis}${D.deux}${x.texte.replace(/<\/?conversation>/gi,"")}`).join("\n"), g=noms(c).map(n=>D.g(pseudo(n)));
   const v={GENS:g.length?D.gens(g.join(", ")):D.seuls,NOM:nom(),MOTS:E.reglages.vocabulaire||D.aucun,LANGUE:FR?nomL(E.reglages.langue_prompt,"fr").toLowerCase():nomL(E.reglages.langue_prompt,"en"),AVANT:tri,TEXTE:l}; return D.demande.replace(/\{\{(\w+)\}\}/g,(m,k)=>v[k]??m);
 }
 function comprendre(t,c){ // la réponse de Claude, vérifiée champ par champ
   const a=t.indexOf("{"), z=t.lastIndexOf("}"); if(a<0||z<a) throw 0; let j; t=t.slice(a,z+1); try{ j=JSON.parse(t) }catch{ j=JSON.parse(t.replace(/,(\s*[}\]])/g,"$1")) } if(!Array.isArray(j.projets)) throw 0;
-  const vieux=c.tri&&c.tri.projets||[], avant=new Map(vieux.flatMap(p=>toutes(p).map(i=>[norme(i.titre),i]))), themesAv=new Map(vieux.flatMap(p=>p.themes.map(t=>[norme(t.nom),t]))), ids=new Set(c.lignes.map(x=>x.id)), projets=[];
+  const vieux=c.tri&&c.tri.projets||[], avant=new Map(vieux.flatMap(p=>toutes(p).map(i=>[norme(i.titre),i]))), themesAv=new Map(vieux.flatMap(p=>p.themes.map(t=>[norme(t.nom),t]))), ids=new Set(c.lignes.map(x=>x.id)), projets=[], supprimees=c.tri&&c.tri.supprimees||[], non=new Set(supprimees.map(norme)), neufs=new Set(j.projets.flatMap(p=>(Array.isArray(p.themes)?p.themes:[p]).flatMap(t=>Array.isArray(t.idees)?t.idees.map(i=>norme(txt(i.titre,120))):[])));
   const idee=i=>{ const s=["retenue","a_decider","ecartee"].includes(i.statut)?i.statut:"a_decider", titre=txt(i.titre,120), v=avant.get(norme(titre)), ph=Array.isArray(i.phrases)?i.phrases.map(Number).filter(n=>ids.has(n)):[];
-    const faite=(v||[...avant.values()].find(x=>x.faite&&ph.length&&x.phrases.filter(n=>ph.includes(n)).length>=.6*Math.max(ph.length,x.phrases.length)))?.faite; // déjà rayée, même si Claude a changé son titre
+    const faite=(v||[...avant.values()].find(x=>x.faite&&!neufs.has(norme(x.titre))&&ph.length&&x.phrases.filter(n=>ph.includes(n)).length>=.6*Math.max(ph.length,x.phrases.length)))?.faite; // déjà rayée, même si Claude a changé son titre
     return {titre,genre:["fonction","bug","interface"].includes(i.genre)?i.genre:"autre",statut:s,detail:txt(i.detail,900),points:listeTxt(i.points,12),questions:listeTxt(i.questions,3),phrases:ph,prise:!faite&&(v&&v.statut===s?v.prise:s==="retenue"),...(faite&&s!=="ecartee"?{faite}:{})} };
   for(const p of j.projets){ // deux fois le même projet ou le même thème : on les réunit
     const nomP=txt(p.nom,80); let P=projets.find(x=>norme(x.nom)===norme(nomP)); if(!P) projets.push(P={nom:nomP,nouveau:p.nouveau===true,themes:[]});
-    for(const t of Array.isArray(p.themes)?p.themes:[{nom:"",idees:p.idees}]){ const l=(Array.isArray(t.idees)?t.idees:[]).map(idee).filter(i=>i.titre); if(!l.length) continue; const n=txt(t.nom,60), v=themesAv.get(norme(n)); let th=P.themes.find(x=>norme(x.nom)===norme(n)); if(!th) P.themes.push(th={nom:n,choisi:v?v.choisi!==false:true,ouvert:v?!!v.ouvert:false,idees:[]}); for(const i of l) if(!th.idees.some(x=>norme(x.titre)===norme(i.titre)&&norme(i.titre))) th.idees.push(i) } }
+    for(const t of Array.isArray(p.themes)?p.themes:[{nom:"",idees:p.idees}]){ const l=(Array.isArray(t.idees)?t.idees:[]).map(idee).filter(i=>i.titre&&!non.has(norme(i.titre))); if(!l.length) continue; const n=txt(t.nom,60), v=themesAv.get(norme(n)); let th=P.themes.find(x=>norme(x.nom)===norme(n)); if(!th) P.themes.push(th={nom:n,choisi:v?v.choisi!==false:true,ouvert:v?!!v.ouvert:false,idees:[]}); for(const i of l) if(!th.idees.some(x=>norme(x.titre)===norme(i.titre)&&norme(i.titre))) th.idees.push(i) } }
   for(let i=projets.length;i--;) if(!projets[i].themes.length) projets.splice(i,1);
   const T=projets.flatMap(p=>p.themes); if(!T.some(t=>t.ouvert)){ if(T.reduce((a,t)=>a+t.idees.length,0)<=5) T.forEach(t=>t.ouvert=true); else if(T[0]) T[0].ouvert=true }
-  return {titre:txt(j.titre,120),langue:E.reglages.langue_prompt,nb:c.lignes.length,projets};
+  return {titre:txt(j.titre,120),langue:E.reglages.langue_prompt,nb:c.lignes.length,projets,...(supprimees.length?{supprimees}:{})};
 }
 function recevoir(c,t,nb){ // un tri vient d'arriver, de Claude Code ou de claude.ai
   t.nb=nb; c.tri=t; S.set(c.id,{id:c.id,titre:c.titre,debut:c.debut,seul:!c.lignes.some(x=>x.qui!=="moi"),tri:t,vu:JSON.stringify(t)}); tri={etat:"",id:""}; choisi=0; pas=0; copies.clear(); const m={id:c.id,tri:t}, s=E.conversations.find(x=>x.id===c.id); if(!c.titre&&t.titre){ m.titre=c.titre=t.titre; if(s) s.titre=c.titre }
@@ -440,6 +445,18 @@ function reporter(){ // la page d’un projet montre les vraies idées : il rest
   for(const [i,g] of conv.refs) for(const r of g){ r.i.prise=i.prise; if(i.faite) r.i.faite=i.faite; else delete r.i.faite; sale.add(r.c.id) }
 }
 function rayer(t,i,oui){ if(oui){ i.faite=Date.now(); i.prise=false } else { delete i.faite; i.prise=i.statut==="retenue"; if(i.prise&&!t.choisi){ t.idees.forEach(x=>x.prise=x===i); t.choisi=true } } touche() }
+/* supprimer une idée : elle part tout de suite, « Annuler » la remet à sa place */
+let remettre=null, tq; const toast=x=>{ clearTimeout(tq); const e=$("#toast"); e.classList.toggle("la",!!x); if(x){ e.firstElementChild.textContent=x; tq=setTimeout(()=>{ toast(""); remettre=null },8000) } };
+function oter(p,t,i,carte,clavier){
+  if(carte.classList.contains("part")) return; const ici=conv, refs=conv.projet?conv.refs.get(i):[{c:S.get(conv.id),p,t,i}], faits=[], rang=[...document.querySelectorAll(".idee")].indexOf(carte);
+  for(const r of refs){ const {c,p:q,t:u,i:x}=r, T=c.tri, a={T,P:T.projets,q,u,x,ip:T.projets.indexOf(q),it:q.themes.indexOf(u),ii:u.idees.indexOf(x),id:c.id}; u.idees.splice(a.ii,1); if(!u.idees.length) q.themes.splice(a.it,1); if(!q.themes.length) T.projets.splice(a.ip,1); (T.supprimees??=[]).push(x.titre); faits.push(a); sale.add(c.id) }
+  const vp=conv.projet&&{ii:t.idees.indexOf(i),it:p.themes.indexOf(t)};
+  if(vp){ conv.refs.delete(i); if(vp.ii>=0) t.idees.splice(vp.ii,1); if(!t.idees.length) p.themes.splice(vp.it,1); conv.P=lireProjets().find(P=>P.cle===conv.projet)||conv.P }
+  remettre=()=>{ for(const a of faits.reverse()){ a.u.idees.splice(a.ii,0,a.x); if(!a.q.themes.includes(a.u)) a.q.themes.splice(a.it,0,a.u); if(!a.P.includes(a.q)) a.P.splice(a.ip,0,a.q); const n=a.T.supprimees.lastIndexOf(a.x.titre); if(n>=0) a.T.supprimees.splice(n,1); sale.add(a.id) } clearTimeout(ts); ts=setTimeout(envoyer,300); if(conv&&conv===ici&&vp){ if(vp.ii>=0&&!t.idees.includes(i)) t.idees.splice(vp.ii,0,i); if(!p.themes.includes(t)) p.themes.splice(vp.it,0,t); conv.refs.set(i,refs); conv.P=lireProjets().find(P=>P.cle===conv.projet)||conv.P; touche(true); majBilan() } else if(conv&&conv.projet) ouvrirProjet(conv.projet); else if(conv) touche(true); else dessinerMenu() };
+  toast("Idée supprimée"); carte.classList.add("part"); const h=carte.offsetHeight, suite=()=>{ if(conv!==ici){ clearTimeout(ts); ts=setTimeout(envoyer,300); return dessinerMenu() } if(conv.projet&&!conv.refs.size) return aller("projets"); touche(true); majBilan(); if(clavier) ([...document.querySelectorAll(".ote")][rang]||$("#b-annuler")).focus() };
+  if(doux.matches) return suite(); carte.style.overflow="hidden"; carte.animate([{height:h+"px",opacity:1},{height:0,marginBottom:0,opacity:0}],{duration:300,easing:"cubic-bezier(.2,.8,.2,1)",fill:"forwards"}).finished.then(suite);
+}
+$("#b-annuler").onclick=()=>{ const f=remettre; remettre=null; toast(""); if(f) f() };
 function majBilan(){ const b=$("#bilan"); b.hidden=!conv||!conv.projet; if(b.hidden) return; const l=[...conv.refs.keys()], n=l.filter(i=>i.faite).length; b.firstChild.textContent=fait(n,l.length); b.lastChild.style.setProperty("--p",100*n/l.length+"%") }
 function renommer(p,t,x){ const autre=p.themes.find(y=>y!==t&&norme(y.nom)===norme(x)); if(autre){ autre.idees.push(...t.idees); autre.ouvert=true; p.themes.splice(p.themes.indexOf(t),1) } else t.nom=x }
 function etape(titre,texte,...b){ const d=un("div","etape"); d.append(un("h2","",titre)); if(texte) d.append(un("p","",texte)); if(b.length){ const g=un("div","rang"); g.append(...b); d.append(g) } return d }
@@ -460,7 +477,7 @@ function dessinerIdees(neuf){
   const carte=(p,t,i)=>{ const dedans=t.choisi&&i.prise, a=un("article","idee"+(dedans?" prise":"")+(i.faite?" faite":"")+(neuf&&t.ouvert?" arrive":"")); a.style.setProperty("--i",rang++); const d=un("div"), h=un("h3"), b=un("button"), bas=un("footer"), de=un("div","detail"), dd=un("div"); b.append(auto(un("span","mots",i.titre))); b.setAttribute("aria-pressed",dedans); b.title=i.faite?"Remettre à faire":"Mettre dans le prompt, ou l’enlever"; h.append(b); de.append(dd); d.append(h,de); dd.append(auto(un("p","",i.detail)));
     if(i.points.length){ const u=un("ul"); i.points.forEach(x=>{ const l=un("li"); l.append(auto(un("span","",x))); u.append(l) }); dd.append(u) } i.questions.forEach(q=>dd.append(un("p","question",f("À décider : {0}",q))));
     bas.append(un("span","",G[i.genre])); if(i.statut==="a_decider") bas.append(un("span","","Pas encore tranché")); if(i.phrases.length) bas.append(bouton("Relire le passage",async()=>{ if(conv.projet) await ouvrir(conv.refs.get(i)[0].c.id); relire(i.phrases) },"lien")); if(!conv.projet) bas.append(deplacer(p,t,i)); dd.append(bas);
-    let k=un("span"); if(i.statut!=="ecartee"){ k=un("input"); k.type="checkbox"; k.checked=!!i.faite; k.title=i.faite?"Remettre à faire":"Marquer comme fait"; k.setAttribute("aria-label","Marquer comme fait"); k.onchange=()=>rayer(t,i,k.checked) } a.append(k,d);
+    let k=un("span"); if(i.statut!=="ecartee"){ k=un("input"); k.type="checkbox"; k.checked=!!i.faite; k.title=i.faite?"Remettre à faire":"Marquer comme fait"; k.setAttribute("aria-label","Marquer comme fait"); k.onchange=()=>rayer(t,i,k.checked) } const o=un("button","ote"); o.title="Supprimer cette idée"; o.setAttribute("aria-label","Supprimer cette idée"+" : "+i.titre); o.onclick=()=>oter(p,t,i,a,o.matches(":focus-visible")); a.append(k,d,o);
     b.onclick=()=>{ if(i.faite) return rayer(t,i,false); if(!t.choisi){ t.idees.forEach(x=>x.prise=x===i); t.choisi=true } else i.prise=!i.prise; if(i.prise) choisi=idees().indexOf(p); touche() }; return a };
   const deplacer=(p,t,i)=>{ const s=un("select"); s.setAttribute("aria-label","Changer de thème"); s.add(new Option("Changer de thème","")); p.themes.forEach((x,n)=>{ if(x!==t) s.add(new Option(nomT(x),n)) }); s.add(new Option("Nouveau thème…","+")); s.onchange=()=>{ let v; if(s.value==="+") p.themes.push(v={nom:"",choisi:true,ouvert:true,idees:[]}); else v=p.themes[+s.value]; t.idees.splice(t.idees.indexOf(i),1); v.idees.push(i); v.ouvert=true; if(!t.idees.length) p.themes.splice(p.themes.indexOf(t),1); touche(true); const e=themeDom(v); if(s.value==="+") e.querySelector(".renomme").click(); else viser(e) }; return s };
   const v0=t=>vives(t).length>0&&!restes(t).length; // tout est fait
@@ -474,7 +491,7 @@ function dessinerIdees(neuf){
 }
 const themeDom=t=>[...document.querySelectorAll(".theme")].find(e=>e.t===t), viser=e=>{ if(!e) return; e.scrollIntoView({block:"nearest"}); e.classList.add("vise"); setTimeout(()=>e.classList.remove("vise"),1700) };
 function touche(structure){ // un choix a changé : idées surlignées, prompt et enregistrement suivent
-  copies.clear(); fige=false; garderTri(); if(structure){ const h=$("#idees").scrollTop; dessinerIdees(); $("#idees").scrollTop=h } else for(const e of document.querySelectorAll(".theme")) e.maj(),[...e.querySelectorAll(".idee")].forEach((a,n)=>{ const l=[...vives(e.t),...e.t.idees.filter(i=>i.statut==="ecartee")], i=l[n], on=e.t.choisi&&i.prise, b=a.querySelector("h3 button"), k=a.firstChild; a.classList.toggle("prise",on); a.classList.toggle("faite",!!i.faite); b.setAttribute("aria-pressed",on); b.title=i.faite?"Remettre à faire":"Mettre dans le prompt, ou l’enlever"; if(k.type){ k.checked=!!i.faite; k.title=i.faite?"Remettre à faire":"Marquer comme fait" } }); vueTri(); majBilan(); majPrompt() }
+  copies.clear(); fige=false; garderTri(); if(structure||document.querySelector(".idee.part")){ const h=$("#idees").scrollTop; dessinerIdees(); $("#idees").scrollTop=h } else for(const e of document.querySelectorAll(".theme")) e.maj(),[...e.querySelectorAll(".idee")].forEach((a,n)=>{ const l=[...vives(e.t),...e.t.idees.filter(i=>i.statut==="ecartee")], i=l[n], on=e.t.choisi&&i.prise, b=a.querySelector("h3 button"), k=a.firstChild; a.classList.toggle("prise",on); a.classList.toggle("faite",!!i.faite); b.setAttribute("aria-pressed",on); b.title=i.faite?"Remettre à faire":"Mettre dans le prompt, ou l’enlever"; if(k.type){ k.checked=!!i.faite; k.title=i.faite?"Remettre à faire":"Marquer comme fait" } }); vueTri(); majBilan(); majPrompt() }
 function relire(ids){ montrer("texte"); const e=ids.map(i=>document.querySelector(`.ligne[data-id="${i}"]`)).filter(Boolean); if(!e.length) return; e[0].scrollIntoView({block:"center"}); e.forEach(x=>{ x.classList.remove("vue"); void x.offsetWidth; x.classList.add("vue"); setTimeout(()=>x.classList.remove("vue"),2500) }) }
 function vueTri(){ const c=conv, n=idees().reduce((a,p)=>a+toutes(p).filter(i=>i.statut!=="ecartee").length,0), b=$("#b-trier"); if(c&&c.projet) return; $("#o-idees").replaceChildren("Idées"+(n?` (${n})`:"")); $("#o-texte").replaceChildren("Conversation"); for(const o of ["idees","texte"]){ const t=$("#o-"+o); t.setAttribute("aria-selected",onglet===o); if(onglet===o) t.append(un("i")) }
   b.hidden=!c||!c.lignes.length||finition||tri.etat==="en_cours"||(onglet==="idees"&&(!c.tri||tri.etat==="site"&&tri.id===c.id)); b.textContent=c&&c.tri?(c.lignes.length>c.tri.nb?"Retrier avec la suite":sansTheme()?"Ranger par thème":"Retrier"):"Trier les idées" }
@@ -565,7 +582,7 @@ function demanderSuppr(x){ cible=x; const P=!!x.cle; $("#t-suppr").textContent=P
 $("#b-suppr").onclick=()=>demanderSuppr(conv.projet?conv.P:conv);
 $("#b-suppr-oui").onclick=async()=>{
   const x=cible, P=!!x.cle; $("#d-suppr").close(); await envoyer();
-  if(P) for(const c of [...S.values()]){ const v=c.tri.projets.filter((p,n)=>cleP(c,p,n)!==x.cle); if(v.length===c.tri.projets.length) continue; c.tri.projets=v; if(v.length) sale.add(c.id); else { S.delete(c.id); await api("conversation",{id:c.id,tri:null}) } }
+  if(P) for(const c of [...S.values()]){ const v=c.tri.projets.filter((p,n)=>cleP(c,p,n)!==x.cle); if(v.length===c.tri.projets.length) continue; const o=c.tri.projets.filter(p=>!v.includes(p)); c.tri.projets=v; if(v.length){ (c.tri.supprimees??=[]).push(...o.flatMap(toutes).map(i=>i.titre)); sale.add(c.id) } else { S.delete(c.id); await api("conversation",{id:c.id,tri:null}) } }
   else { await api("conversation",{id:x.id,supprimer:true}); E.conversations=E.conversations.filter(c=>c.id!==x.id); S.delete(x.id) }
   await envoyer(); const e=!conv&&[...document.querySelectorAll(".rangs>li")].find(l=>l.dataset.cle===(P?x.cle:x.id)); if(!e) return aller(P?"projets":"conversations");
   e.classList.add("part"); setTimeout(dessinerMenu,doux.matches?0:340);

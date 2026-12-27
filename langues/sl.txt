@@ -143,6 +143,8 @@ Končani
 Narejeno: {0} od {1}
 Označi kot narejeno
 Vrni med nedokončane
+Izbriši to idejo
+Ideja izbrisana
 Izbrišem ta projekt?
 Njegove ideje bodo dokončno izbrisane. Besedilo pogovorov ostane.
 Njegove ideje bodo izginile tudi iz projektov.

@@ -143,6 +143,8 @@ Valmiit
 Tehty: {0} / {1}
 Merkitse tehdyksi
 Palauta tekemättömäksi
+Poista tämä idea
+Idea poistettu
 Poistetaanko tämä projekti?
 Sen ideat poistetaan lopullisesti. Keskustelujen teksti säilyy.
 Sen ideat katoavat myös projekteista.

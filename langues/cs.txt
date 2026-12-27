@@ -143,6 +143,8 @@ Dokončené
 Hotovo: {0} z {1}
 Označit jako hotové
 Vrátit mezi nehotové
+Smazat tento nápad
+Nápad smazán
 Smazat tento projekt?
 Jeho nápady budou nadobro smazány. Text konverzací zůstane.
 Její nápady zmizí i z projektů.
