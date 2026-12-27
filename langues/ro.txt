@@ -1,0 +1,269 @@
+Înapoi la ecranul principal
+Conversațiile tale vor apărea aici.
+Setări
+Titlul conversației
+Șterge
+Începe să notezi
+Eu
+Prieteni
+Idei
+Conversație
+Conversații
+Sortează ideile
+Prompt pentru Claude Code
+Aruncați idei, pleacă cu un prompt.
+Parlote ascultă apelul vostru pe Discord, grupează ideile pe teme și le transformă în prompturi pentru Claude Code.
+În plin joc, {0} marchează ultimul minut ca important.
+Înapoi la conversația în curs
+Sunt singur
+Un ultim lucru de instalat
+Ca să scrie ce spuneți fără să trimită sunetul pe internet, Parlote are nevoie de un model de recunoaștere vocală: Whisper, de la OpenAI, descărcat o singură dată de pe Hugging Face.
+Descarcă ({0} MB)
+{0} MB din {1} MB
+Pauză
+Repornește descărcarea
+Azi la {0}
+Ieri la {0}
+{0} la {1}
+În curs
+1 frază
+{0} fraze
+Parlote ascultă
+
+Oprește
+Termin de scris…
+Recunoașterea se pregătește, puteți vorbi deja.
+Vorbește, textul apare la sfârșitul fiecărei fraze.
+Vorbiți în același timp…
+Te ascult…
+{0} vorbește…
+{0} vorbesc…
+Un prieten vorbește…
+Corectează
+Șterge
+Discord nu este deschis. Pornește-l, Parlote îl va găsi singur.
+Windows nu poate izola Discord: Parlote ascultă tot sunetul PC-ului. Oprește muzica și videoclipurile.
+Sunetul PC-ului nu poate fi ascultat. Verifică dacă sunt conectate căști sau boxe.
+Microfonul tău nu răspunde. Verifică-l în setări sau permite-l în Windows: Confidențialitate, apoi Microfon.
+Recunoașterea vocală nu a pornit. Oprește și începe din nou. Dacă se repetă, repornește Parlote.
+Placa video nu răspunde: textul va veni cu întârziere.
+
+Prietenii tăi știu?
+Multe țări, printre care Franța, interzic captarea cuvintelor private ale cuiva fără acord. Cere-le acordul înainte, de exemplu cu acest mesaj:
+Am o aplicație care scrie ce spunem ca să ne sorteze ideile. Sunetul rămâne pe PC-ul meu și nu este păstrat, dar textul este trimis la Claude, un AI. Sunteți de acord?
+Copiază mesajul
+Mesaj copiat
+Separă fiecare voce cu un bot
+Sunt de acord, începe
+Anulează
+Ștergi această conversație?
+Textul și fișierul cu notițe vor fi șterse definitiv.
+
+Claude vă sortează ideile
+Grupează ideile pe teme și lasă glumele deoparte. De obicei durează mai puțin de un minut.
+Cum vrei să sortezi ideile?
+Cu un abonament Claude
+Totul se face automat, fără să copiezi nimic. Trebuie instalat Claude Code: se deschide o fereastră neagră, iar când termină, revino aici.
+Instalează Claude Code
+Încearcă din nou
+Cu un cont Claude gratuit
+Copiezi conversația în claude.ai, apoi aduci răspunsul în Parlote. Socotește cel mult o oră de conversație.
+Folosește contul meu gratuit
+Conectează Claude Code la contul tău
+Ai nevoie de un abonament Claude. Se va deschide o fereastră neagră care te duce la pagina de conectare. După ce te-ai conectat, închide-o și revino aici.
+Conectează-te
+Am un cont gratuit
+Sortarea nu a reușit
+O altă sortare este deja în curs. Așteaptă să se termine.
+Claude Code a răspuns:
+Absolut nimic.
+Folosește claude.ai
+Claude a răspuns într-un format neașteptat.
+Parlote nu a putut comunica cu Claude Code.
+Sortează cu contul tău Claude
+Un cont gratuit este de ajuns. Apoi Parlote grupează ideile pe teme.
+Această conversație are peste o oră de vorbire. Cu un cont gratuit, Claude o poate refuza sau se poate opri înainte de final.
+Am un abonament
+Copiază conversația
+Parlote o copiază cu instrucțiunile de sortare, apoi deschide claude.ai în browser.
+Copiază și deschide Claude
+Copiază din nou
+Lipește-o în Claude
+Apasă Ctrl + V în caseta de mesaj, apoi trimite. Dacă textul devine un atașament, scrie „Sortează asta” alături.
+Adu răspunsul
+Când Claude a terminat, apasă pe pictograma de copiere de sub răspuns. Revino aici și lipește-l.
+Lipește răspunsul
+Textul copiat este tot cel din Parlote. Copiază răspunsul lui Claude cu pictograma de copiere de sub mesaj.
+Lipsește sfârșitul răspunsului. Așteaptă să termine Claude de scris, apoi copiază-l în întregime.
+Textul copiat nu este răspunsul lui Claude. Copiază-l cu pictograma de copiere de sub mesaj și încearcă din nou.
+
+Ideile se vor sorta la final
+Nu trebuie să rămâneți la un singur subiect: la final, Claude pune fiecare idee în tema ei. Poți sorta și acum ce s-a spus deja.
+Sortează acum
+Ideile nu sunt încă sortate
+Nicio idee de realizat în acest apel
+Tot textul este în fila Conversație. Evidențiază o frază ca să-i arăți lui Claude că e importantă, apoi sortează din nou.
+Sortează din nou
+Sortează din nou cu restul
+Grupează pe teme
+Funcție nouă
+Eroare
+Interfață
+Altele
+Pune în prompt sau scoate
+De decis: {0}
+Încă nedecis
+Vezi pasajul
+Schimbă tema
+Temă nouă…
+1 idee
+{0} idei
+1 idee respinsă
+{0} idei respinse
+Redenumește
+Numele temei
+Copiază această temă
+Copiat
+Copiază un prompt doar cu această temă
+Proiect fără nume
+Numele proiectului
+
+Teme de pus în prompt
+Numărul de prompturi
+Un singur prompt
+Unul pe temă
+Tema anterioară
+Tema următoare
+Textul promptului
+Copiază promptul
+Tot
+{0} din {1}
+Bifează o temă sau apasă pe o idee ca să o pui în prompt.
+Promptul apare aici după ce ideile sunt sortate.
+Pornește din nou de la idei
+Modificat manual
+Copiază „{0}”
+Prompt copiat, lipește-l în Claude Code
+Copiat, acesta era ultimul
+Copiat. Urmează: {0}
+
+Microfonul meu
+Cel implicit din Windows
+Vocile prietenilor mei
+Doar Discord
+Tot sunetul PC-ului (Discord în browser)
+Bot Discord (separă fiecare voce)
+Vorbim
+Adaugă o limbă
+Toate limbile
+Cu puține limbi, Parlote greșește mai rar.
+Cuvinte de recunoscut corect
+Nume de proiecte, instrumente sau jocuri, separate prin virgule.
+Sortarea ideilor
+Automată, cu un abonament Claude
+Limba promptului
+Limba Parlote
+Numele meu în notițe
+Închide
+Deschide dosarul cu notițe
+
+Botul Discord
+Intră în canalul tău vocal și primește separat vocea fiecăruia. Nu poate intra în apeluri private.
+Configurează botul
+Botul meu: {0}
+Cont Discord: {0}
+Conectează-ți contul Discord
+Se deschide browserul și Discord îți cere acordul. Parlote vede doar numele tău, niciodată parola sau mesajele.
+Conectează-te cu Discord
+Deschid Discord…
+Ia-o de la capăt
+Termină în browser, apoi revino aici.
+Conectat: {0}
+Adaugă botul pe serverul tău
+O dată pentru fiecare server, de către cineva care îl administrează. Alege serverul, apoi apasă pe „Autorizează”.
+Adaugă pe un server
+Gata
+Deconectează-te
+Folosește botul meu
+Folosește botul Parlote
+Uită acest bot
+Creează botul
+Discord se deschide în browser. Dă-i botului un nume, apoi apasă pe „Create”.
+Deschide site-ul Discord
+Lipește tokenul lui
+În stânga, apasă pe „Bot”, apoi pe „Reset Token”, și copiază tokenul. Nu-l da nimănui: permite controlul botului.
+Tokenul botului
+Verifică tokenul
+Verific…
+Este salvat pe acest PC, protejat de Windows.
+Este pe: {0}
+Gata
+Acesta nu este un token de bot. Copiază-l pe cel care apare după „Reset Token”.
+Discord respinge acest token. Fă din nou „Reset Token” și copiază-l pe cel nou. Poți folosi și botul Parlote.
+Niciun răspuns. Verifică conexiunea la internet și încearcă din nou.
+Windows nu a putut proteja tokenul. Repornește PC-ul și încearcă din nou.
+Botul nu a putut porni. Poate că antivirusul l-a blocat.
+Botul Parlote nu este încă deschis tuturor. Între timp, poți folosi propriul tău bot.
+
+Botul se conectează la Discord…
+Botul intră în canalul „{0}”…
+Botul nu a putut intra în canal. Dă-i dreptul să se conecteze, apoi ieși din canal și revino.
+Intră într-un canal vocal: botul vine singur.
+Dacă nu vine, nu este încă pe acel server.
+Adaugă botul
+Botul ascultă deja pe acest server, pentru {0}. După aceea vine la tine.
+Botul nu este pe niciun server. Adaugă-l din setări.
+Cineva a scos botul din canal. Ca să revină, ieși din canal și intră din nou.
+Legătura cu Discord s-a întrerupt. Botul încearcă din nou singur.
+Discord respinge tokenul botului. Introdu-l din nou din setări.
+Contul tău Discord nu mai este conectat la Parlote. Oprește, apoi reconectează-l din setări.
+Parlote notează deja pe alt PC cu contul tău Discord.
+Prea mulți oameni folosesc botul acum. Încearcă puțin mai târziu.
+Botul Parlote nu răspunde. Încearcă mai târziu sau alege „Doar Discord” în setări.
+Botul s-a oprit. Oprește, apoi începe din nou să notezi.
+Botul nu are voie să scrie în chatul canalului, așa că prietenii tăi nu își pot da acordul. Dă-i acest drept în Discord.
+{0} nu a apăsat încă pe „Accept” în chatul canalului „{1}”. Vocea nu este notată.
+{0} nu au apăsat încă pe „Accept” în chatul canalului „{1}”. Vocile lor nu sunt notate.
+
+Accept
+Nu mă nota
+Parlote notează acest apel pentru {0}.
+Vocea ta devine text pe PC-ul acestei persoane. Sunetul nu este înregistrat niciodată. Textul este apoi sortat de Claude, un AI.
+Sunt notați doar cei care apasă pe „Accept”. Te poți răzgândi oricând.
+Notați: {0}
+Nenotați: {0}
+Parlote nu mai notează.
+Parlote nu a putut intra în acest canal.
+
+Conversație din {0}
+Idei sortate
+de decis
+respinsă
+Modelul nu poate fi scris pe disc.
+Conexiunea s-a întrerupt. Repornește: descărcarea continuă de unde a rămas.
+Discul este plin: sunt necesari aproximativ 600 MB liberi.
+Hugging Face a răspuns {0}. Încearcă din nou peste câteva minute.
+Nu se poate accesa huggingface.co. Verifică conexiunea la internet.
+Fișierul primit era deteriorat și a fost șters. Repornește descărcarea.
+Windows nu a putut porni Claude Code.
+Claude nu a răspuns în patru minute.
+Gata, ești conectat
+Poți închide această filă și te poți întoarce în Parlote.
+Conectarea nu a reușit
+Întoarce-te în Parlote și apasă din nou pe „Conectează-te cu Discord”.
+Parlote nu a putut porni: Windows refuză să deschidă un port local.
+
+Vreau să dezvolt proiectul meu {0}.
+Vreau să creez un proiect nou {0}.
+Vreau să lucrez la tema {0} din proiectul meu {1}.
+Iată ideea aleasă.
+Iată ideile alese, în ordinea în care vreau să le fac.
+eroare de corectat
+Înainte de a programa:
+Rămâi la această temă. Celelalte vor veni în altă cerere: {0}.
+Uită-te la codul proiectului și spune-mi în câteva rânduri ce ai înțeles.
+Spune-mi în câteva rânduri ce ai înțeles și ce tehnologii recomanzi.
+Pune-mi întrebările marcate „De decis” și, în plus, doar pe cele care te blochează.
+Pentru o eroare, găsește mai întâi cauza și explică-mi-o.
+Pentru ce se vede pe ecran, arată-mi mai întâi o machetă.
+Propune un plan scurt, apoi așteaptă acordul meu înainte de a modifica fișiere.

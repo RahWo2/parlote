@@ -1,6 +1,6 @@
 // Moteur de transcription : un processus séparé, piloté par stdin/stdout.
-// Entrée  : [u32 id][u32 mode][u32 nVocab][u32 nEch][vocab utf-8][int16 16 kHz mono]
-//           mode : 0 = français ou anglais au choix, 1 = français, 2 = anglais ; bits 8+ = dernière langue entendue
+// Entrée  : [u32 id][u32 0][u32 nTexte][u32 nEch][texte utf-8][int16 16 kHz mono]
+//           texte : « langues possibles;dernière langue entendue », puis un retour à la ligne et le vocabulaire. Exemple : fr,en;fr. « * » : toutes
 // Sortie  : une ligne JSON par segment.
 #include "whisper.h"
 #include "json.hpp"
@@ -51,10 +51,10 @@ int moteur_main(const std::string& modele, bool gpu){
   int nth=std::max(2,std::min(8,(int)std::thread::hardware_concurrency()/2));
   bool surGpu=false;
   surGpu=gpu && (ggml_backend_dev_by_type(GGML_BACKEND_DEVICE_TYPE_GPU)||ggml_backend_dev_by_type(GGML_BACKEND_DEVICE_TYPE_IGPU));
-  const int idFr=whisper_lang_id("fr"), idEn=whisper_lang_id("en");
+  const int idFr=whisper_lang_id("fr"), idEn=whisper_lang_id("en"), nL=whisper_lang_max_id()+1;
   { // premier passage à vide : prépare le GPU pour que la première phrase ne traîne pas
     std::vector<float> z(16000,0.f); auto p=whisper_full_default_params(WHISPER_SAMPLING_GREEDY);
-    p.print_progress=p.print_realtime=p.print_timestamps=p.print_special=false; p.language="fr"; p.n_threads=nth; p.single_segment=true; p.max_tokens=4;
+    p.print_progress=p.print_realtime=p.print_timestamps=p.print_special=false; p.language="en"; p.n_threads=nth; p.single_segment=true; p.max_tokens=4;
     if(whisper_full(ctx,p,z.data(),(int)z.size())!=0){ dire({{"etat","erreur"},{"detail","calcul"}}); return 3; }
   }
   dire({{"etat","pret"},{"gpu",surGpu}});
@@ -67,15 +67,19 @@ int moteur_main(const std::string& modele, bool gpu){
     const int marge=16000*3/10;
     std::vector<float> f((size_t)std::max<int>((int)s.size()+2*marge,16000*5/4),0.f);
     for(size_t i=0;i<s.size();i++) f[marge+i]=s[i]/32768.f;
-    int mode=h[1]&0xff, derniere=(h[1]>>8)&0xff; int lang=mode==2?idEn:idFr; float conf=1.f;
-    if(mode==0){
-      std::vector<float> pr(whisper_lang_max_id()+1,0.f);
+    std::string choix=voc.substr(0,voc.find('\n')), avant; voc=voc.find('\n')==std::string::npos?"":voc.substr(voc.find('\n')+1);
+    if(size_t v=choix.find(';'); v!=std::string::npos){ avant=choix.substr(v+1); choix.resize(v); }
+    std::vector<int> L; for(size_t a=0;a<choix.size();){ size_t b=std::min(choix.find(',',a),choix.size()); int l=whisper_lang_id(choix.substr(a,b-a).c_str()); if(l>=0&&std::find(L.begin(),L.end(),l)==L.end()) L.push_back(l); a=b+1; }
+    if(L.empty()) for(int l=0;l<nL;l++) L.push_back(l);
+    int lang=L[0]; float conf=1.f;
+    if(L.size()>1){
+      const int derniere=avant.empty()?-1:whisper_lang_id(avant.c_str()); if(derniere>=0&&std::find(L.begin(),L.end(),derniere)!=L.end()) lang=derniere;
+      std::vector<float> pr(nL,0.f);
       if(whisper_pcm_to_mel(ctx,f.data(),(int)f.size(),nth)==0 && whisper_lang_auto_detect(ctx,0,nth,pr.data())>=0){
-        float a=pr[idFr]+1e-6f, b=pr[idEn]+1e-6f;
-        // une phrase très courte ne suffit pas à changer de langue
-        float poids=s.size()<16000*3/2?4.f:1.5f;
-        if(derniere==1) a*=poids; else if(derniere==2) b*=poids;
-        lang=a>=b?idFr:idEn; conf=std::max(a,b)/(a+b);
+        // une phrase très courte ne suffit pas à changer de langue, surtout s'il y en a beaucoup de possibles
+        float poids=s.size()<16000*3/2?(L.size()>3?10.f:4.f):1.5f, max=-1.f, total=0.f;
+        for(int l:L){ float x=(pr[l]+1e-6f)*(l==derniere?poids:1.f); total+=x; if(x>max){ max=x; lang=l; } }
+        conf=max/total;
       }
     }
     auto p=whisper_full_default_params(surGpu?WHISPER_SAMPLING_BEAM_SEARCH:WHISPER_SAMPLING_GREEDY);
@@ -83,7 +87,7 @@ int moteur_main(const std::string& modele, bool gpu){
     p.n_threads=nth; p.language=whisper_lang_str(lang); p.translate=false; p.no_context=true; p.no_timestamps=true;
     p.suppress_blank=true; p.suppress_nst=true; p.beam_search.beam_size=5; p.greedy.best_of=2;
     std::string amorce;
-    if(!voc.empty()) amorce=(lang==idFr?"On parle de ":"We are talking about ")+voc+".";
+    if(!voc.empty()) amorce=(lang==idFr?"On parle de ":lang==idEn?"We are talking about ":"")+voc+".";
     p.initial_prompt=amorce.empty()?nullptr:amorce.c_str();
     json r={{"id",h[0]}};
     if(whisper_full(ctx,p,f.data(),(int)f.size())!=0){ r["echec"]=true; dire(r); continue; }

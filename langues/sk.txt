@@ -1,0 +1,269 @@
+Späť na úvodnú obrazovku
+Tu sa objavia tvoje konverzácie.
+Nastavenia
+Názov konverzácie
+Odstrániť
+Začať zapisovať
+Ja
+Kamaráti
+Nápady
+Konverzácia
+Konverzácie
+Roztriediť nápady
+Prompt pre Claude Code
+Hádžte nápady, odíď s promptom.
+Parlote počúva váš hovor na Discorde, zoskupí nápady podľa tém a urobí z nich prompty pre Claude Code.
+Uprostred hry {0} označí poslednú minútu ako dôležitú.
+Späť k prebiehajúcej konverzácii
+Som sám
+Zostáva nainštalovať jednu vec
+Aby Parlote mohol zapisovať vaše slová bez posielania zvuku na internet, potrebuje model na rozpoznávanie reči: Whisper od OpenAI, stiahnutý len raz z Hugging Face.
+Stiahnuť ({0} MB)
+{0} MB z {1} MB
+Pozastaviť
+Spustiť sťahovanie znova
+Dnes o {0}
+Včera o {0}
+{0} o {1}
+Prebieha
+1 veta
+Vety: {0}
+Parlote počúva
+
+Zastaviť
+Dopisujem…
+Rozpoznávanie sa pripravuje, už môžete hovoriť.
+Hovor, text sa objaví na konci každej vety.
+Hovoríte naraz…
+Počúvam ťa…
+Hovorí {0}…
+Hovoria {0}…
+Hovorí kamarát…
+Upraviť
+Zmazať
+Discord nie je otvorený. Spusti ho, Parlote ho nájde sám.
+Windows nevie oddeliť Discord: Parlote počúva všetok zvuk počítača. Vypni hudbu a videá.
+Zvuk počítača sa nedá počúvať. Skontroluj, či sú pripojené slúchadlá alebo reproduktory.
+Tvoj mikrofón neodpovedá. Skontroluj ho v nastaveniach alebo ho povoľ vo Windows: Súkromie, potom Mikrofón.
+Rozpoznávanie reči sa nespustilo. Zastav a začni znova. Ak to pretrváva, reštartuj Parlote.
+Grafická karta neodpovedá: text bude prichádzať s oneskorením.
+
+Vedia o tom tvoji kamaráti?
+Mnohé krajiny, napríklad Francúzsko, zakazujú zachytávať niečie súkromné slová bez súhlasu. Opýtaj sa vopred, napríklad touto správou:
+Mám aplikáciu, ktorá zapisuje, čo hovoríme, aby roztriedila naše nápady. Zvuk zostáva v mojom počítači a neukladá sa, ale text sa posiela Claude, umelej inteligencii. Súhlasíte?
+Kopírovať správu
+Správa skopírovaná
+Oddeliť každý hlas pomocou bota
+Súhlasia, začať
+Zrušiť
+Odstrániť túto konverzáciu?
+Text aj súbor s poznámkami budú navždy zmazané.
+
+Claude triedi vaše nápady
+Zoskupí nápady podľa tém a vynechá vtipy. Zvyčajne to trvá menej ako minútu.
+Ako chceš roztriediť nápady?
+S predplatným Claude
+Všetko prebehne samo, bez kopírovania. Treba nainštalovať Claude Code: otvorí sa čierne okno, a keď skončí, vráť sa sem.
+Nainštalovať Claude Code
+Skúsiť znova
+S bezplatným účtom Claude
+Skopíruješ konverzáciu do claude.ai a potom prinesieš odpoveď do Parlote. Počítaj najviac s hodinou konverzácie.
+Použiť môj bezplatný účet
+Prepoj Claude Code so svojím účtom
+Potrebuješ predplatné Claude. Otvorí sa čierne okno a dovedie ťa na prihlasovaciu stránku. Po prihlásení ho zavri a vráť sa sem.
+Prihlásiť sa
+Mám bezplatný účet
+Triedenie sa nepodarilo
+Už prebieha iné triedenie. Počkaj, kým skončí.
+Claude Code odpovedal:
+Vôbec nič.
+Použiť claude.ai
+Claude odpovedal v neočakávanom formáte.
+Parlote sa nemohol spojiť s Claude Code.
+Roztrieď pomocou svojho účtu Claude
+Stačí bezplatný účet. Parlote potom zoskupí nápady podľa tém.
+Táto konverzácia má viac ako hodinu reči. S bezplatným účtom ju Claude môže odmietnuť alebo skončiť predčasne.
+Mám predplatné
+Skopíruj konverzáciu
+Parlote ju skopíruje s pokynmi a otvorí claude.ai v prehliadači.
+Kopírovať a otvoriť Claude
+Kopírovať znova
+Vlož ju do Claude
+Stlač Ctrl + V v poli správy a odošli. Ak sa text zmení na prílohu, napíš vedľa „Roztrieď to“.
+Prines odpoveď
+Keď Claude skončí, klikni na ikonu kopírovania pod odpoveďou. Vráť sa sem a vlož ju.
+Vložiť odpoveď
+Skopírovaný text je stále ten z Parlote. Skopíruj odpoveď od Claude ikonou kopírovania pod správou.
+Chýba koniec odpovede. Počkaj, kým Claude dopíše, a skopíruj ju celú.
+Skopírovaný text nie je odpoveď od Claude. Skopíruj ju ikonou kopírovania pod správou a skús to znova.
+
+Nápady sa roztriedia na konci
+Nemusíte zostať pri jednej téme: na konci Claude zaradí každý nápad do jeho témy. Už teraz môžeš roztriediť, čo doteraz zaznelo.
+Roztriediť teraz
+Nápady ešte nie sú roztriedené
+V tomto hovore nie je žiadny nápad na realizáciu
+Celý text je na karte Konverzácia. Zvýrazni vetu, aby Claude vedel, že je dôležitá, a roztrieď znova.
+Roztriediť znova
+Roztriediť znova aj so zvyškom
+Zoskupiť podľa tém
+Nová funkcia
+Chyba
+Rozhranie
+Iné
+Pridať do promptu alebo odobrať
+Na rozhodnutie: {0}
+Zatiaľ nerozhodnuté
+Zobraziť pasáž
+Zmeniť tému
+Nová téma…
+1 nápad
+Nápady: {0}
+1 zamietnutý nápad
+Zamietnuté nápady: {0}
+Premenovať
+Názov témy
+Kopírovať túto tému
+Skopírované
+Skopíruje prompt len s touto témou
+Projekt bez názvu
+Názov projektu
+
+Témy do promptu
+Počet promptov
+Jeden prompt
+Jeden na tému
+Predchádzajúca téma
+Ďalšia téma
+Text promptu
+Kopírovať prompt
+Všetko
+{0} z {1}
+Zaškrtni tému alebo klikni na nápad a pridaj ho do promptu.
+Prompt sa tu objaví, keď budú nápady roztriedené.
+Začať znova od nápadov
+Upravené ručne
+Kopírovať „{0}“
+Prompt skopírovaný, vlož ho do Claude Code
+Skopírované, to bol posledný
+Skopírované. Ďalej: {0}
+
+Môj mikrofón
+Predvolený vo Windows
+Hlasy mojich kamarátov
+Len Discord
+Všetok zvuk počítača (Discord v prehliadači)
+Discord bot (oddelí každý hlas)
+Hovoríme
+Pridať jazyk
+Všetky jazyky
+Čím menej jazykov, tým menej sa Parlote mýli.
+Slová, ktoré musia sedieť
+Názvy projektov, nástrojov alebo hier oddelené čiarkami.
+Triedenie nápadov
+Automatické, s predplatným Claude
+Jazyk promptu
+Jazyk Parlote
+Moje meno v poznámkach
+Zavrieť
+Otvoriť priečinok s poznámkami
+
+Discord bot
+Pripojí sa do tvojho hlasového kanála a dostáva hlas každého zvlášť. Do súkromných hovorov nemôže.
+Nastaviť bota
+Môj bot: {0}
+Účet Discord: {0}
+Prepoj svoj účet Discord
+Otvorí sa prehliadač a Discord ťa požiada o povolenie. Parlote vidí len tvoje meno, nikdy heslo ani správy.
+Prihlásiť sa cez Discord
+Otváram Discord…
+Začať odznova
+Dokonči to v prehliadači a vráť sa sem.
+Pripojené: {0}
+Pridaj bota na svoj server
+Raz pre každý server, urobí to niekto, kto ho spravuje. Vyber server a klikni na „Autorizovať“.
+Pridať na server
+Hotovo
+Odhlásiť sa
+Použiť vlastného bota
+Použiť bota Parlote
+Zabudnúť tohto bota
+Vytvor bota
+Discord sa otvorí v prehliadači. Pomenuj bota a klikni na „Create“.
+Otvoriť stránku Discordu
+Vlož jeho token
+Vľavo klikni na „Bot“, potom na „Reset Token“ a skopíruj token. Nikomu ho nedávaj: umožňuje bota ovládať.
+Token bota
+Skontrolovať token
+Kontrolujem…
+Je uložený v tomto počítači, chránený Windows.
+Je na: {0}
+Hotovo
+Toto nie je token bota. Skopíruj ten, ktorý sa objaví po „Reset Token“.
+Discord tento token odmieta. Urob znova „Reset Token“ a skopíruj nový. Môžeš použiť aj bota Parlote.
+Žiadna odpoveď. Skontroluj pripojenie na internet a skús to znova.
+Windows nedokázal token ochrániť. Reštartuj počítač a skús to znova.
+Bot sa nemohol spustiť. Možno ho zablokoval antivírus.
+Bot Parlote ešte nie je otvorený všetkým. Zatiaľ môžeš použiť vlastného bota.
+
+Bot sa pripája k Discordu…
+Bot vstupuje do kanála „{0}“…
+Bot nemohol vstúpiť do kanála. Daj mu právo pripojiť sa, potom odíď z kanála a vráť sa.
+Vstúp do hlasového kanála: bot príde sám.
+Ak nepríde, ešte na tom serveri nie je.
+Pridať bota
+Bot už na tomto serveri počúva, zapisuje pre: {0}. Potom príde k tebe.
+Bot nie je na žiadnom serveri. Pridaj ho v nastaveniach.
+Niekto bota z kanála odobral. Aby sa vrátil, odíď z kanála a znova príď.
+Spojenie s Discordom sa prerušilo. Bot to sám skúša znova.
+Discord odmieta token bota. Zadaj ho znova v nastaveniach.
+Tvoj účet Discord už nie je prepojený s Parlote. Zastav a prepoj ho znova v nastaveniach.
+Parlote už zapisuje na inom počítači s tvojím účtom Discord.
+Bota teraz používa priveľa ľudí. Skús to o niečo neskôr.
+Bot Parlote neodpovedá. Skús to neskôr alebo v nastaveniach vyber „Len Discord“.
+Bot sa zastavil. Zastav a začni zapisovať znova.
+Bot nesmie písať do četu kanála, takže tvoji kamaráti nemôžu dať súhlas. Povoľ mu to na Discorde.
+{0} zatiaľ nekliká na „Súhlasím“ v čete kanála „{1}“. Tento hlas sa nezapisuje.
+{0} zatiaľ neklikajú na „Súhlasím“ v čete kanála „{1}“. Tieto hlasy sa nezapisujú.
+
+Súhlasím
+Mňa nezapisovať
+Parlote zapisuje tento hovor pre: {0}.
+Tvoj hlas sa na počítači toho človeka zmení na text. Zvuk sa nikdy nenahráva. Text potom roztriedi Claude, umelá inteligencia.
+Zapisujú sa len tí, čo kliknú na „Súhlasím“. Názor môžeš kedykoľvek zmeniť.
+Zapisuje sa: {0}
+Nezapisuje sa: {0}
+Parlote prestal zapisovať.
+Parlote nemohol vstúpiť do tohto kanála.
+
+Konverzácia z {0}
+Roztriedené nápady
+na rozhodnutie
+zamietnuté
+Model sa nedá zapísať na disk.
+Spojenie sa prerušilo. Spusti to znova: sťahovanie bude pokračovať tam, kde skončilo.
+Disk je plný: treba asi 600 MB voľného miesta.
+Hugging Face odpovedal {0}. Skús to znova o pár minút.
+Nedá sa spojiť s huggingface.co. Skontroluj pripojenie na internet.
+Stiahnutý súbor bol poškodený a bol zmazaný. Spusti sťahovanie znova.
+Windows nedokázal spustiť Claude Code.
+Claude neodpovedal do štyroch minút.
+Hotovo, si pripojený
+Môžeš zavrieť túto kartu a vrátiť sa do Parlote.
+Prihlásenie sa nepodarilo
+Vráť sa do Parlote a klikni znova na „Prihlásiť sa cez Discord“.
+Parlote sa nemohol spustiť: Windows odmieta otvoriť miestny port.
+
+Chcem rozvíjať svoj projekt {0}.
+Chcem vytvoriť nový projekt {0}.
+Chcem pracovať na téme {0} vo svojom projekte {1}.
+Tu je vybraný nápad.
+Tu sú vybrané nápady v poradí, v akom ich chcem urobiť.
+chyba na opravu
+Skôr než začneš programovať:
+Drž sa tejto témy. Ostatné prídu v inej požiadavke: {0}.
+Pozri si kód projektu a povedz mi v pár vetách, čo si pochopil.
+Povedz mi v pár vetách, čo si pochopil a aké technológie odporúčaš.
+Polož mi otázky označené „Na rozhodnutie“ a okrem nich len tie, ktoré ťa blokujú.
+Pri chybe najprv nájdi príčinu a vysvetli mi ju.
+Pri všetkom, čo vidno na obrazovke, mi najprv ukáž návrh.
+Navrhni krátky plán a počkaj na môj súhlas, kým zmeníš súbory.

@@ -1,0 +1,269 @@
+Takaisin alkuun
+Keskustelusi ilmestyvät tähän.
+Asetukset
+Keskustelun otsikko
+Poista
+Aloita muistiinpanot
+Minä
+Kaverit
+Ideat
+Keskustelu
+Keskustelut
+Lajittele ideat
+Kehote Claude Codelle
+Heitelkää ideoita, lähde kehote mukanasi.
+Parlote kuuntelee Discord-puheluanne, ryhmittelee ideat aiheittain ja tekee niistä kehotteita Claude Codelle.
+Kesken pelin {0} merkitsee viime minuutin tärkeäksi.
+Takaisin käynnissä olevaan keskusteluun
+Olen yksin
+Vielä yksi asennettava
+Jotta puheenne voidaan kirjoittaa lähettämättä ääntä internetiin, Parlote tarvitsee puheentunnistusmallin: OpenAI:n Whisper, joka ladataan kerran Hugging Facesta.
+Lataa ({0} Mt)
+{0} Mt / {1} Mt
+Keskeytä
+Käynnistä lataus uudelleen
+Tänään klo {0}
+Eilen klo {0}
+{0} klo {1}
+Käynnissä
+1 lause
+{0} lausetta
+Parlote kuuntelee
+
+Lopeta
+Kirjoitan loppuun…
+Puheentunnistus valmistautuu, voitte jo puhua.
+Puhu, teksti ilmestyy jokaisen lauseen lopussa.
+Puhutte yhtä aikaa…
+Kuuntelen sinua…
+{0} puhuu…
+{0} puhuvat…
+Kaveri puhuu…
+Korjaa
+Poista
+Discord ei ole auki. Käynnistä se, niin Parlote löytää sen itse.
+Windows ei pysty erottamaan Discordia: Parlote kuuntelee koneen kaikkea ääntä. Sulje musiikki ja videot.
+Koneen ääntä ei voi kuunnella. Tarkista, että kuulokkeet tai kaiuttimet on kytketty.
+Mikrofonisi ei vastaa. Tarkista se asetuksista tai salli se Windowsissa: Tietosuoja, sitten Mikrofoni.
+Puheentunnistus ei käynnistynyt. Lopeta ja aloita uudelleen. Jos se jatkuu, käynnistä Parlote uudelleen.
+Näytönohjain ei vastaa: teksti tulee viiveellä.
+
+Tietävätkö kaverisi?
+Monet maat, kuten Ranska, kieltävät toisen yksityisten sanojen tallentamisen ilman lupaa. Kysy ensin, esimerkiksi tällä viestillä:
+Minulla on sovellus, joka kirjoittaa ylös, mitä sanomme, ja lajittelee ideamme. Ääni pysyy koneellani eikä sitä säilytetä, mutta teksti lähetetään Claudelle, tekoälylle. Sopiiko teille?
+Kopioi viesti
+Viesti kopioitu
+Erota jokainen ääni botilla
+He suostuvat, aloita
+Peruuta
+Poistetaanko tämä keskustelu?
+Teksti ja muistiinpanotiedosto poistetaan lopullisesti.
+
+Claude lajittelee ideoitanne
+Claude ryhmittelee ideat aiheittain ja jättää vitsit pois. Yleensä se kestää alle minuutin.
+Miten haluat lajitella ideat?
+Claude-tilauksella
+Lajittelu on automaattinen, mitään ei tarvitse kopioida. Asenna Claude Code: musta ikkuna avautuu, ja kun se on valmis, palaa tänne.
+Asenna Claude Code
+Yritä uudelleen
+Ilmaisella Claude-tilillä
+Kopioit keskustelun osoitteeseen claude.ai ja tuot vastauksen takaisin Parloteen. Varaa enintään tunti keskustelua.
+Käytä ilmaista tiliäni
+Yhdistä Claude Code tiliisi
+Tarvitset Claude-tilauksen. Musta ikkuna avautuu ja ohjaa sinut kirjautumissivulle. Kun olet kirjautunut, sulje se ja palaa tänne.
+Kirjaudu sisään
+Minulla on ilmainen tili
+Lajittelu ei onnistunut
+Toinen lajittelu on jo käynnissä. Odota, että se valmistuu.
+Claude Code vastasi:
+Ei mitään.
+Käytä sivua claude.ai
+Claude vastasi odottamattomassa muodossa.
+Parlote ei saanut yhteyttä Claude Codeen.
+Lajittele Claude-tililläsi
+Ilmainen tili riittää. Sen jälkeen Parlote ryhmittelee ideat aiheittain.
+Tässä keskustelussa on yli tunti puhetta. Ilmaisella tilillä Claude voi kieltäytyä tai lopettaa kesken.
+Minulla on tilaus
+Kopioi keskustelu
+Parlote kopioi sen lajitteluohjeiden kanssa ja avaa sivun claude.ai selaimessasi.
+Kopioi ja avaa Claude
+Kopioi uudelleen
+Liitä se Claudeen
+Paina viestikentässä Ctrl + V ja lähetä. Jos teksti muuttuu liitteeksi, kirjoita viereen ”Lajittele tämä”.
+Tuo vastaus takaisin
+Kun Claude on valmis, napsauta vastauksen alla olevaa kopiointikuvaketta. Palaa tänne ja liitä se.
+Liitä vastaus
+Kopioitu teksti on yhä Parloten. Kopioi Clauden vastaus sen alla olevalla kopiointikuvakkeella.
+Vastauksen loppu puuttuu. Odota, että Claude on kirjoittanut loppuun, ja kopioi kaikki.
+Kopioitu teksti ei ole Clauden vastaus. Kopioi se alla olevalla kopiointikuvakkeella ja yritä uudelleen.
+
+Ideat lajitellaan lopuksi
+Yhdessä aiheessa ei tarvitse pysyä: lopuksi Claude laittaa jokaisen idean omaan aiheeseensa. Voit myös lajitella heti sen, mitä on jo sanottu.
+Lajittele nyt
+Ideoita ei ole vielä lajiteltu
+Tässä puhelussa ei ole toteutettavia ideoita
+Kaikki teksti on Keskustelu-välilehdellä. Korosta lause, niin Claude tietää sen olevan tärkeä, ja lajittele uudelleen.
+Lajittele uudelleen
+Lajittele uudelleen lopun kanssa
+Ryhmittele aiheittain
+Uusi ominaisuus
+Virhe
+Käyttöliittymä
+Muu
+Lisää kehotteeseen tai poista
+Päätettävä: {0}
+Ei vielä päätetty
+Näytä kohta
+Vaihda aihetta
+Uusi aihe…
+1 idea
+{0} ideaa
+1 hylätty idea
+{0} hylättyä ideaa
+Nimeä uudelleen
+Aiheen nimi
+Kopioi tämä aihe
+Kopioitu
+Kopioi kehotteen, jossa on vain tämä aihe
+Nimetön projekti
+Projektin nimi
+
+Kehotteeseen tulevat aiheet
+Kehotteiden määrä
+Yksi kehote
+Yksi per aihe
+Edellinen aihe
+Seuraava aihe
+Kehotteen teksti
+Kopioi kehote
+Kaikki
+{0} / {1}
+Valitse aihe tai napsauta ideaa lisätäksesi sen kehotteeseen.
+Kehote ilmestyy tähän, kun ideat on lajiteltu.
+Aloita taas ideoista
+Muokattu käsin
+Kopioi ”{0}”
+Kehote kopioitu, liitä se Claude Codeen
+Kopioitu, se oli viimeinen
+Kopioitu. Seuraavaksi: {0}
+
+Mikrofonini
+Windowsin oletus
+Kavereideni äänet
+Vain Discord
+Koneen kaikki ääni (Discord selaimessa)
+Discord-botti (erottaa jokaisen äänen)
+Puhumme
+Lisää kieli
+Kaikki kielet
+Kun kieliä on vähän, Parlote tekee vähemmän virheitä.
+Oikein tunnistettavat sanat
+Projektien, työkalujen tai pelien nimiä pilkuilla erotettuina.
+Ideoiden lajittelu
+Automaattinen, Claude-tilauksella
+Kehotteen kieli
+Parloten kieli
+Nimeni muistiinpanoissa
+Sulje
+Avaa muistiinpanokansio
+
+Discord-botti
+Se tulee puhekanavallesi ja saa jokaisen äänen erikseen. Yksityispuheluihin se ei pääse.
+Ota botti käyttöön
+Bottini: {0}
+Discord-tili: {0}
+Yhdistä Discord-tilisi
+Selaimesi avautuu ja Discord pyytää lupaasi. Parlote näkee vain nimesi, ei koskaan salasanaasi tai viestejäsi.
+Kirjaudu Discordilla
+Avataan Discord…
+Aloita alusta
+Viimeistele selaimessa ja palaa tänne.
+Yhdistetty: {0}
+Lisää botti palvelimellesi
+Tehdään kerran palvelinta kohti; tekijän pitää hallita palvelinta. Valitse palvelin ja napsauta ”Valtuuta”.
+Lisää palvelimelle
+Valmis
+Kirjaudu ulos
+Käytä omaa bottiani
+Käytä Parloten bottia
+Unohda tämä botti
+Luo botti
+Discord avautuu selaimessa. Anna botille nimi ja napsauta ”Create”.
+Avaa Discordin sivusto
+Liitä sen tunnus
+Napsauta vasemmalta ”Bot”, sitten ”Reset Token”, ja kopioi tunnus. Älä anna sitä kenellekään: sillä hallitaan bottia.
+Botin tunnus
+Tarkista tunnus
+Tarkistan…
+Se on tallennettu tälle koneelle Windowsin suojaamana.
+Se on täällä: {0}
+Tehty
+Tämä ei ole botin tunnus. Kopioi se, joka näkyy ”Reset Token” -toiminnon jälkeen.
+Discord hylkää tunnuksen. Tee ”Reset Token” uudelleen ja kopioi uusi. Voit myös käyttää Parloten bottia.
+Ei vastausta. Tarkista internetyhteytesi ja yritä uudelleen.
+Windows ei voinut suojata tunnusta. Käynnistä kone uudelleen ja yritä uudelleen.
+Botti ei käynnistynyt. Virustorjunta on ehkä estänyt sen.
+Parloten botti ei ole vielä avoin kaikille. Sillä välin voit käyttää omaa bottiasi.
+
+Botti yhdistää Discordiin…
+Botti tulee kanavalle ”{0}”…
+Botti ei päässyt kanavalle. Anna sille lupa yhdistää, poistu kanavalta ja palaa.
+Mene puhekanavalle: botti tulee sinne itse.
+Jos se ei tule, se ei ole vielä sillä palvelimella.
+Lisää botti
+Botti kuuntelee jo tällä palvelimella, käyttäjälle {0}. Sen jälkeen se tulee sinun luoksesi.
+Botti ei ole millään palvelimella. Lisää se asetuksista.
+Joku poisti botin kanavalta. Saat sen takaisin poistumalla kanavalta ja palaamalla.
+Yhteys Discordiin katkesi. Botti yrittää itse uudelleen.
+Discord hylkää botin tunnuksen. Anna se uudelleen asetuksissa.
+Discord-tilisi ei ole enää yhdistetty Parloteen. Lopeta ja yhdistä se uudelleen asetuksista.
+Parlote tekee jo muistiinpanoja toisella koneella Discord-tililläsi.
+Liian moni käyttää bottia juuri nyt. Yritä hieman myöhemmin.
+Parloten botti ei vastaa. Yritä myöhemmin tai valitse asetuksista ”Vain Discord”.
+Botti pysähtyi. Lopeta ja aloita muistiinpanot uudelleen.
+Botti ei saa kirjoittaa kanavan keskusteluun, joten kaverisi eivät voi antaa suostumustaan. Anna sille lupa Discordissa.
+{0} ei ole vielä napsauttanut ”Hyväksyn” kanavan ”{1}” keskustelussa. Ääntä ei kirjata.
+{0} eivät ole vielä napsauttaneet ”Hyväksyn” kanavan ”{1}” keskustelussa. Ääniä ei kirjata.
+
+Hyväksyn
+Älä kirjaa minua
+Parlote tekee tästä puhelusta muistiinpanoja käyttäjälle {0}.
+Äänesi muuttuu tekstiksi hänen koneellaan. Ääntä ei koskaan tallenneta. Tekstin lajittelee sitten Claude, tekoäly.
+Vain ”Hyväksyn”-painiketta napsauttaneet kirjataan. Voit muuttaa mielesi milloin vain.
+Kirjataan: {0}
+Ei kirjata: {0}
+Parlote on lopettanut muistiinpanot.
+Parlote ei päässyt tälle kanavalle.
+
+Keskustelu {0}
+Lajitellut ideat
+päätettävä
+hylätty
+Mallia ei voi kirjoittaa levylle.
+Yhteys katkesi. Käynnistä uudelleen: lataus jatkuu siitä, mihin se jäi.
+Levy on täynnä: tarvitaan noin 600 Mt vapaata tilaa.
+Hugging Face vastasi {0}. Yritä muutaman minuutin päästä.
+Osoitteeseen huggingface.co ei saa yhteyttä. Tarkista internetyhteys.
+Vastaanotettu tiedosto oli vioittunut ja se poistettiin. Käynnistä lataus uudelleen.
+Windows ei voinut käynnistää Claude Codea.
+Claude ei vastannut neljässä minuutissa.
+Valmista, olet yhdistetty
+Voit sulkea tämän välilehden ja palata Parloteen.
+Kirjautuminen ei onnistunut
+Palaa Parloteen ja napsauta uudelleen ”Kirjaudu Discordilla”.
+Parlote ei käynnistynyt: Windows ei suostu avaamaan paikallista porttia.
+
+Haluan kehittää projektiani {0}.
+Haluan luoda uuden projektin {0}.
+Haluan työstää aihetta {0} projektissani {1}.
+Tässä on valittu idea.
+Tässä ovat valitut ideat siinä järjestyksessä, jossa haluan tehdä ne.
+korjattava virhe
+Ennen koodausta:
+Pysy tässä aiheessa. Muut tulevat toisessa pyynnössä: {0}.
+Katso projektin koodia ja kerro muutamalla rivillä, mitä ymmärsit.
+Kerro muutamalla rivillä, mitä ymmärsit ja mitä tekniikoita suosittelet.
+Kysy minulta ”Päätettävä”-merkityt kysymykset ja lisäksi vain ne, jotka estävät sinua etenemästä.
+Jos kyse on virheestä, etsi ensin syy ja selitä se minulle.
+Näytä minulle ensin luonnos kaikesta, mikä näkyy ruudulla.
+Ehdota lyhyttä suunnitelmaa ja odota hyväksyntääni ennen kuin muutat tiedostoja.

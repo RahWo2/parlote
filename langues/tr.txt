@@ -1,0 +1,269 @@
+Başlangıç ekranına dön
+Konuşmaların burada görünecek.
+Ayarlar
+Konuşmanın başlığı
+Sil
+Not almaya başla
+Ben
+Arkadaşlar
+Fikirler
+Konuşma
+Konuşmalar
+Fikirleri sırala
+Claude Code için istem
+Fikirleri ortaya atın, hazır bir istemle çık.
+Parlote, Discord görüşmenizi dinler, fikirleri konulara göre gruplar ve bunları Claude Code için istemlere dönüştürür.
+Oyunun ortasında {0} son dakikayı önemli olarak işaretler.
+Devam eden konuşmaya dön
+Yalnızım
+Kurulacak son bir şey kaldı
+Söylediklerinizi sesi internete göndermeden yazmak için Parlote’un bir konuşma tanıma modeline ihtiyacı var: OpenAI’ın Whisper modeli, Hugging Face’ten yalnızca bir kez indirilir.
+İndir ({0} MB)
+{0} MB / {1} MB
+Duraklat
+İndirmeyi yeniden başlat
+Bugün {0}
+Dün {0}
+{0} {1}
+Sürüyor
+1 cümle
+{0} cümle
+Parlote dinliyor
+
+Durdur
+Yazmayı bitiriyorum…
+Konuşma tanıma hazırlanıyor, şimdiden konuşabilirsiniz.
+Konuş, metin her cümlenin sonunda görünür.
+Aynı anda konuşuyorsunuz…
+Seni dinliyorum…
+{0} konuşuyor…
+{0} konuşuyor…
+Bir arkadaş konuşuyor…
+Düzelt
+Sil
+Discord açık değil. Başlat, Parlote onu kendisi bulur.
+Windows, Discord’u ayıramıyor: Parlote bilgisayarın tüm sesini dinliyor. Müziği ve videoları kapat.
+Bilgisayarın sesi dinlenemiyor. Kulaklık veya hoparlör takılı mı, kontrol et.
+Mikrofonun yanıt vermiyor. Ayarlardan kontrol et veya Windows’ta izin ver: Gizlilik, sonra Mikrofon.
+Konuşma tanıma başlamadı. Durdur ve yeniden başla. Sürerse Parlote’u yeniden başlat.
+Ekran kartı yanıt vermiyor: metin gecikmeli gelecek.
+
+Arkadaşlarının haberi var mı?
+Fransa dahil birçok ülke, birinin özel sözlerinin izinsiz kaydedilmesini yasaklar. Önce onlara sor, örneğin şu mesajla:
+Fikirlerimizi sıralamak için söylediklerimizi yazan bir uygulamam var. Ses bilgisayarımda kalıyor ve saklanmıyor, ama metin bir yapay zekâ olan Claude’a gönderiliyor. Sizin için uygun mu?
+Mesajı kopyala
+Mesaj kopyalandı
+Her sesi bir botla ayır
+Kabul ettiler, başla
+İptal
+Bu konuşma silinsin mi?
+Metin ve not dosyası kalıcı olarak silinecek.
+
+Claude fikirlerinizi sıralıyor
+Fikirleri konulara göre gruplar ve şakaları dışarıda bırakır. Genellikle bir dakikadan kısa sürer.
+Fikirleri nasıl sıralamak istersin?
+Claude aboneliğiyle
+Her şey kendiliğinden olur, kopyalama yok. Claude Code kurulmalı: siyah bir pencere açılır, bitince buraya dön.
+Claude Code’u kur
+Yeniden dene
+Ücretsiz Claude hesabıyla
+Konuşmayı claude.ai sitesine kopyalar, sonra yanıtı Parlote’a getirirsin. En fazla bir saatlik konuşma hesapla.
+Ücretsiz hesabımı kullan
+Claude Code’u hesabına bağla
+Claude aboneliği gerekir. Siyah bir pencere açılacak ve seni giriş sayfasına götürecek. Giriş yapınca kapat ve buraya dön.
+Giriş yap
+Ücretsiz hesabım var
+Sıralama başarısız oldu
+Başka bir sıralama zaten sürüyor. Bitmesini bekle.
+Claude Code’un yanıtı:
+Hiçbir şey.
+claude.ai üzerinden git
+Claude beklenmedik bir biçimde yanıt verdi.
+Parlote, Claude Code’a ulaşamadı.
+Claude hesabınla sırala
+Ücretsiz hesap yeterli. Ardından Parlote fikirleri konulara göre gruplar.
+Bu konuşmada bir saatten fazla söz var. Ücretsiz hesapla Claude bunu reddedebilir veya bitmeden durabilir.
+Aboneliğim var
+Konuşmayı kopyala
+Parlote onu yönergelerle birlikte kopyalar ve tarayıcında claude.ai sitesini açar.
+Kopyala ve Claude’u aç
+Yeniden kopyala
+Claude’a yapıştır
+Mesaj kutusunda Ctrl + V tuşlarına bas ve gönder. Metin bir eke dönüşürse yanına “Bunu sırala” yaz.
+Yanıtı geri getir
+Claude bitirince yanıtın altındaki kopyalama simgesine tıkla. Buraya dön ve yapıştır.
+Yanıtı yapıştır
+Kopyalanan metin hâlâ Parlote’un metni. Claude’un yanıtını altındaki kopyalama simgesiyle kopyala.
+Yanıtın sonu eksik. Claude yazmayı bitirene kadar bekle, sonra tamamını kopyala.
+Kopyalanan metin Claude’un yanıtı değil. Altındaki kopyalama simgesiyle kopyala ve yeniden dene.
+
+Fikirler sonunda sıralanacak
+Tek bir konuda kalmanız gerekmez: sonunda Claude her fikri kendi konusuna koyar. Şimdiye kadar söylenenleri de hemen sıralayabilirsin.
+Şimdi sırala
+Fikirler henüz sıralanmadı
+Bu görüşmede yapılacak bir fikir yok
+Tüm metin Konuşma sekmesinde. Claude’a önemli olduğunu göstermek için bir cümleyi vurgula, sonra yeniden sırala.
+Yeniden sırala
+Devamıyla yeniden sırala
+Konulara göre grupla
+Yeni özellik
+Hata
+Arayüz
+Diğer
+İsteme ekle veya çıkar
+Karar verilecek: {0}
+Henüz karar verilmedi
+Bölümü gör
+Konuyu değiştir
+Yeni konu…
+1 fikir
+{0} fikir
+1 reddedilen fikir
+{0} reddedilen fikir
+Yeniden adlandır
+Konunun adı
+Bu konuyu kopyala
+Kopyalandı
+Yalnızca bu konuyu içeren bir istem kopyalar
+Adsız proje
+Projenin adı
+
+İsteme konacak konular
+İstem sayısı
+Tek istem
+Her konu için bir tane
+Önceki konu
+Sonraki konu
+İstem metni
+İstemi kopyala
+Hepsi
+{0} / {1}
+İsteme eklemek için bir konuyu işaretle veya bir fikre tıkla.
+Fikirler sıralanınca istem burada görünür.
+Yeniden fikirlerden başla
+Elle değiştirildi
+“{0}” kopyala
+İstem kopyalandı, Claude Code’a yapıştır
+Kopyalandı, sonuncusuydu
+Kopyalandı. Sıradaki: {0}
+
+Mikrofonum
+Windows varsayılanı
+Arkadaşlarımın sesleri
+Yalnızca Discord
+Bilgisayarın tüm sesi (tarayıcıda Discord)
+Discord botu (her sesi ayırır)
+Konuştuğumuz diller
+Dil ekle
+Tüm diller
+Dil sayısı azsa Parlote daha az hata yapar.
+Doğru tanınması gereken sözcükler
+Virgülle ayrılmış proje, araç veya oyun adları.
+Fikirlerin sıralanması
+Otomatik, Claude aboneliğiyle
+İstemin dili
+Parlote’un dili
+Notlardaki adım
+Kapat
+Not klasörünü aç
+
+Discord botu
+Ses kanalına katılır ve herkesin sesini ayrı ayrı alır. Özel aramalara giremez.
+Botu kur
+Botum: {0}
+Discord hesabı: {0}
+Discord hesabını bağla
+Tarayıcın açılır ve Discord iznini ister. Parlote yalnızca adını görür, parolanı veya mesajlarını asla görmez.
+Discord ile giriş yap
+Discord açılıyor…
+Baştan başla
+Tarayıcında tamamla, sonra buraya dön.
+Bağlandı: {0}
+Botu sunucuna ekle
+Her sunucu için bir kez, sunucuyu yöneten biri yapar. Sunucuyu seç, sonra “Yetkilendir” düğmesine tıkla.
+Bir sunucuya ekle
+Bitti
+Çıkış yap
+Kendi botumu kullan
+Parlote botunu kullan
+Bu botu unut
+Botu oluştur
+Discord tarayıcında açılır. Bota bir ad ver, sonra “Create” düğmesine tıkla.
+Discord sitesini aç
+Jetonunu yapıştır
+Solda “Bot”, sonra “Reset Token” seçeneğine tıkla ve jetonu kopyala. Kimseye verme: botu yönetmeyi sağlar.
+Bot jetonu
+Jetonu kontrol et
+Kontrol ediyorum…
+Bu bilgisayarda kayıtlı, Windows tarafından korunuyor.
+Bulunduğu yer: {0}
+Tamam
+Bu bir bot jetonu değil. “Reset Token” sonrasında görüneni kopyala.
+Discord bu jetonu reddediyor. Yeniden “Reset Token” yap ve yenisini kopyala. Parlote botunu da kullanabilirsin.
+Yanıt yok. İnternet bağlantını kontrol et ve yeniden dene.
+Windows jetonu koruyamadı. Bilgisayarı yeniden başlat ve bir daha dene.
+Bot başlatılamadı. Antivirüsün engellemiş olabilir.
+Parlote botu henüz herkese açık değil. Bu arada kendi botunu kullanabilirsin.
+
+Bot Discord’a bağlanıyor…
+Bot “{0}” kanalına giriyor…
+Bot kanala giremedi. Bağlanma izni ver, sonra kanaldan çıkıp geri gel.
+Bir ses kanalına gir: bot kendiliğinden gelir.
+Gelmezse henüz o sunucuda değildir.
+Botu ekle
+Bot bu sunucuda zaten {0} için dinliyor. Sonra sana gelecek.
+Bot hiçbir sunucuda değil. Ayarlardan ekle.
+Biri botu kanaldan çıkardı. Geri gelmesi için kanaldan çıkıp yeniden gir.
+Discord bağlantısı koptu. Bot kendiliğinden yeniden deniyor.
+Discord botun jetonunu reddediyor. Ayarlardan yeniden gir.
+Discord hesabın artık Parlote’a bağlı değil. Durdur, sonra ayarlardan yeniden bağla.
+Parlote, Discord hesabınla başka bir bilgisayarda zaten not alıyor.
+Şu anda botu çok fazla kişi kullanıyor. Biraz sonra yeniden dene.
+Parlote botu yanıt vermiyor. Daha sonra dene veya ayarlarda “Yalnızca Discord” seçeneğini seç.
+Bot durdu. Durdur, sonra yeniden not almaya başla.
+Bot kanalın sohbetine yazamıyor, bu yüzden arkadaşların onay veremiyor. Discord’da ona bu izni ver.
+{0}, “{1}” kanalının sohbetinde henüz “Kabul ediyorum” düğmesine tıklamadı. Sesi not edilmiyor.
+{0}, “{1}” kanalının sohbetinde henüz “Kabul ediyorum” düğmesine tıklamadı. Sesleri not edilmiyor.
+
+Kabul ediyorum
+Beni not etme
+Parlote bu görüşmeyi {0} için not alıyor.
+Sesin onun bilgisayarında metne dönüşür. Ses asla kaydedilmez. Metni daha sonra bir yapay zekâ olan Claude sıralar.
+Yalnızca “Kabul ediyorum” düğmesine tıklayanlar not edilir. İstediğin zaman fikrini değiştirebilirsin.
+Not edilenler: {0}
+Not edilmeyenler: {0}
+Parlote not almayı bıraktı.
+Parlote bu kanala giremedi.
+
+Konuşma, {0}
+Sıralanmış fikirler
+karar verilecek
+reddedildi
+Model diske yazılamıyor.
+Bağlantı koptu. Yeniden başlat: indirme kaldığı yerden sürecek.
+Disk dolu: yaklaşık 600 MB boş alan gerekli.
+Hugging Face {0} yanıtını verdi. Birkaç dakika sonra yeniden dene.
+huggingface.co adresine ulaşılamıyor. İnternet bağlantısını kontrol et.
+Alınan dosya bozuktu ve silindi. İndirmeyi yeniden başlat.
+Windows, Claude Code’u başlatamadı.
+Claude dört dakika içinde yanıt vermedi.
+Tamamdır, bağlandın
+Bu sekmeyi kapatıp Parlote’a dönebilirsin.
+Giriş yapılamadı
+Parlote’a dön ve yeniden “Discord ile giriş yap” düğmesine tıkla.
+Parlote başlatılamadı: Windows yerel bir bağlantı noktası açmayı reddediyor.
+
+Projemi geliştirmek istiyorum: {0}.
+Yeni bir proje oluşturmak istiyorum: {0}.
+{1} projemin {0} konusu üzerinde çalışmak istiyorum.
+Seçilen fikir şu.
+Seçilen fikirler, yapmak istediğim sırayla şunlar.
+düzeltilecek hata
+Kodlamadan önce:
+Bu konuda kal. Diğerleri başka bir istekte gelecek: {0}.
+Projenin koduna bak ve ne anladığını birkaç satırda anlat.
+Ne anladığını ve hangi teknolojileri önerdiğini birkaç satırda anlat.
+Bana “Karar verilecek” diye işaretli soruları, bunların dışında da yalnızca seni durduranları sor.
+Hata varsa önce nedenini bul ve bana açıkla.
+Ekranda görünen her şey için önce bana bir taslak göster.
+Kısa bir plan öner, sonra dosyaları değiştirmeden önce onayımı bekle.

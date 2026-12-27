@@ -6,16 +6,17 @@ A Windows app in C++ and Rust (a single .exe). The window is an HTML page opened
 - `src/appli.cpp`: speech splitting, conversations, model download, local server, Ctrl+Alt+G shortcut
 - `src/robot.h`: starts the Discord bot (`Parlote.exe --bot`) and receives each person's voice
 - `src/moteur.cpp`: transcription with whisper.cpp, in a separate process
-- `src/tri.js`, `src/tri.en.js`: the sorting request, sent to Claude Code (`claude -p`, with no tools) or copied for claude.ai with a free account
+- `src/tri.js`: the sorting request, in French and in English, sent to Claude Code (`claude -p`, with no tools) or copied for claude.ai with a free account
 - `src/page.src.html`: the whole interface and the prompt texts, in French
-- `outils/anglais.py`: the English translation of the interface, applied when building
+- `langues/`: one file per language, one text per line, in the same order as `langues/fr.txt`. `python3 outils/langues.py` checks them: same number of lines, `{0}` and `{1}` kept, no `"`, `\`, `<`, `>` or `&`. To add a language, add a file and its code in `langue_appli()` (`src/appli.cpp`)
+- `outils/page.py`: builds the page, the list of texts included in the app and `gardien/src/langues.js`
 - `bot/`: the Discord bot, in Rust. It receives the audio directly from Discord. `bot/songbird` is a modified copy of songbird 0.6.1
 - `gardien/`: the small server that keeps the token of the shared bot (Cloudflare Workers). No audio goes through it
 
 ## Building
 
 On Linux (or WSL) with `g++-mingw-w64-x86-64-posix`, `cmake`, `ninja`, `glslc`, `libvulkan-dev` and Rust.
-The paths are written for `/home/claude`: change them in `construire.sh`, `mingw.cmake` and `outils/page.py`.
+The paths are written for `/home/claude`: change them in `construire.sh`, `mingw.cmake`, `outils/page.py` and `outils/langues.py`. `outils/page.py` reads the fonts from `polices/`.
 
 1. Clone whisper.cpp v1.9.6 into `wcpp/`, copy the `vulkan`, `vk_video` and `spirv` headers into `vkwin/include/`.
 2. Configure with `mingw.cmake`, `-DGGML_VULKAN=ON -DGGML_OPENMP=OFF -DBUILD_SHARED_LIBS=OFF -DGGML_NATIVE=OFF -DGGML_AVX2=ON -DGGML_FMA=ON -DGGML_F16C=ON` and the C/C++ options `-include compat.h -D_WIN32_WINNT=0x0A00 -Wa,-muse-unaligned-vector-move -fno-ipa-ra`, then `ninja whisper` in `b_vk/`.

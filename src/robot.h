@@ -65,7 +65,7 @@ static void bot_son(uint64_t id,const int16_t* s,size_t n){
 }
 static void bot_boucle(){
   int echecs=0; while(g_bot_actif&&!g_fin){
-    json debut; { std::lock_guard<std::recursive_mutex> l(g_m); json a=json::array(); for(auto&k:g_bot["accords"].items()) a.push_back(k.key()); if(g_bot["mode"]=="perso") debut={{"cle",montrer_cle(g_bot["cle"])},{"accords",a}}; else debut={{"gardien",g_bot["gardien"]},{"jeton",montrer_cle(g_bot["jeton"])},{"accords",a}}; debut["langue"]=anglais()?"en":"fr"; }
+    json debut; { std::lock_guard<std::recursive_mutex> l(g_m); json a=json::array(); for(auto&k:g_bot["accords"].items()) a.push_back(k.key()); if(g_bot["mode"]=="perso") debut={{"cle",montrer_cle(g_bot["cle"])},{"accords",a}}; else debut={{"gardien",g_bot["gardien"]},{"jeton",montrer_cle(g_bot["jeton"])},{"accords",a}}; debut["langue"]=langue_ui(); json t=json::array(); for(auto x:{"J’accepte","Ne pas me noter","Parlote prend des notes de cet appel pour {0}.","Ta voix devient du texte sur son PC. Le son n’est jamais enregistré. Le texte est ensuite trié par Claude, une IA.","Seuls ceux qui cliquent sur « J’accepte » sont notés. Tu peux changer d’avis quand tu veux.","Notés : {0}","Pas notés : {0}","Parlote a arrêté de prendre des notes."}) t.push_back(tr(x,"{0}")); debut["textes"]=t; }
     Robot r; std::string faute; int64_t t0=maintenant(); bot_etat("connexion"); bool lance=r.ouvrir(debut); { std::lock_guard<std::mutex> l(g_bot_m); g_bot_robot=lance?&r:nullptr; if(!g_bot_actif&&lance) r.ordre({{"ordre","quitter"}}); }
     char g; std::string d; while(lance&&r.trame(g,d)){
       if(g=='A'){ if(d.size()>10&&g_ecoute){ uint64_t id; memcpy(&id,d.data(),8); bot_son(id,(const int16_t*)(d.data()+8),(d.size()-8)/2); } continue; }

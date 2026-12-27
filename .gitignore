@@ -5,7 +5,8 @@ vkwin/
 src/page.html
 *.o
 /Parlote.exe
-src/page.en.html
+src/langues.txt
+__pycache__/
 bot/target/
 node_modules/
 .dev.vars

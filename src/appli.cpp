@@ -12,6 +12,7 @@
 #include <deque>
 #include <set>
 #include <map>
+#include <unordered_map>
 #include <mutex>
 #include <condition_variable>
 #include <thread>
@@ -24,7 +25,7 @@
 #include "audio.h"
 #include "util.h"
 using json=nlohmann::json; namespace fs=std::filesystem;
-extern const unsigned char g_page[], g_page_en[]; extern const size_t g_page_n, g_page_en_n;
+extern const unsigned char g_page[], g_langues[]; extern const size_t g_page_n, g_langues_n;
 extern const unsigned char g_vad[]; extern const size_t g_vad_n;
 int moteur_main(const std::string&,bool);
 
@@ -60,16 +61,26 @@ struct Conv { std::string id,titre; int64_t debut=0,fin=0; std::vector<Ligne> l;
 static json jl(const Ligne& x){ json j={{"id",x.id},{"t",x.t},{"ms",x.ms},{"qui",x.qui},{"langue",x.langue},{"texte",x.texte},{"garde",x.garde}}; if(!x.nom.empty()) j["nom"]=x.nom; return j; }
 static json jc(const Conv& c,bool tout){ json r={{"id",c.id},{"titre",c.titre},{"debut",c.debut},{"fin",c.fin},{"nb",c.l.size()}}; if(tout){ r["tri"]=c.tri; r["lignes"]=json::array(); for(auto&x:c.l) r["lignes"].push_back(jl(x)); } return r; }
 static std::recursive_mutex g_m; static std::map<std::string,Conv> g_convs; static std::string g_active; static int64_t g_marque=0;
-static json g_reg={{"source","discord"},{"micro",""},{"langue","auto"},{"vocabulaire",""},{"projet",""},{"langue_prompt","fr"},{"tri","auto"},{"mon_nom","Moi"},{"interface",""}};
-static bool anglais(){ std::lock_guard<std::recursive_mutex> l(g_m); auto& i=g_reg["interface"]; if(i!="fr"&&i!="en") i=PRIMARYLANGID(GetUserDefaultUILanguage())==LANG_FRENCH?"fr":"en"; return i=="en"; } // sans choix, la langue de Windows
-static std::string tr(const char* f,const char* e){ return anglais()?e:f; }
+static json g_reg={{"source","discord"},{"micro",""},{"langues",""},{"vocabulaire",""},{"projet",""},{"langue_prompt",""},{"tri","auto"},{"mon_nom","Moi"},{"interface",""}};
+// ---------- langues de l'appli : langues/*.txt, une ligne par texte, dans l'ordre du français ----------
+static std::map<std::string,std::vector<std::string>> g_txt; static std::unordered_map<std::string,size_t> g_txt_fr;
+static void lire_langues(){ std::string l,c; std::istringstream i(std::string((const char*)g_langues,g_langues_n)); while(std::getline(i,l)){ if(!l.empty()&&l[0]=='@') c=l.substr(1); else g_txt[c].push_back(l); } auto& f=g_txt["fr"]; for(size_t k=0;k<f.size();k++) g_txt_fr.emplace(f[k],k); }
+static std::string langue_pc(){ wchar_t w[LOCALE_NAME_MAX_LENGTH]; if(!LCIDToLocaleName(GetUserDefaultUILanguage(),w,LOCALE_NAME_MAX_LENGTH,0)) return "en"; std::string t=env(L"PARLOTE_TEST_PC"); return t.empty()?u8(w):t; } // fr-FR, pt-BR...
+static std::string langue_appli(const std::string& pc){ if(g_txt.count(pc)) return pc; std::string b=pc.substr(0,pc.find('-')); if(b=="zh") return pc.find("TW")!=std::string::npos||pc.find("HK")!=std::string::npos||pc.find("MO")!=std::string::npos||pc.find("Hant")!=std::string::npos?"zh-TW":"zh-CN"; if(b=="pt") b="pt-BR"; if(b=="no"||b=="nn") b="nb"; if(b=="bs") b="hr"; if(b=="ca"||b=="gl") b="es"; return g_txt.count(b)?b:"en"; }
+static std::string langue_voix(const std::string& pc){ std::string b=pc.substr(0,pc.find('-')); if(b=="nb") b="no"; if(b=="fil") b="tl"; if(b=="jv") b="jw"; return whisper_lang_id(b.c_str())>=0?b:"en"; }
+static std::string langue_ui(){ std::lock_guard<std::recursive_mutex> l(g_m); std::string i=g_reg["interface"]; if(!g_txt.count(i)){ i=langue_appli(langue_pc()); g_reg["interface"]=i; } return i; } // sans choix, la langue de Windows
+/// Le texte français donné, dans la langue de l'appli. {0} est remplacé par « a ».
+static std::string tr(const char* f,const std::string& a=""){ auto k=g_txt_fr.find(f); auto& t=g_txt[langue_ui()]; std::string s=k!=g_txt_fr.end()&&k->second<t.size()?t[k->second]:f; size_t p=s.find("{0}"); if(p!=std::string::npos) s.replace(p,3,a); return s; }
+static std::string page_langue(){ std::string l=langue_ui(), o; auto& t=g_txt[l]; const char* p=(const char*)g_page; const char* z=p+g_page_n; o.reserve(g_page_n+40000);
+  while(p<z){ const char* q=(const char*)memchr(p,1,z-p); if(!q){ o.append(p,z); break; } o.append(p,q); const char* e=(const char*)memchr(q,2,z-q); std::string k(q+1,e); if(k=="L") o+=l; else if(k=="D") o+=l=="ar"||l=="he"?"rtl":"ltr"; else { size_t n=(size_t)atoi(k.c_str()); if(n<t.size()) o+=t[n]; } p=e+1; } return o; }
+static json langues_voix(){ json a=json::array(); for(int i=0;i<=whisper_lang_max_id();i++) a.push_back(whisper_lang_str(i)); return a; }
 
 static bool id_ok(const std::string& s){ if(s.empty()||s.size()>40) return false; for(char c:s) if(!isalnum((unsigned char)c)&&c!='-') return false; return true; }
 static void sauver(const Conv& c){
   ecrire(g_dir/L"conversations"/w16(c.id+".json"),js(jc(c,true)));
-  std::ostringstream m; std::string nom=g_reg.value("mon_nom","Moi"); if(nom=="Moi"||nom=="Me") nom=tr("Moi","Me"); m<<"# "<<(c.titre.empty()?tr("Conversation du ","Conversation of ")+date_txt(c.debut,anglais()?"%04d-%02d-%02d at %02d:%02d":"%04d-%02d-%02d à %02dh%02d"):c.titre)<<"\n\n";
-  try{ json tri=c.tri; if(tri.is_object()&&!tri["projets"].empty()){ m<<tr("## Idées triées\n\n","## Sorted ideas\n\n"); for(auto&p:tri["projets"]){ std::string n=p.value("nom",""); m<<"### "<<(n.empty()?tr("Projet à préciser","Unnamed project"):n)<<"\n\n"; auto une=[&](json& i){ std::string st=i.value("statut",""); m<<"- **"<<i.value("titre","")<<"**"<<(st=="a_decider"?tr(" (à décider)"," (to decide)"):st=="ecartee"?tr(" (écartée)"," (rejected)"):"")<<tr(" : ",": ")<<i.value("detail","")<<"\n"; for(auto&k:i["points"]) if(k.is_string()) m<<"  - "<<k.get<std::string>()<<"\n"; for(auto&k:i["questions"]) if(k.is_string()) m<<tr("  - À décider : ","  - To decide: ")<<k.get<std::string>()<<"\n"; }; if(p.contains("themes")) for(auto&t:p["themes"]){ std::string h=t.value("nom",""); if(!h.empty()) m<<"#### "<<h<<"\n\n"; for(auto&i:t["idees"]) une(i); m<<"\n"; } else for(auto&i:p["idees"]) une(i); m<<"\n"; } m<<"## Conversation\n\n"; } }catch(...){}
-  std::string q; for(auto&x:c.l){ std::string k=x.qui+x.nom; if(k!=q){ m<<(q.empty()?"":"\n")<<"**"<<(x.qui=="moi"?nom:x.nom.empty()?tr("Amis","Friends"):x.nom)<<"**\n\n"; q=k; } SYSTEMTIME t=locale(x.t); char h[16]; snprintf(h,16,"%02d:%02d",t.wHour,t.wMinute); m<<"- "<<h<<"  "<<(x.garde?"==":"")<<x.texte<<(x.garde?"==":"")<<"\n"; }
+  std::ostringstream m; std::string nom=g_reg.value("mon_nom","Moi"); if(nom.empty()||nom=="Moi"||nom=="Me") nom=tr("Moi"); m<<"# "<<(c.titre.empty()?tr("Conversation du {0}",date_txt(c.debut,"%04d-%02d-%02d, %02d:%02d")):c.titre)<<"\n\n";
+  try{ json tri=c.tri; if(tri.is_object()&&!tri["projets"].empty()){ m<<"## "<<tr("Idées triées")<<"\n\n"; for(auto&p:tri["projets"]){ std::string n=p.value("nom",""); m<<"### "<<(n.empty()?tr("Projet à préciser"):n)<<"\n\n"; auto une=[&](json& i){ std::string st=i.value("statut",""); m<<"- **"<<i.value("titre","")<<"**"<<(st=="a_decider"?" ("+tr("à décider")+")":st=="ecartee"?" ("+tr("écartée")+")":"")<<(langue_ui()=="fr"?" : ":": ")<<i.value("detail","")<<"\n"; for(auto&k:i["points"]) if(k.is_string()) m<<"  - "<<k.get<std::string>()<<"\n"; for(auto&k:i["questions"]) if(k.is_string()) m<<"  - "<<tr("À décider : {0}",k.get<std::string>())<<"\n"; }; if(p.contains("themes")) for(auto&t:p["themes"]){ std::string h=t.value("nom",""); if(!h.empty()) m<<"#### "<<h<<"\n\n"; for(auto&i:t["idees"]) une(i); m<<"\n"; } else for(auto&i:p["idees"]) une(i); m<<"\n"; } m<<"## "<<tr("Conversation")<<"\n\n"; } }catch(...){}
+  std::string q; for(auto&x:c.l){ std::string k=x.qui+x.nom; if(k!=q){ m<<(q.empty()?"":"\n")<<"**"<<(x.qui=="moi"?nom:x.nom.empty()?tr("Amis"):x.nom)<<"**\n\n"; q=k; } SYSTEMTIME t=locale(x.t); char h[16]; snprintf(h,16,"%02d:%02d",t.wHour,t.wMinute); m<<"- "<<h<<"  "<<(x.garde?"==":"")<<x.texte<<(x.garde?"==":"")<<"\n"; }
   if(!c.l.empty()) ecrire(g_docs/w16("Conversation "+date_txt(c.debut,"%04d-%02d-%02d %02dh%02d")+".md"),m.str());
 }
 static void charger(){
@@ -81,9 +92,10 @@ static void charger(){
     }catch(...){ journal("conversation illisible ignoree"); } }
   try{ json r=json::parse(lire_f(g_dir/L"reglages.json")); for(auto& k:g_reg.items()) if(r.contains(k.key())&&r[k.key()].type()==k.value().type()) g_reg[k.key()]=r[k.key()];
     if(g_reg["vocabulaire"]=="Claude Code, prompt, GitHub, Supabase, Ambumaps, interface, bug, API, front-end, back-end, commit") g_reg["vocabulaire"]=""; // liste d’exemple des premières versions : la case est vide désormais
-    if(!r.contains("langue_prompt")) throw 0;
-  }catch(...){ g_reg["langue_prompt"]=anglais()?"en":"fr"; } // premier lancement : le prompt suit la langue de Parlote
-  anglais();
+    if(!r.contains("langues")&&r.contains("langue")){ std::string v=r["langue"]; g_reg["langues"]=v=="fr"||v=="en"?v:std::string("fr,en"); } // réglage des premières versions
+  }catch(...){}
+  std::string pc=langue_pc(), v=langue_voix(pc); if(g_reg["langues"]=="") g_reg["langues"]=v=="en"?std::string("en"):v+",en"; // premier lancement : la langue du PC, et l'anglais
+  std::string i=langue_ui(); if(g_reg["langue_prompt"]=="") g_reg["langue_prompt"]=i;
 }
 
 // ---------- modèle ----------
@@ -111,17 +123,17 @@ static void telecharger(){
     if(code==200||code==206){
       wchar_t lb[32]; n=sizeof lb; if(WinHttpQueryHeaders(r,WINHTTP_QUERY_CONTENT_LENGTH,nullptr,lb,&n,nullptr)) g_dl_total=deja+_wtoi64(lb);
       FILE* o=_wfopen(part.c_str(),deja?L"ab":L"wb"); g_dl_recu=deja; std::vector<char> b(1<<18); int64_t vu=0;
-      if(!o) err=tr("Impossible d’écrire le modèle sur le disque.","Can’t write the model to the disk.");
-      while(o&&!g_dl_stop){ DWORD k=0; if(!WinHttpReadData(r,b.data(),(DWORD)b.size(),&k)){ err=tr("La connexion a été coupée. Relance : le téléchargement reprendra où il en était.","The connection was cut. Start again: the download will pick up where it left off."); break; } if(!k) break;
-        if(fwrite(b.data(),1,k,o)!=k){ err=tr("Le disque est plein : il faut environ 600 Mo libres.","The disk is full: about 600 MB of free space is needed."); break; } g_dl_recu+=k;
+      if(!o) err=tr("Impossible d’écrire le modèle sur le disque.");
+      while(o&&!g_dl_stop){ DWORD k=0; if(!WinHttpReadData(r,b.data(),(DWORD)b.size(),&k)){ err=tr("La connexion a été coupée. Relance : le téléchargement reprendra où il en était."); break; } if(!k) break;
+        if(fwrite(b.data(),1,k,o)!=k){ err=tr("Le disque est plein : il faut environ 600 Mo libres."); break; } g_dl_recu+=k;
         if(g_dl_recu-vu>2000000){ vu=g_dl_recu; emettre({{"type","modele"},{"modele",jmod()}}); } }
       if(o) fclose(o);
-      if(err.empty()&&!g_dl_stop&&g_dl_recu<g_dl_total) err=tr("La connexion a été coupée. Relance : le téléchargement reprendra où il en était.","The connection was cut. Start again: the download will pick up where it left off.");
-    } else if(code==416){} else err=tr("Hugging Face a répondu ","Hugging Face answered ")+std::to_string(code)+tr(". Réessaie dans quelques minutes.",". Try again in a few minutes.");
-  } else err=tr("Impossible de joindre huggingface.co. Vérifie la connexion Internet.","Can’t reach huggingface.co. Check the Internet connection.");
+      if(err.empty()&&!g_dl_stop&&g_dl_recu<g_dl_total) err=tr("La connexion a été coupée. Relance : le téléchargement reprendra où il en était.");
+    } else if(code==416){} else err=tr("Hugging Face a répondu {0}. Réessaie dans quelques minutes.",std::to_string(code));
+  } else err=tr("Impossible de joindre huggingface.co. Vérifie la connexion Internet.");
   if(r) WinHttpCloseHandle(r); if(c) WinHttpCloseHandle(c); if(s) WinHttpCloseHandle(s);
   if(g_dl_stop) return fini("");
-  if(err.empty()){ std::string attendu=local?env(L"PARLOTE_TEST_SHA"):std::string(MODELE_SHA1); if(sha1(part)==attendu) MoveFileExW(part.c_str(),fin.c_str(),MOVEFILE_REPLACE_EXISTING); else { fs::remove(part,ec); err=tr("Le fichier reçu est abîmé et a été effacé. Relance le téléchargement.","The downloaded file was damaged and has been deleted. Start the download again."); } }
+  if(err.empty()){ std::string attendu=local?env(L"PARLOTE_TEST_SHA"):std::string(MODELE_SHA1); if(sha1(part)==attendu) MoveFileExW(part.c_str(),fin.c_str(),MOVEFILE_REPLACE_EXISTING); else { fs::remove(part,ec); err=tr("Le fichier reçu est abîmé et a été effacé. Relance le téléchargement."); } }
   fini(err);
 }
 
@@ -180,19 +192,19 @@ static void ajouter_ligne(const Travail& w,const std::string& texte,const std::s
 }
 
 static void fil_moteur(){
-  Enfant e; uint32_t num=0; std::map<uint64_t,int> der; int echecs=0;
+  Enfant e; uint32_t num=0; std::map<uint64_t,std::string> der; int echecs=0;
   auto demarrer=[&]()->bool{ dire_moteur("charge"); for(int essai=0;essai<2&&!g_fin;essai++){ bool cpu=g_force_cpu; std::string l; if(e.ouvrir(cpu)&&e.ligne(l,180000)){ try{ json j=json::parse(l); if(j.value("etat","")=="pret"){ g_gpu=j.value("gpu",false); journal("moteur pret, gpu=%d",(int)g_gpu); dire_moteur("pret"); return true; } }catch(...){} } e.fermer(); if(g_fin) return false; journal("moteur : echec (cpu=%d)",(int)cpu); if(cpu) break; g_force_cpu=true; } dire_moteur("erreur"); return false; };
   while(!g_fin){
     bool actif; { std::lock_guard<std::recursive_mutex> l(g_m); actif=!g_active.empty(); }
     Travail w; bool a=false; { std::unique_lock<std::mutex> l(tr_m); tr_cv.wait_for(l,std::chrono::milliseconds(200)); if(!tr_q.empty()&&(e.p||actif)){ if(e.p){ w=std::move(tr_q.front()); tr_q.pop_front(); a=true; tr_occupe=true; } } }
     if(!e.p&&actif&&modele_la()&&echecs<3){ if(!demarrer()) { echecs++; for(int i=0;i<20&&!g_fin;i++) Sleep(100); } else echecs=0; continue; }
     if(!a){ if(e.p&&!actif){ std::lock_guard<std::mutex> l(tr_m); if(tr_q.empty()){ e.fermer(); g_gpu=false; echecs=0; dire_moteur("arret"); } } if(!actif) echecs=0; continue; }
-    std::string voc,lg; { std::lock_guard<std::recursive_mutex> l(g_m); voc=g_reg.value("vocabulaire",""); lg=g_reg.value("langue","auto"); }
+    std::string voc,lg; { std::lock_guard<std::recursive_mutex> l(g_m); voc=g_reg.value("vocabulaire",""); lg=g_reg.value("langues","fr,en"); }
     if(voc.size()>600){ voc.resize(600); while(!voc.empty()&&(voc.back()&0xC0)==0x80) voc.pop_back(); if(!voc.empty()&&(voc.back()&0x80)) voc.pop_back(); }
-    uint32_t h[4]={++num,(uint32_t)((lg=="fr"?1:lg=="en"?2:0)|(der[w.uid?w.uid:w.moi]<<8)),(uint32_t)voc.size(),(uint32_t)w.s.size()}; std::string r; bool ok=false;
+    voc=lg+";"+der[w.uid?w.uid:w.moi]+"\n"+voc; uint32_t h[4]={++num,0,(uint32_t)voc.size(),(uint32_t)w.s.size()}; std::string r; bool ok=false;
     if(e.ecrire(h,sizeof h)&&e.ecrire(voc.data(),voc.size())&&e.ecrire(w.s.data(),w.s.size()*2)&&e.ligne(r,120000)){
       try{ json j=json::parse(r); ok=true; if(!j.value("echec",false)){ std::string t=j.value("texte",""); while(!t.empty()&&isspace((unsigned char)t[0])) t.erase(0,1); while(!t.empty()&&isspace((unsigned char)t.back())) t.pop_back();
-        if(!invente(t,j.value("vide",0.0),j.value("score",0.0),w.ms)){ der[w.uid?w.uid:w.moi]=j.value("langue","fr")=="en"?2:1; ajouter_ligne(w,t,j.value("langue","fr")); } } }catch(...){} }
+        if(!invente(t,j.value("vide",0.0),j.value("score",0.0),w.ms)){ der[w.uid?w.uid:w.moi]=j.value("langue","fr"); ajouter_ligne(w,t,j.value("langue","fr")); } } }catch(...){} }
     if(!ok&&!g_fin){ journal("moteur perdu pendant une phrase"); e.fermer(); if(g_gpu) g_force_cpu=true; std::lock_guard<std::mutex> l(tr_m); tr_q.push_front(std::move(w)); if(++echecs>=3) tr_q.clear(); }
     tr_occupe=false;
   }
@@ -289,13 +301,13 @@ static json demander_claude(const std::string& demande){
   HANDLE lg=CreateFileW((g_dir/L"tri.txt").c_str(),GENERIC_WRITE,FILE_SHARE_READ|FILE_SHARE_WRITE,&sa,CREATE_ALWAYS,0,nullptr);
   STARTUPINFOW si{}; si.cb=sizeof si; si.dwFlags=STARTF_USESTDHANDLES; si.hStdInput=ir; si.hStdOutput=ow; si.hStdError=lg; PROCESS_INFORMATION pi{};
   BOOL ok=CreateProcessW(nullptr,&cl[0],nullptr,nullptr,TRUE,CREATE_NO_WINDOW|CREATE_SUSPENDED,nullptr,ici.c_str(),&si,&pi); CloseHandle(ir); CloseHandle(ow); if(lg!=INVALID_HANDLE_VALUE) CloseHandle(lg);
-  if(!ok){ CloseHandle(iw); CloseHandle(orr); return {{"etat","erreur"},{"texte",tr("Windows n’a pas pu lancer Claude Code.","Windows couldn’t start Claude Code.")}}; }
+  if(!ok){ CloseHandle(iw); CloseHandle(orr); return {{"etat","erreur"},{"texte",tr("Windows n’a pas pu lancer Claude Code.")}}; }
   HANDLE jb=CreateJobObjectW(nullptr,nullptr); JOBOBJECT_EXTENDED_LIMIT_INFORMATION ji{}; ji.BasicLimitInformation.LimitFlags=JOB_OBJECT_LIMIT_KILL_ON_JOB_CLOSE; SetInformationJobObject(jb,JobObjectExtendedLimitInformation,&ji,sizeof ji); AssignProcessToJobObject(jb,pi.hProcess); ResumeThread(pi.hThread); CloseHandle(pi.hThread);
   std::thread ecr([&]{ const char* c=demande.data(); size_t n=demande.size(); while(n){ DWORD k; if(!WriteFile(iw,c,(DWORD)std::min<size_t>(n,1<<15),&k,nullptr)||!k) break; c+=k; n-=k; } CloseHandle(iw); });
   std::string out; int64_t lim=maintenant()+240000; bool long_=false;
   while(true){ DWORD d=0; if(!PeekNamedPipe(orr,nullptr,0,nullptr,&d,nullptr)) break; if(d){ char b[8192]; DWORD k; if(!ReadFile(orr,b,std::min<DWORD>(d,8192),&k,nullptr)) break; out.append(b,k); continue; } if(WaitForSingleObject(pi.hProcess,40)==WAIT_OBJECT_0){ DWORD z=0; if(!PeekNamedPipe(orr,nullptr,0,nullptr,&z,nullptr)||!z) break; } if(g_fin||maintenant()>lim){ long_=true; break; } }
   CloseHandle(jb); ecr.join(); WaitForSingleObject(pi.hProcess,2000); CloseHandle(pi.hProcess); CloseHandle(orr);
-  if(long_){ journal("tri : trop long"); return {{"etat","erreur"},{"texte",tr("Claude n’a pas répondu au bout de quatre minutes.","Claude didn’t answer within four minutes.")}}; }
+  if(long_){ journal("tri : trop long"); return {{"etat","erreur"},{"texte",tr("Claude n’a pas répondu au bout de quatre minutes.")}}; }
   std::string t; bool faute=true; try{ json j=json::parse(out); if(j.is_array()){ json f; for(auto&x:j) if(x.value("type","")=="result") f=x; j=f; } t=j.value("result",""); faute=j.value("is_error",false); }catch(...){ t=out.substr(0,300); if(t.empty()) t=lire_f(g_dir/L"tri.txt").substr(0,300); }
   if(!faute&&!t.empty()) return {{"etat","ok"},{"texte",t}};
   journal("tri : %s",t.c_str()); std::string s=simple(t); bool cx=false; for(auto m:{"login","log in","logged in","signed in","sign in","authentication","oauth","api key"}) if(s.find(m)!=std::string::npos) cx=true;
@@ -316,7 +328,7 @@ static int appli(){
   if(GetLastError()==ERROR_ALREADY_EXISTS){ std::string u=lire_f(g_dir/L"adresse.txt"); if(!u.empty()) ouvrir_fenetre(u); return 0; } (void)mx;
   SetEnvironmentVariableW(L"GGML_DISABLE_VULKAN",L"1"); _putenv("GGML_DISABLE_VULKAN=1"); whisper_log_set([](ggml_log_level,const char*,void*){},nullptr);
   g_job=CreateJobObjectW(nullptr,nullptr); if(g_job){ JOBOBJECT_EXTENDED_LIMIT_INFORMATION i{}; i.BasicLimitInformation.LimitFlags=JOB_OBJECT_LIMIT_KILL_ON_JOB_CLOSE; SetInformationJobObject(g_job,JobObjectExtendedLimitInformation,&i,sizeof i); }
-  g_moi.moi=true; charger(); bot_charger();
+  g_moi.moi=true; lire_langues(); charger(); bot_charger();
   unsigned char rnd[16]; BCryptGenRandom(nullptr,rnd,16,BCRYPT_USE_SYSTEM_PREFERRED_RNG); char cle[33]; for(int i=0;i<16;i++) snprintf(cle+2*i,3,"%02x",rnd[i]); std::string CLE=env(L"PARLOTE_CLE"); if(CLE.empty()) CLE=cle;
 
   httplib::Server S; S.new_task_queue=[]{ return new httplib::ThreadPool(24); }; int port=0; std::string hote;
@@ -328,11 +340,11 @@ static int appli(){
   S.set_payload_max_length(8<<20); S.set_keep_alive_timeout(300); S.set_read_timeout(300); S.set_write_timeout(300);
   auto rep=[](httplib::Response& r,const json& j){ r.set_header("Cache-Control","no-store"); r.set_content(js(j),"application/json; charset=utf-8"); };
   auto corps=[](const httplib::Request& q){ try{ json j=json::parse(q.body.empty()?"{}":q.body); return j.is_object()?j:json::object(); }catch(...){ return json::object(); } };
-  S.Get("/",[](const httplib::Request&,httplib::Response& r){ r.set_header("Content-Security-Policy","default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; font-src data:; img-src data:; connect-src 'self'; frame-ancestors 'none'"); r.set_header("Referrer-Policy","no-referrer"); r.set_header("Cache-Control","no-store"); bool en=anglais(); r.set_content((const char*)(en?g_page_en:g_page),en?g_page_en_n:g_page_n,"text/html; charset=utf-8"); });
+  S.Get("/",[](const httplib::Request&,httplib::Response& r){ r.set_header("Content-Security-Policy","default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; font-src data:; img-src data:; connect-src 'self'; frame-ancestors 'none'"); r.set_header("Referrer-Policy","no-referrer"); r.set_header("Cache-Control","no-store"); r.set_content(page_langue(),"text/html; charset=utf-8"); });
   S.Get("/api/etat",[&](const httplib::Request&,httplib::Response& r){
     json m=json::array(); for(auto&x:lister_micros()) m.push_back({{"id",x.id},{"nom",x.nom}});
     std::lock_guard<std::recursive_mutex> l(g_m); json c=json::array(); for(auto i=g_convs.rbegin();i!=g_convs.rend();++i) c.push_back(jc(i->second,false));
-    rep(r,{{"active",g_active},{"reglages",g_reg},{"modele",jmod()},{"moteur",{{"etat",g_moteur},{"gpu",g_gpu},{"cpu_force",g_force_cpu}}},{"sources",{{"moi",g_moi.etat},{"amis",g_amis.etat}}},{"micros",m},{"conversations",c},{"bot",jbot()},{"discord",trouver_discord()!=0},{"dossier",u8(g_docs.c_str())}}); });
+    rep(r,{{"active",g_active},{"reglages",g_reg},{"modele",jmod()},{"moteur",{{"etat",g_moteur},{"gpu",g_gpu},{"cpu_force",g_force_cpu}}},{"sources",{{"moi",g_moi.etat},{"amis",g_amis.etat}}},{"micros",m},{"conversations",c},{"bot",jbot()},{"langues_voix",langues_voix()},{"discord",trouver_discord()!=0},{"dossier",u8(g_docs.c_str())}}); });
   S.Get("/api/flux",[&](const httplib::Request&,httplib::Response& r){ g_clients++; g_vu=true; uint64_t d; { std::lock_guard<std::mutex> l(ev_m); d=ev_n; } auto p=std::make_shared<uint64_t>(d); r.set_header("Cache-Control","no-store");
     r.set_chunked_content_provider("text/event-stream",[p](size_t,httplib::DataSink& s){ std::string b; { std::unique_lock<std::mutex> l(ev_m); ev_cv.wait_for(l,std::chrono::seconds(2),[&]{ return g_fin||ev_n>*p; }); for(auto&e:ev_q) if(e.first>*p) b+="data: "+e.second+"\n\n"; *p=ev_n; } if(g_fin) return false; if(b.empty()) b=": \n\n"; return s.write(b.data(),b.size()); },[](bool){ g_clients--; }); });
   S.Post("/api/demarrer",[&](const httplib::Request& q,httplib::Response& r){ json b=corps(q);
@@ -356,7 +368,7 @@ static int appli(){
   S.Post("/api/claude",[&](const httplib::Request& q,httplib::Response& r){ json b=corps(q); if(b.value("site",false)) ShellExecuteW(nullptr,L"open",L"https://claude.ai/new",nullptr,nullptr,SW_SHOWNORMAL); else console_claude(b.value("connecter",false)); rep(r,json::object()); });
   S.Get("/connexion",[&](const httplib::Request& q,httplib::Response& r){ // le navigateur revient de Discord, avec un code qui ne sert qu'une fois
     bool ok=bot_retour(q.get_param_value("code")); if(ok) dire_bot(); r.set_header("Content-Security-Policy","default-src 'none'; style-src 'unsafe-inline'; frame-ancestors 'none'"); r.set_header("Referrer-Policy","no-referrer"); r.set_header("Cache-Control","no-store");
-    r.set_content("<!doctype html><html lang=\""+tr("fr","en")+std::string("\"><meta charset=\"utf-8\"><title>Parlote</title><style>body{margin:0;min-height:100vh;display:grid;place-content:center;padding:24px;background:#18233a;color:#e8eef7;font:17px/1.5 'Segoe UI',system-ui,sans-serif}h1{font-size:30px;line-height:1.15;letter-spacing:-.02em;margin:0 0 10px}p{margin:0;max-width:44ch;color:#a3b2cb}</style><h1>")+(ok?tr("C’est bon, tu es connecté","All set, you’re connected"):tr("La connexion n’a pas marché","The sign-in didn’t work"))+"</h1><p>"+(ok?tr("Tu peux fermer cet onglet et retourner dans Parlote.","You can close this tab and go back to Parlote."):tr("Retourne dans Parlote et clique à nouveau sur « Se connecter avec Discord ».","Go back to Parlote and click “Sign in with Discord” again."))+"</p></html>","text/html; charset=utf-8"); });
+    r.set_content("<!doctype html><html lang=\""+langue_ui()+"\" dir=\""+(langue_ui()=="ar"||langue_ui()=="he"?"rtl":"ltr")+std::string("\"><meta charset=\"utf-8\"><title>Parlote</title><style>body{margin:0;min-height:100vh;display:grid;place-content:center;padding:24px;background:#18233a;color:#e8eef7;font:17px/1.5 'Segoe UI',system-ui,sans-serif}h1{font-size:30px;line-height:1.15;letter-spacing:-.02em;margin:0 0 10px}p{margin:0;max-width:44ch;color:#a3b2cb}</style><h1>")+(ok?tr("C’est bon, tu es connecté"):tr("La connexion n’a pas marché"))+"</h1><p>"+(ok?tr("Tu peux fermer cet onglet et retourner dans Parlote."):tr("Retourne dans Parlote et clique à nouveau sur « Se connecter avec Discord »."))+"</p></html>","text/html; charset=utf-8"); });
   S.Post("/api/bot",[&](const httplib::Request& q,httplib::Response& r){ json b=corps(q); std::string faute, o=b.value("ouvrir","");
     if(o=="portail") ShellExecuteW(nullptr,L"open",L"https://discord.com/developers/applications?new_application=true",nullptr,nullptr,SW_SHOWNORMAL);
     if(o=="inviter"){ std::string a; { std::lock_guard<std::recursive_mutex> l(g_m); a=g_bot[g_bot["mode"]=="perso"?"app":"app_commun"]; } if(!a.empty()&&a.find_first_not_of("0123456789")==std::string::npos) ShellExecuteW(nullptr,L"open",w16("https://discord.com/oauth2/authorize?client_id="+a+"&scope=bot&permissions=1051648").c_str(),nullptr,nullptr,SW_SHOWNORMAL); } // voir le salon, y écrire, s'y connecter
@@ -371,7 +383,7 @@ static int appli(){
   S.Post("/api/dossier",[&](const httplib::Request&,httplib::Response& r){ ShellExecuteW(nullptr,L"open",g_docs.c_str(),nullptr,nullptr,SW_SHOWNORMAL); rep(r,json::object()); });
 
   std::string pf=env(L"PARLOTE_PORT"); if(!pf.empty()){ port=atoi(pf.c_str()); if(!S.bind_to_port("127.0.0.1",port)) port=-1; } else port=S.bind_to_any_port("127.0.0.1");
-  if(port<=0){ MessageBoxW(nullptr,w16(tr("Parlote n’a pas pu démarrer : Windows refuse d’ouvrir un port local.","Parlote couldn’t start: Windows refuses to open a local port.")).c_str(),L"Parlote",MB_ICONERROR); return 1; }
+  if(port<=0){ MessageBoxW(nullptr,w16(tr("Parlote n’a pas pu démarrer : Windows refuse d’ouvrir un port local.")).c_str(),L"Parlote",MB_ICONERROR); return 1; }
   hote="127.0.0.1:"+std::to_string(port); std::string url="http://"+hote+"/?cle="+CLE; ecrire(g_dir/L"adresse.txt",url); journal("demarrage, port %d",port);
   std::thread http([&]{ S.listen_after_bind(); }), mo(fil_moteur), pa(fil_parole);
   std::thread touche([]{ if(!RegisterHotKey(nullptr,1,MOD_CONTROL|MOD_ALT|0x4000,'G')) journal("raccourci Ctrl+Alt+G deja pris"); MSG m; while(!g_fin){ while(PeekMessageW(&m,nullptr,0,0,PM_REMOVE)) if(m.message==WM_HOTKEY) marquer(); Sleep(60); } UnregisterHotKey(nullptr,1); });

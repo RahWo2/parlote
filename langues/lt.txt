@@ -1,0 +1,269 @@
+Grįžti į pradžią
+Čia atsiras tavo pokalbiai.
+Nustatymai
+Pokalbio pavadinimas
+Ištrinti
+Pradėti užrašinėti
+Aš
+Draugai
+Idėjos
+Pokalbis
+Pokalbiai
+Surūšiuoti idėjas
+Užklausa programai Claude Code
+Mėtykite idėjas, išeik su paruošta užklausa.
+Parlote klausosi jūsų Discord pokalbio, sugrupuoja idėjas pagal temas ir paverčia jas užklausomis programai Claude Code.
+Žaidimo metu {0} pažymi paskutinę minutę kaip svarbią.
+Grįžti į vykstantį pokalbį
+Esu vienas
+Liko įdiegti vieną dalyką
+Kad užrašytų jūsų žodžius nesiųsdamas garso internetu, Parlote reikia kalbos atpažinimo modelio: OpenAI Whisper, kuris vieną kartą atsiunčiamas iš Hugging Face.
+Atsisiųsti ({0} MB)
+{0} MB iš {1} MB
+Pristabdyti
+Paleisti atsiuntimą iš naujo
+Šiandien, {0}
+Vakar, {0}
+{0}, {1}
+Vyksta
+1 sakinys
+Sakiniai: {0}
+Parlote klausosi
+
+Stabdyti
+Baigiu rašyti…
+Atpažinimas ruošiasi, jau galite kalbėti.
+Kalbėk, tekstas atsiras kiekvieno sakinio pabaigoje.
+Kalbate vienu metu…
+Klausausi tavęs…
+Kalba {0}…
+Kalba {0}…
+Kalba draugas…
+Taisyti
+Ištrinti
+Discord neatidarytas. Paleisk jį, Parlote jį ras pats.
+Windows negali atskirti Discord: Parlote klausosi viso kompiuterio garso. Išjunk muziką ir vaizdo įrašus.
+Nepavyksta klausytis kompiuterio garso. Patikrink, ar prijungtos ausinės arba garsiakalbiai.
+Tavo mikrofonas neatsako. Patikrink jį nustatymuose arba leisk jį naudoti Windows: Privatumas, tada Mikrofonas.
+Kalbos atpažinimas nepasileido. Sustabdyk ir pradėk iš naujo. Jei kartojasi, paleisk Parlote iš naujo.
+Vaizdo plokštė neatsako: tekstas vėluos.
+
+Ar tavo draugai žino?
+Daugelis šalių, tarp jų Prancūzija, draudžia fiksuoti kito žmogaus privačius žodžius be jo sutikimo. Paklausk iš anksto, pavyzdžiui, šia žinute:
+Turiu programėlę, kuri užrašo, ką kalbame, kad surūšiuotų mūsų idėjas. Garsas lieka mano kompiuteryje ir nesaugomas, bet tekstas siunčiamas Claude, dirbtiniam intelektui. Ar sutinkate?
+Kopijuoti žinutę
+Žinutė nukopijuota
+Atskirti kiekvieną balsą su botu
+Jie sutinka, pradėti
+Atšaukti
+Ištrinti šį pokalbį?
+Tekstas ir užrašų failas bus ištrinti visam laikui.
+
+Claude rūšiuoja jūsų idėjas
+Sugrupuoja idėjas pagal temas ir praleidžia juokus. Paprastai trunka trumpiau nei minutę.
+Kaip nori surūšiuoti idėjas?
+Su Claude prenumerata
+Viskas vyksta savaime, nieko kopijuoti nereikia. Reikia įdiegti Claude Code: atsidarys juodas langas, o kai baigs, grįžk čia.
+Įdiegti Claude Code
+Bandyti dar kartą
+Su nemokama Claude paskyra
+Nukopijuoji pokalbį į claude.ai, tada parsineši atsakymą į Parlote. Skaičiuok daugiausia vieną pokalbio valandą.
+Naudoti mano nemokamą paskyrą
+Susiek Claude Code su savo paskyra
+Reikia Claude prenumeratos. Atsidarys juodas langas ir nuves į prisijungimo puslapį. Prisijungęs uždaryk jį ir grįžk čia.
+Prisijungti
+Turiu nemokamą paskyrą
+Surūšiuoti nepavyko
+Jau vyksta kitas rūšiavimas. Palauk, kol baigsis.
+Claude Code atsakė:
+Visiškai nieko.
+Naudoti claude.ai
+Claude atsakė netikėtu formatu.
+Parlote nepavyko pasiekti Claude Code.
+Rūšiuok su savo Claude paskyra
+Užtenka nemokamos paskyros. Tada Parlote sugrupuoja idėjas pagal temas.
+Šiame pokalbyje daugiau nei valanda kalbos. Su nemokama paskyra Claude gali jo atsisakyti arba sustoti anksčiau.
+Turiu prenumeratą
+Nukopijuok pokalbį
+Parlote nukopijuoja jį su nurodymais ir atidaro claude.ai naršyklėje.
+Kopijuoti ir atidaryti Claude
+Kopijuoti dar kartą
+Įklijuok jį į Claude
+Žinutės laukelyje paspausk Ctrl + V ir siųsk. Jei tekstas taps priedu, šalia parašyk „Surūšiuok tai“.
+Parsinešk atsakymą
+Kai Claude baigs, spustelėk kopijavimo piktogramą po atsakymu. Grįžk čia ir įklijuok jį.
+Įklijuoti atsakymą
+Nukopijuotas tekstas vis dar iš Parlote. Nukopijuok Claude atsakymą kopijavimo piktograma po žinute.
+Trūksta atsakymo pabaigos. Palauk, kol Claude baigs rašyti, tada nukopijuok visą.
+Nukopijuotas tekstas nėra Claude atsakymas. Nukopijuok jį kopijavimo piktograma po žinute ir bandyk dar kartą.
+
+Idėjos bus surūšiuotos pabaigoje
+Nebūtina laikytis vienos temos: pabaigoje Claude kiekvieną idėją priskirs jos temai. Taip pat gali jau dabar surūšiuoti, kas pasakyta.
+Rūšiuoti dabar
+Idėjos dar nesurūšiuotos
+Šiame pokalbyje nėra idėjų, kurias būtų galima kurti
+Visas tekstas yra kortelėje Pokalbis. Paryškink sakinį, kad Claude žinotų, jog jis svarbus, ir rūšiuok dar kartą.
+Rūšiuoti dar kartą
+Rūšiuoti dar kartą su tęsiniu
+Grupuoti pagal temas
+Nauja funkcija
+Klaida
+Sąsaja
+Kita
+Įtraukti į užklausą arba pašalinti
+Reikia nuspręsti: {0}
+Dar nenuspręsta
+Rodyti ištrauką
+Keisti temą
+Nauja tema…
+1 idėja
+Idėjos: {0}
+1 atmesta idėja
+Atmestos idėjos: {0}
+Pervadinti
+Temos pavadinimas
+Kopijuoti šią temą
+Nukopijuota
+Nukopijuoja užklausą tik su šia tema
+Projektas be pavadinimo
+Projekto pavadinimas
+
+Į užklausą dedamos temos
+Užklausų skaičius
+Viena užklausa
+Po vieną temai
+Ankstesnė tema
+Kita tema
+Užklausos tekstas
+Kopijuoti užklausą
+Viskas
+{0} iš {1}
+Pažymėk temą arba spustelėk idėją, kad įtrauktum ją į užklausą.
+Užklausa atsiras čia, kai idėjos bus surūšiuotos.
+Pradėti vėl nuo idėjų
+Pakeista ranka
+Kopijuoti „{0}“
+Užklausa nukopijuota, įklijuok ją į Claude Code
+Nukopijuota, tai buvo paskutinė
+Nukopijuota. Toliau: {0}
+
+Mano mikrofonas
+Numatytasis Windows
+Mano draugų balsai
+Tik Discord
+Visas kompiuterio garsas (Discord naršyklėje)
+Discord botas (atskiria kiekvieną balsą)
+Kalbame
+Pridėti kalbą
+Visos kalbos
+Kuo mažiau kalbų, tuo mažiau Parlote klysta.
+Žodžiai, kuriuos reikia atpažinti tiksliai
+Projektų, įrankių ar žaidimų pavadinimai, atskirti kableliais.
+Idėjų rūšiavimas
+Automatinis, su Claude prenumerata
+Užklausos kalba
+Parlote kalba
+Mano vardas užrašuose
+Uždaryti
+Atidaryti užrašų aplanką
+
+Discord botas
+Jis prisijungia prie tavo balso kanalo ir gauna kiekvieno balsą atskirai. Į privačius pokalbius patekti negali.
+Nustatyti botą
+Mano botas: {0}
+Discord paskyra: {0}
+Susiek savo Discord paskyrą
+Atsidaro naršyklė ir Discord prašo tavo leidimo. Parlote mato tik tavo vardą, niekada slaptažodžio ar žinučių.
+Prisijungti su Discord
+Atidaromas Discord…
+Pradėti iš naujo
+Užbaik naršyklėje, tada grįžk čia.
+Prisijungta: {0}
+Pridėk botą prie savo serverio
+Kartą kiekvienam serveriui, tai daro jį valdantis žmogus. Pasirink serverį ir spustelėk „Įgalioti“.
+Pridėti prie serverio
+Baigta
+Atsijungti
+Naudoti savo botą
+Naudoti Parlote botą
+Pamiršti šį botą
+Sukurk botą
+Discord atsidaro naršyklėje. Suteik botui vardą ir spustelėk „Create“.
+Atidaryti Discord svetainę
+Įklijuok jo raktą
+Kairėje spustelėk „Bot“, tada „Reset Token“, ir nukopijuok raktą. Niekam jo neduok: juo valdomas botas.
+Boto raktas
+Patikrinti raktą
+Tikrinu…
+Jis išsaugotas šiame kompiuteryje, apsaugotas Windows.
+Jis yra čia: {0}
+Padaryta
+Tai ne boto raktas. Nukopijuok tą, kuris pasirodo po „Reset Token“.
+Discord atmeta šį raktą. Pakartok „Reset Token“ ir nukopijuok naują. Taip pat gali naudoti Parlote botą.
+Nėra atsakymo. Patikrink interneto ryšį ir bandyk dar kartą.
+Windows nepavyko apsaugoti rakto. Paleisk kompiuterį iš naujo ir bandyk dar kartą.
+Botas nepasileido. Galbūt jį užblokavo antivirusinė.
+Parlote botas dar neatidarytas visiems. Kol kas gali naudoti savo botą.
+
+Botas jungiasi prie Discord…
+Botas eina į kanalą „{0}“…
+Botas negalėjo įeiti į kanalą. Leisk jam prisijungti, tada išeik iš kanalo ir grįžk.
+Įeik į balso kanalą: botas ateis pats.
+Jei neateina, jo tame serveryje dar nėra.
+Pridėti botą
+Botas šiame serveryje jau klausosi, užrašinėja šiam žmogui: {0}. Paskui ateis pas tave.
+Boto nėra jokiame serveryje. Pridėk jį nustatymuose.
+Kažkas pašalino botą iš kanalo. Kad jis grįžtų, išeik iš kanalo ir vėl įeik.
+Ryšys su Discord nutrūko. Botas pats bando dar kartą.
+Discord atmeta boto raktą. Įvesk jį iš naujo nustatymuose.
+Tavo Discord paskyra nebesusieta su Parlote. Sustabdyk ir vėl susiek ją nustatymuose.
+Parlote jau užrašinėja kitame kompiuteryje su tavo Discord paskyra.
+Botą dabar naudoja per daug žmonių. Bandyk kiek vėliau.
+Parlote botas neatsako. Bandyk vėliau arba nustatymuose pasirink „Tik Discord“.
+Botas sustojo. Sustabdyk ir vėl pradėk užrašinėti.
+Botas negali rašyti kanalo pokalbyje, todėl draugai negali duoti sutikimo. Suteik jam šią teisę Discord.
+{0} dar nepaspaudė „Sutinku“ kanalo „{1}“ pokalbyje. Šis balsas neužrašomas.
+{0} dar nepaspaudė „Sutinku“ kanalo „{1}“ pokalbyje. Šie balsai neužrašomi.
+
+Sutinku
+Manęs neužrašyti
+Parlote užrašinėja šį pokalbį šiam žmogui: {0}.
+Tavo balsas jo kompiuteryje virsta tekstu. Garsas niekada neįrašomas. Tada tekstą surūšiuoja Claude, dirbtinis intelektas.
+Užrašomi tik tie, kurie paspaudžia „Sutinku“. Gali bet kada persigalvoti.
+Užrašoma: {0}
+Neužrašoma: {0}
+Parlote nebeužrašinėja.
+Parlote negalėjo įeiti į šį kanalą.
+
+Pokalbis {0}
+Surūšiuotos idėjos
+reikia nuspręsti
+atmesta
+Nepavyksta įrašyti modelio į diską.
+Ryšys nutrūko. Paleisk iš naujo: atsiuntimas tęsis nuo tos pačios vietos.
+Diskas pilnas: reikia apie 600 MB laisvos vietos.
+Hugging Face atsakė {0}. Bandyk dar kartą po kelių minučių.
+Nepavyksta pasiekti huggingface.co. Patikrink interneto ryšį.
+Gautas failas buvo sugadintas ir ištrintas. Paleisk atsiuntimą iš naujo.
+Windows nepavyko paleisti Claude Code.
+Claude neatsakė per keturias minutes.
+Pavyko, prisijungta
+Gali uždaryti šį skirtuką ir grįžti į Parlote.
+Prisijungti nepavyko
+Grįžk į Parlote ir vėl spustelėk „Prisijungti su Discord“.
+Parlote nepasileido: Windows neleidžia atidaryti vietinio prievado.
+
+Noriu tobulinti savo projektą {0}.
+Noriu sukurti naują projektą {0}.
+Noriu dirbti su tema {0} savo projekte {1}.
+Štai atrinkta idėja.
+Štai atrinktos idėjos ta tvarka, kuria noriu jas įgyvendinti.
+taisytina klaida
+Prieš programuojant:
+Laikykis šios temos. Kitos bus kitoje užklausoje: {0}.
+Peržiūrėk projekto kodą ir keliomis eilutėmis parašyk, ką supratai.
+Keliomis eilutėmis parašyk, ką supratai ir kokias technologijas rekomenduoji.
+Užduok man klausimus, pažymėtus „Reikia nuspręsti“, o be jų tik tuos, kurie tave stabdo.
+Jei tai klaida, pirma rask priežastį ir ją paaiškink.
+Viskam, kas matoma ekrane, pirma parodyk maketą.
+Pasiūlyk trumpą planą ir prieš keisdamas failus palauk mano sutikimo.

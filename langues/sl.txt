@@ -1,0 +1,269 @@
+Nazaj na začetni zaslon
+Tukaj se bodo pojavili tvoji pogovori.
+Nastavitve
+Naslov pogovora
+Izbriši
+Začni zapisovati
+Jaz
+Prijatelji
+Ideje
+Pogovor
+Pogovori
+Razvrsti ideje
+Poziv za Claude Code
+Mečite ideje, odidi s pripravljenim pozivom.
+Parlote posluša vaš klic na Discordu, združi ideje po temah in jih spremeni v pozive za Claude Code.
+Sredi igre {0} označi zadnjo minuto kot pomembno.
+Nazaj na trenutni pogovor
+Sam sem
+Še ena stvar za namestitev
+Da bi zapisoval vaše besede brez pošiljanja zvoka v internet, Parlote potrebuje model za prepoznavanje govora: Whisper podjetja OpenAI, ki se le enkrat prenese s Hugging Face.
+Prenesi ({0} MB)
+{0} MB od {1} MB
+Začasno ustavi
+Znova zaženi prenos
+Danes ob {0}
+Včeraj ob {0}
+{0} ob {1}
+V teku
+1 stavek
+Stavki: {0}
+Parlote posluša
+
+Ustavi
+Zaključujem pisanje…
+Prepoznavanje se pripravlja, lahko že govorite.
+Govori, besedilo se pojavi na koncu vsakega stavka.
+Govorite hkrati…
+Poslušam te…
+{0} govori…
+{0} govorijo…
+Prijatelj govori…
+Popravi
+Izbriši
+Discord ni odprt. Zaženi ga, Parlote ga bo našel sam.
+Windows ne more ločiti Discorda: Parlote posluša ves zvok računalnika. Izklopi glasbo in videe.
+Zvoka računalnika ni mogoče poslušati. Preveri, ali so priključene slušalke ali zvočniki.
+Tvoj mikrofon se ne odziva. Preveri ga v nastavitvah ali ga dovoli v sistemu Windows: Zasebnost, nato Mikrofon.
+Prepoznavanje govora se ni zagnalo. Ustavi in začni znova. Če se ponavlja, znova zaženi Parlote.
+Grafična kartica se ne odziva: besedilo bo zamujalo.
+
+Ali tvoji prijatelji vedo?
+Številne države, med njimi Francija, prepovedujejo zajemanje zasebnih besed brez privolitve. Prej jih vprašaj, na primer s tem sporočilom:
+Imam aplikacijo, ki zapisuje, kar govorimo, da razvrsti naše ideje. Zvok ostane na mojem računalniku in se ne shrani, besedilo pa se pošlje Claudu, umetni inteligenci. Se strinjate?
+Kopiraj sporočilo
+Sporočilo kopirano
+Loči vsak glas z botom
+Strinjajo se, začni
+Prekliči
+Izbrišem ta pogovor?
+Besedilo in datoteka z zapiski bosta dokončno izbrisana.
+
+Claude razvršča vaše ideje
+Združi ideje po temah in izpusti šale. Običajno traja manj kot minuto.
+Kako želiš razvrstiti ideje?
+Z naročnino na Claude
+Vse poteka samodejno, brez kopiranja. Namestiti je treba Claude Code: odpre se črno okno, in ko konča, se vrni sem.
+Namesti Claude Code
+Poskusi znova
+Z brezplačnim računom Claude
+Pogovor kopiraš v claude.ai, nato odgovor prineseš v Parlote. Računaj na največ eno uro pogovora.
+Uporabi moj brezplačni račun
+Poveži Claude Code s svojim računom
+Potrebna je naročnina na Claude. Odprlo se bo črno okno in te vodilo do strani za prijavo. Ko se prijaviš, ga zapri in se vrni sem.
+Prijavi se
+Imam brezplačni račun
+Razvrščanje ni uspelo
+Poteka že drugo razvrščanje. Počakaj, da se konča.
+Claude Code je odgovoril:
+Čisto nič.
+Uporabi claude.ai
+Claude je odgovoril v nepričakovani obliki.
+Parlote ni mogel doseči: Claude Code.
+Razvrsti s svojim računom Claude
+Brezplačni račun zadošča. Parlote nato združi ideje po temah.
+Ta pogovor ima več kot uro govora. Z brezplačnim računom ga lahko Claude zavrne ali konča predčasno.
+Imam naročnino
+Kopiraj pogovor
+Parlote ga kopira z navodili za razvrščanje, nato v brskalniku odpre claude.ai.
+Kopiraj in odpri Claude
+Kopiraj znova
+Prilepi ga v Claude
+Pritisni Ctrl + V v polju za sporočilo in pošlji. Če se besedilo spremeni v prilogo, zraven napiši »Razvrsti to«.
+Prinesi odgovor
+Ko Claude konča, klikni ikono za kopiranje pod odgovorom. Vrni se sem in ga prilepi.
+Prilepi odgovor
+Kopirano besedilo je še vedno iz Parlota. Kopiraj Claudov odgovor z ikono za kopiranje pod sporočilom.
+Manjka konec odgovora. Počakaj, da Claude neha pisati, nato ga kopiraj v celoti.
+Kopirano besedilo ni Claudov odgovor. Kopiraj ga z ikono za kopiranje pod sporočilom in poskusi znova.
+
+Ideje se bodo razvrstile na koncu
+Ni treba ostati pri eni temi: na koncu Claude vsako idejo uvrsti v njeno temo. Že zdaj lahko razvrstiš, kar je bilo povedano.
+Razvrsti zdaj
+Ideje še niso razvrščene
+V tem klicu ni idej za izdelavo
+Vse besedilo je na zavihku Pogovor. Označi stavek, da bo Claude vedel, da je pomemben, in razvrsti znova.
+Razvrsti znova
+Razvrsti znova s preostankom
+Združi po temah
+Nova funkcija
+Napaka
+Vmesnik
+Drugo
+Dodaj v poziv ali odstrani
+Za odločitev: {0}
+Še ni odločeno
+Poglej odlomek
+Spremeni temo
+Nova tema…
+1 ideja
+Ideje: {0}
+1 zavrnjena ideja
+Zavrnjene ideje: {0}
+Preimenuj
+Ime teme
+Kopiraj to temo
+Kopirano
+Kopira poziv samo s to temo
+Projekt brez imena
+Ime projekta
+
+Teme za poziv
+Število pozivov
+En poziv
+Eden na temo
+Prejšnja tema
+Naslednja tema
+Besedilo poziva
+Kopiraj poziv
+Vse
+{0} od {1}
+Označi temo ali klikni idejo, da jo dodaš v poziv.
+Poziv se pojavi tukaj, ko so ideje razvrščene.
+Začni znova iz idej
+Ročno spremenjeno
+Kopiraj »{0}«
+Poziv kopiran, prilepi ga v Claude Code
+Kopirano, to je bil zadnji
+Kopirano. Naslednje: {0}
+
+Moj mikrofon
+Privzeti v sistemu Windows
+Glasovi mojih prijateljev
+Samo Discord
+Ves zvok računalnika (Discord v brskalniku)
+Discord bot (loči vsak glas)
+Govorimo
+Dodaj jezik
+Vsi jeziki
+Manj ko je jezikov, manj se Parlote moti.
+Besede, ki morajo biti pravilne
+Imena projektov, orodij ali iger, ločena z vejicami.
+Razvrščanje idej
+Samodejno, z naročnino na Claude
+Jezik poziva
+Jezik Parlota
+Moje ime v zapiskih
+Zapri
+Odpri mapo z zapiski
+
+Discord bot
+Pridruži se tvojemu glasovnemu kanalu in prejme glas vsakega posebej. V zasebne klice ne more vstopiti.
+Nastavi bota
+Moj bot: {0}
+Račun Discord: {0}
+Poveži svoj račun Discord
+Odpre se brskalnik in Discord te prosi za dovoljenje. Parlote vidi samo tvoje ime, nikoli gesla ali sporočil.
+Prijavi se z Discordom
+Odpiram Discord…
+Začni znova
+Dokončaj v brskalniku, nato se vrni sem.
+Povezano: {0}
+Dodaj bota na svoj strežnik
+Enkrat na strežnik, to naredi nekdo, ki ga upravlja. Izberi strežnik, nato klikni »Avtoriziraj«.
+Dodaj na strežnik
+Končano
+Odjavi se
+Uporabi lastnega bota
+Uporabi Parlotovega bota
+Pozabi tega bota
+Ustvari bota
+Discord se odpre v brskalniku. Botu daj ime, nato klikni »Create«.
+Odpri Discordovo stran
+Prilepi njegov žeton
+Na levi klikni »Bot«, nato »Reset Token« in kopiraj žeton. Ne daj ga nikomur: omogoča upravljanje bota.
+Žeton bota
+Preveri žeton
+Preverjam…
+Shranjen je na tem računalniku, zaščiten s sistemom Windows.
+Je na: {0}
+Narejeno
+To ni žeton bota. Kopiraj tistega, ki se pojavi po »Reset Token«.
+Discord zavrača ta žeton. Ponovi »Reset Token« in kopiraj novega. Uporabiš lahko tudi Parlotovega bota.
+Ni odgovora. Preveri internetno povezavo in poskusi znova.
+Windows ni mogel zaščititi žetona. Znova zaženi računalnik in poskusi še enkrat.
+Bot se ni mogel zagnati. Morda ga je blokiral protivirusni program.
+Parlotov bot še ni odprt za vse. Medtem lahko uporabiš lastnega bota.
+
+Bot se povezuje z Discordom…
+Bot vstopa v kanal »{0}«…
+Bot ni mogel vstopiti v kanal. Dovoli mu povezavo, nato zapusti kanal in se vrni.
+Vstopi v glasovni kanal: bot bo prišel sam.
+Če ga ni, še ni na tem strežniku.
+Dodaj bota
+Bot na tem strežniku že posluša, zapisuje za: {0}. Nato pride k tebi.
+Bot ni na nobenem strežniku. Dodaj ga v nastavitvah.
+Nekdo je odstranil bota iz kanala. Da se vrne, zapusti kanal in pridi nazaj.
+Povezava z Discordom je prekinjena. Bot sam poskuša znova.
+Discord zavrača žeton bota. Znova ga vnesi v nastavitvah.
+Tvoj račun Discord ni več povezan s Parlotom. Ustavi in ga znova poveži v nastavitvah.
+Parlote že zapisuje na drugem računalniku s tvojim računom Discord.
+Preveč ljudi trenutno uporablja bota. Poskusi malo pozneje.
+Parlotov bot se ne odziva. Poskusi pozneje ali v nastavitvah izberi »Samo Discord«.
+Bot se je ustavil. Ustavi in znova začni zapisovati.
+Bot ne sme pisati v klepet kanala, zato tvoji prijatelji ne morejo dati privolitve. Dovoli mu to na Discordu.
+{0} še ne klikne »Strinjam se« v klepetu kanala »{1}«. Ta glas se ne zapisuje.
+{0} še ne kliknejo »Strinjam se« v klepetu kanala »{1}«. Ti glasovi se ne zapisujejo.
+
+Strinjam se
+Mene ne zapisuj
+Parlote zapisuje ta klic za: {0}.
+Tvoj glas se na računalniku te osebe spremeni v besedilo. Zvok se nikoli ne snema. Besedilo nato razvrsti Claude, umetna inteligenca.
+Zapisujejo se samo tisti, ki kliknejo »Strinjam se«. Premisliš si lahko kadar koli.
+Zapisuje se: {0}
+Ne zapisuje se: {0}
+Parlote je nehal zapisovati.
+Parlote ni mogel vstopiti v ta kanal.
+
+Pogovor z dne {0}
+Razvrščene ideje
+za odločitev
+zavrnjeno
+Modela ni mogoče zapisati na disk.
+Povezava je bila prekinjena. Zaženi znova: prenos se bo nadaljeval, kjer se je ustavil.
+Disk je poln: potrebnih je približno 600 MB prostora.
+Hugging Face je odgovoril {0}. Poskusi znova čez nekaj minut.
+Strani huggingface.co ni mogoče doseči. Preveri internetno povezavo.
+Prejeta datoteka je bila poškodovana in je izbrisana. Znova zaženi prenos.
+Windows ni mogel zagnati: Claude Code.
+Claude ni odgovoril v štirih minutah.
+Pripravljeno, povezava je uspela
+Ta zavihek lahko zapreš in se vrneš v Parlote.
+Prijava ni uspela
+Vrni se v Parlote in znova klikni »Prijavi se z Discordom«.
+Parlote se ni mogel zagnati: Windows ne dovoli odpreti lokalnih vrat.
+
+Želim razvijati svoj projekt {0}.
+Želim ustvariti nov projekt {0}.
+Želim delati na temi {0} v svojem projektu {1}.
+To je izbrana ideja.
+To so izbrane ideje v vrstnem redu, kot jih želim narediti.
+napaka za popravilo
+Pred programiranjem:
+Ostani pri tej temi. Druge pridejo v drugi zahtevi: {0}.
+Poglej kodo projekta in mi v nekaj vrsticah povej, kaj razumeš.
+Povej mi v nekaj vrsticah, kaj razumeš in katere tehnologije priporočaš.
+Postavi mi vprašanja z oznako »Za odločitev«, poleg njih pa le tista, ki te ovirajo.
+Pri napaki najprej poišči vzrok in mi ga razloži.
+Za vse, kar se vidi na zaslonu, mi najprej pokaži osnutek.
+Predlagaj kratek načrt in počakaj na mojo potrditev, preden spremeniš datoteke.

@@ -1,0 +1,269 @@
+Wróć do ekranu głównego
+Tutaj pojawią się twoje rozmowy.
+Ustawienia
+Tytuł rozmowy
+Usuń
+Zacznij notować
+Ja
+Znajomi
+Pomysły
+Rozmowa
+Rozmowy
+Uporządkuj pomysły
+Prompt do Claude Code
+Rzucajcie pomysłami, wyjdź z gotowym promptem.
+Parlote słucha waszej rozmowy na Discordzie, grupuje pomysły według tematów i zamienia je w prompty do Claude Code.
+W środku gry {0} oznacza ostatnią minutę jako ważną.
+Wróć do trwającej rozmowy
+Jestem sam
+Jeszcze jedna rzecz do zainstalowania
+Aby zapisywać wasze słowa bez wysyłania dźwięku do internetu, Parlote potrzebuje modelu rozpoznawania mowy: Whisper od OpenAI, pobieranego tylko raz z Hugging Face.
+Pobierz ({0} MB)
+{0} MB z {1} MB
+Wstrzymaj
+Wznów pobieranie
+Dziś o {0}
+Wczoraj o {0}
+{0} o {1}
+W toku
+1 zdanie
+Zdania: {0}
+Parlote słucha
+
+Zatrzymaj
+Kończę pisać…
+Rozpoznawanie mowy się uruchamia, możecie już mówić.
+Mów, tekst pojawia się na końcu każdego zdania.
+Mówicie jednocześnie…
+Słucham cię…
+Mówi {0}…
+Mówią {0}…
+Mówi znajomy…
+Popraw
+Usuń
+Discord nie jest otwarty. Uruchom go, a Parlote sam go znajdzie.
+Windows nie pozwala oddzielić Discorda: Parlote słucha całego dźwięku komputera. Wyłącz muzykę i filmy.
+Nie można słuchać dźwięku komputera. Sprawdź, czy słuchawki lub głośniki są podłączone.
+Twój mikrofon nie odpowiada. Sprawdź go w ustawieniach albo zezwól na niego w Windows: Prywatność, potem Mikrofon.
+Rozpoznawanie mowy się nie uruchomiło. Zatrzymaj i zacznij od nowa. Jeśli to się powtarza, uruchom Parlote ponownie.
+Karta graficzna nie odpowiada: tekst będzie się pojawiał z opóźnieniem.
+
+Czy twoi znajomi wiedzą?
+Wiele krajów, w tym Francja, zabrania zapisywania czyichś prywatnych słów bez zgody. Zapytaj najpierw, na przykład taką wiadomością:
+Mam aplikację, która zapisuje, co mówimy, żeby uporządkować nasze pomysły. Dźwięk zostaje na moim komputerze i nie jest przechowywany, ale tekst trafia do Claude, sztucznej inteligencji. Zgadzacie się?
+Kopiuj wiadomość
+Skopiowano wiadomość
+Rozdziel głosy za pomocą bota
+Zgadzają się, zaczynamy
+Anuluj
+Usunąć tę rozmowę?
+Tekst i plik z notatkami zostaną trwale usunięte.
+
+Claude porządkuje wasze pomysły
+Grupuje pomysły według tematów i pomija żarty. Zwykle trwa to mniej niż minutę.
+Jak chcesz uporządkować pomysły?
+Z subskrypcją Claude
+Wszystko dzieje się samo, bez kopiowania. Trzeba zainstalować Claude Code: otworzy się czarne okno, a gdy skończy, wróć tutaj.
+Zainstaluj Claude Code
+Spróbuj ponownie
+Z darmowym kontem Claude
+Kopiujesz rozmowę do claude.ai, a potem przynosisz odpowiedź do Parlote. Licz najwyżej na godzinę rozmowy.
+Użyj mojego darmowego konta
+Połącz Claude Code ze swoim kontem
+Potrzebna jest subskrypcja Claude. Otworzy się czarne okno i poprowadzi cię do strony logowania. Po zalogowaniu zamknij je i wróć tutaj.
+Zaloguj się
+Mam darmowe konto
+Nie udało się uporządkować pomysłów
+Trwa już inne porządkowanie. Poczekaj, aż się skończy.
+Claude Code odpowiedział:
+Zupełnie nic.
+Skorzystaj z claude.ai
+Claude odpowiedział w nieoczekiwanym formacie.
+Parlote nie mógł połączyć się z Claude Code.
+Uporządkuj za pomocą konta Claude
+Wystarczy darmowe konto. Potem Parlote pogrupuje pomysły według tematów.
+Ta rozmowa ma ponad godzinę mowy. Z darmowym kontem Claude może ją odrzucić albo przerwać przed końcem.
+Mam subskrypcję
+Skopiuj rozmowę
+Parlote kopiuje ją z instrukcjami i otwiera claude.ai w przeglądarce.
+Kopiuj i otwórz Claude
+Kopiuj ponownie
+Wklej ją do Claude
+Naciśnij Ctrl + V w polu wiadomości i wyślij. Jeśli tekst zamieni się w załącznik, dopisz obok „Uporządkuj to”.
+Przynieś odpowiedź
+Gdy Claude skończy, kliknij ikonę kopiowania pod odpowiedzią. Wróć tutaj i ją wklej.
+Wklej odpowiedź
+Skopiowany tekst to nadal tekst z Parlote. Skopiuj odpowiedź Claude ikoną kopiowania pod wiadomością.
+Brakuje końca odpowiedzi. Poczekaj, aż Claude skończy pisać, i skopiuj całość.
+Skopiowany tekst to nie odpowiedź Claude. Skopiuj ją ikoną kopiowania pod wiadomością i spróbuj ponownie.
+
+Pomysły zostaną uporządkowane na końcu
+Nie musicie trzymać się jednego tematu: na końcu Claude umieści każdy pomysł w jego temacie. Możesz też już teraz uporządkować to, co zostało powiedziane.
+Uporządkuj teraz
+Pomysły nie są jeszcze uporządkowane
+W tej rozmowie nie ma pomysłów do realizacji
+Cały tekst jest w karcie Rozmowa. Zaznacz zdanie, żeby Claude wiedział, że jest ważne, i uporządkuj ponownie.
+Uporządkuj ponownie
+Uporządkuj ponownie z resztą
+Pogrupuj według tematów
+Nowa funkcja
+Błąd
+Interfejs
+Inne
+Dodaj do promptu albo usuń
+Do ustalenia: {0}
+Jeszcze nieustalone
+Zobacz fragment
+Zmień temat
+Nowy temat…
+1 pomysł
+Pomysły: {0}
+1 odrzucony pomysł
+Odrzucone pomysły: {0}
+Zmień nazwę
+Nazwa tematu
+Kopiuj ten temat
+Skopiowano
+Kopiuje prompt tylko z tym tematem
+Projekt bez nazwy
+Nazwa projektu
+
+Tematy do promptu
+Liczba promptów
+Jeden prompt
+Jeden na temat
+Poprzedni temat
+Następny temat
+Tekst promptu
+Kopiuj prompt
+Wszystko
+{0} z {1}
+Zaznacz temat albo kliknij pomysł, żeby dodać go do promptu.
+Prompt pojawi się tutaj, gdy pomysły będą uporządkowane.
+Zacznij znowu od pomysłów
+Zmieniono ręcznie
+Kopiuj „{0}”
+Prompt skopiowany, wklej go do Claude Code
+Skopiowano, to był ostatni
+Skopiowano. Następny: {0}
+
+Mój mikrofon
+Domyślny w Windows
+Głosy moich znajomych
+Tylko Discord
+Cały dźwięk komputera (Discord w przeglądarce)
+Bot Discorda (rozdziela głosy)
+Mówimy po
+Dodaj język
+Wszystkie języki
+Im mniej języków, tym mniej błędów robi Parlote.
+Słowa do dokładnego rozpoznania
+Nazwy projektów, narzędzi lub gier, oddzielone przecinkami.
+Porządkowanie pomysłów
+Automatyczne, z subskrypcją Claude
+Język promptu
+Język Parlote
+Moje imię w notatkach
+Zamknij
+Otwórz folder z notatkami
+
+Bot Discorda
+Dołącza do twojego kanału głosowego i odbiera głos każdej osoby osobno. Nie może wejść do rozmów prywatnych.
+Skonfiguruj bota
+Mój bot: {0}
+Konto Discord: {0}
+Połącz swoje konto Discord
+Otworzy się przeglądarka, a Discord poprosi o zgodę. Parlote widzi tylko twoją nazwę, nigdy hasło ani wiadomości.
+Zaloguj się przez Discord
+Otwieram Discord…
+Zacznij od nowa
+Dokończ w przeglądarce i wróć tutaj.
+Połączono: {0}
+Dodaj bota do swojego serwera
+Raz na serwer, robi to osoba, która nim zarządza. Wybierz serwer i kliknij „Autoryzuj”.
+Dodaj do serwera
+Gotowe
+Wyloguj się
+Użyj własnego bota
+Użyj bota Parlote
+Zapomnij tego bota
+Utwórz bota
+Discord otworzy się w przeglądarce. Nadaj botowi nazwę i kliknij „Create”.
+Otwórz stronę Discorda
+Wklej jego token
+Po lewej kliknij „Bot”, potem „Reset Token” i skopiuj token. Nie dawaj go nikomu: pozwala sterować botem.
+Token bota
+Sprawdź token
+Sprawdzam…
+Jest zapisany na tym komputerze, chroniony przez Windows.
+Jest na: {0}
+Zrobione
+To nie jest token bota. Skopiuj ten, który pojawia się po „Reset Token”.
+Discord odrzuca ten token. Zrób znowu „Reset Token” i skopiuj nowy. Możesz też użyć bota Parlote.
+Brak odpowiedzi. Sprawdź połączenie z internetem i spróbuj ponownie.
+Windows nie mógł zabezpieczyć tokena. Uruchom komputer ponownie i spróbuj jeszcze raz.
+Bot nie mógł się uruchomić. Mógł go zablokować antywirus.
+Bot Parlote nie jest jeszcze dostępny dla wszystkich. Na razie możesz użyć własnego bota.
+
+Bot łączy się z Discordem…
+Bot dołącza do kanału „{0}”…
+Bot nie mógł wejść na kanał. Daj mu prawo do łączenia się, a potem wyjdź z kanału i wróć.
+Wejdź na kanał głosowy: bot dołączy sam.
+Jeśli nie przyjdzie, nie ma go jeszcze na tym serwerze.
+Dodaj bota
+Bot już słucha na tym serwerze dla: {0}. Potem dołączy do ciebie.
+Bota nie ma na żadnym serwerze. Dodaj go w ustawieniach.
+Ktoś usunął bota z kanału. Aby wrócił, wyjdź z kanału i wejdź ponownie.
+Połączenie z Discordem zostało przerwane. Bot sam próbuje ponownie.
+Discord odrzuca token bota. Wpisz go ponownie w ustawieniach.
+Twoje konto Discord nie jest już połączone z Parlote. Zatrzymaj i połącz je ponownie w ustawieniach.
+Parlote już notuje na innym komputerze z twoim kontem Discord.
+Zbyt wiele osób używa teraz bota. Spróbuj trochę później.
+Bot Parlote nie odpowiada. Spróbuj później albo wybierz „Tylko Discord” w ustawieniach.
+Bot się zatrzymał. Zatrzymaj i zacznij notować od nowa.
+Bot nie może pisać na czacie kanału, więc twoi znajomi nie mogą wyrazić zgody. Daj mu to prawo na Discordzie.
+{0} jeszcze nie klika „Zgadzam się” na czacie kanału „{1}”. Ten głos nie jest zapisywany.
+{0} jeszcze nie klikają „Zgadzam się” na czacie kanału „{1}”. Te głosy nie są zapisywane.
+
+Zgadzam się
+Nie zapisuj mnie
+Parlote notuje tę rozmowę dla: {0}.
+Twój głos zamienia się w tekst na komputerze tej osoby. Dźwięk nigdy nie jest nagrywany. Potem tekst porządkuje Claude, sztuczna inteligencja.
+Zapisywane są tylko osoby, które klikną „Zgadzam się”. Możesz zmienić zdanie w każdej chwili.
+Zapisywani: {0}
+Niezapisywani: {0}
+Parlote przestał notować.
+Parlote nie mógł wejść na ten kanał.
+
+Rozmowa z {0}
+Uporządkowane pomysły
+do ustalenia
+odrzucony
+Nie można zapisać modelu na dysku.
+Połączenie zostało przerwane. Uruchom ponownie: pobieranie ruszy od tego samego miejsca.
+Dysk jest pełny: potrzeba około 600 MB wolnego miejsca.
+Hugging Face odpowiedział {0}. Spróbuj ponownie za kilka minut.
+Nie można połączyć się z huggingface.co. Sprawdź połączenie z internetem.
+Pobrany plik był uszkodzony i został usunięty. Zacznij pobieranie od nowa.
+Windows nie mógł uruchomić Claude Code.
+Claude nie odpowiedział w ciągu czterech minut.
+Gotowe, jesteś połączony
+Możesz zamknąć tę kartę i wrócić do Parlote.
+Logowanie się nie powiodło
+Wróć do Parlote i kliknij ponownie „Zaloguj się przez Discord”.
+Parlote nie mógł się uruchomić: Windows nie pozwala otworzyć lokalnego portu.
+
+Chcę rozwinąć mój projekt {0}.
+Chcę stworzyć nowy projekt {0}.
+Chcę popracować nad tematem {0} w moim projekcie {1}.
+Oto wybrany pomysł.
+Oto wybrane pomysły, w kolejności, w jakiej chcę je zrobić.
+błąd do naprawienia
+Przed programowaniem:
+Trzymaj się tego tematu. Pozostałe będą w innej prośbie: {0}.
+Obejrzyj kod projektu i powiedz mi w kilku zdaniach, co z niego rozumiesz.
+Powiedz mi w kilku zdaniach, co z tego rozumiesz i jakie technologie polecasz.
+Zadaj mi pytania oznaczone „Do ustalenia”, a poza nimi tylko te, które cię blokują.
+Jeśli to błąd, najpierw znajdź przyczynę i mi ją wyjaśnij.
+Dla wszystkiego, co widać na ekranie, najpierw pokaż mi makietę.
+Zaproponuj krótki plan i poczekaj na moją zgodę, zanim zmienisz pliki.

@@ -2,6 +2,7 @@
 // Il garde la clé du bot, vérifie qui se connecte et donne à chaque PC un accès temporaire à SON salon vocal.
 // Aucun son ne passe ici : le PC de la personne qui lance l'écoute se branche directement sur Discord.
 import { DurableObject } from "cloudflare:workers";
+import { LANGUES } from "./langues.js";
 
 const CHEMINS = ["/connexion", "/retour", "/jeton", "/ecoute", "/oublier"];
 const JOUR = 864e5, MAX_ECOUTES = 80;
@@ -28,9 +29,9 @@ const b64 = b => btoa(String.fromCharCode(...new Uint8Array(b))).replace(/\+/g, 
 const attends = ms => new Promise(r => setTimeout(r, ms));
 /** Un pseudo affiché tel quel dans Discord, sans mise en forme ni mention. */
 const propre = n => n.replace(/[\n\r]/g, " ").replace(/[*_`~|\\#>[]/g, "\\$&").replace(/[@<]/g, "$&\u200b");
-const boutons = en => [{ type: 1, components: [{ type: 2, style: 3, label: en ? "I agree" : "J’accepte", custom_id: "oui" }, { type: 2, style: 2, label: en ? "Leave me out" : "Ne pas me noter", custom_id: "non" }] }];
 /** Les messages dans Discord suivent la langue de Parlote chez la personne qui prend les notes. */
-const FINI = { fr: "Parlote a arrêté de prendre des notes.", en: "Parlote has stopped taking notes." };
+const T = l => LANGUES[Object.hasOwn(LANGUES, l) ? l : "en"]; // accepter, refuser, titre, ce qui se passe, l'accord, notés, pas notés, fini, salon fermé
+const boutons = l => [{ type: 1, components: [{ type: 2, style: 3, label: T(l)[0].slice(0, 80), custom_id: "oui" }, { type: 2, style: 2, label: T(l)[1].slice(0, 80), custom_id: "non" }] }];
 
 export class Gardien extends DurableObject {
   constructor(ctx, env) {
@@ -115,7 +116,7 @@ export class Gardien extends DurableObject {
     ws.addEventListener("message", async m => {
       if (e.ws !== ws) return; e.vu = Date.now(); if (typeof m.data !== "string" || m.data.length > 20000) return; let o; try { o = JSON.parse(m.data); } catch { return; }
       try {
-        if (o.ordre === "commencer" && !commence) { commence = true; e.langue = o.langue === "en" ? "en" : "fr"; for (const i of Array.isArray(o.accords) ? o.accords.slice(0, 500) : []) if (/^\d{1,20}$/.test(i)) e.accords.add(i); this.dire(e, { type: "moi", id: e.id, nom: e.nom }); if (reprise) { this.etatSalon(e); this.vocal(e); this.presents(e, true); } else { this.brancher(); if (this.passe?.pret) this.suivre(e); else this.dire(e, { type: "etat", etat: "connexion" }); } }
+        if (o.ordre === "commencer" && !commence) { commence = true; e.langue = typeof o.langue === "string" && Object.hasOwn(LANGUES, o.langue) ? o.langue : o.langue ? "en" : "fr"; for (const i of Array.isArray(o.accords) ? o.accords.slice(0, 500) : []) if (/^\d{1,20}$/.test(i)) e.accords.add(i); this.dire(e, { type: "moi", id: e.id, nom: e.nom }); if (reprise) { this.etatSalon(e); this.vocal(e); this.presents(e, true); } else { this.brancher(); if (this.passe?.pret) this.suivre(e); else this.dire(e, { type: "etat", etat: "connexion" }); } }
         if (o.ordre === "rejoindre" && e.salon && Date.now() - (e.relance || 0) > 4000) { e.relance = Date.now(); this.rejoindre(e, true); }
         if (o.ordre === "quitter") { await this.finir(e, "fini"); }
       } catch (x) { console.log("ordre", x.message); }
@@ -127,7 +128,7 @@ export class Gardien extends DurableObject {
   dire(e, o) { try { e.ws?.send(JSON.stringify(o)); } catch { } }
   async finir(e, mot) {
     if (this.ecoutes.get(e.id) !== e) return; this.ecoutes.delete(e.id); clearTimeout(e.depart); clearTimeout(e.delai);
-    const s = e.salon; e.salon = null; if (s) { this.sortir(s.g); await this.clore(e, s, FINI[e.langue]).catch(() => { }); }
+    const s = e.salon; e.salon = null; if (s) { this.sortir(s.g); await this.clore(e, s, T(e.langue)[7]).catch(() => { }); }
     if (mot) this.dire(e, { type: mot }); try { e.ws?.close(1000, "fini"); } catch { } e.ws = null; this.libere();
     if (!this.ecoutes.size) { clearInterval(this.menage); this.menage = null; clearTimeout(this.repos); this.repos = setTimeout(() => { if (!this.ecoutes.size) this.debrancher(); }, 15000); }
   }
@@ -140,7 +141,7 @@ export class Gardien extends DurableObject {
   suivre(e) {
     if (this.ecoutes.get(e.id) !== e) return; const but = this.ou(e.id), a = e.salon; if (e.chasse && e.chasse !== but?.c) e.chasse = null;
     if (a && but && a.g === but.g && a.c === but.c) return void this.presents(e);
-    if (a) { e.salon = null; e.voix = null; clearTimeout(e.delai); this.dire(e, { type: "raccroche" }); this.clore(e, a, e.langue === "en" ? "Parlote has stopped taking notes in this channel." : "Parlote a arrêté de prendre des notes dans ce salon.").catch(() => { }); if (but?.g !== a.g) { this.sortir(a.g); setTimeout(() => this.libere(), 500); } }
+    if (a) { e.salon = null; e.voix = null; clearTimeout(e.delai); this.dire(e, { type: "raccroche" }); this.clore(e, a, T(e.langue)[7]).catch(() => { }); if (but?.g !== a.g) { this.sortir(a.g); setTimeout(() => this.libere(), 500); } }
     if (!but) { this.dire(e, { type: "etat", etat: "attente" }); return void this.presents(e); }
     if (e.chasse) return; const autre = this.chez(but.g);
     if (autre) { this.dire(e, { type: "etat", etat: "pris", par: autre.nom }); return void this.presents(e); }
@@ -150,7 +151,7 @@ export class Gardien extends DurableObject {
   async rejoindre(e, refaire) {
     const s = e.salon; if (!s) return; if (refaire) { e.voix = {}; this.sortir(s.g); await attends(700); if (e.salon !== s) return; }
     this.envoyer(4, { guild_id: s.g, channel_id: s.c, self_mute: false, self_deaf: false }); clearTimeout(e.delai);
-    e.delai = setTimeout(() => { if (e.salon === s && !(e.voix.session && e.voix.jeton)) { e.salon = null; this.sortir(s.g); this.clore(e, s, e.langue === "en" ? "Parlote couldn’t enter this channel." : "Parlote n’a pas pu entrer dans ce salon.").catch(() => { }); this.dire(e, { type: "erreur", code: "salon" }); } }, 10000);
+    e.delai = setTimeout(() => { if (e.salon === s && !(e.voix.session && e.voix.jeton)) { e.salon = null; this.sortir(s.g); this.clore(e, s, T(e.langue)[8]).catch(() => { }); this.dire(e, { type: "erreur", code: "salon" }); } }, 10000);
   }
   sortir(g) { this.envoyer(4, { guild_id: g, channel_id: null, self_mute: false, self_deaf: false }); }
   vocal(e) { const v = e.voix, s = e.salon; if (s && v?.session && v.jeton && v.adresse) { clearTimeout(e.delai); this.dire(e, { type: "vocal", serveur: s.g, salon: s.c, bot: this.moi, session: v.session, jeton: v.jeton, adresse: v.adresse }); } }
@@ -159,26 +160,26 @@ export class Gardien extends DurableObject {
   accord(e, i) { return i === e.id || e.accords.has(i); }
   async presents(e, forcer) {
     const s = e.salon; let gens = new Map();
-    if (s) { const x = this.serveurs.get(s.g); for (const [i, c] of x?.voix || []) if (c === s.c && i !== this.moi) { let m = x.gens.get(i); if (!m) { m = await this.discord("GET", `/guilds/${s.g}/members/${i}`).then(this.personne).catch(() => ({ nom: e.langue === "en" ? "Friend" : "Ami", bot: false })); x.gens.set(i, m); } gens.set(i, m); } }
+    if (s) { const x = this.serveurs.get(s.g); for (const [i, c] of x?.voix || []) if (c === s.c && i !== this.moi) { let m = x.gens.get(i); if (!m) { m = await this.discord("GET", `/guilds/${s.g}/members/${i}`).then(this.personne).catch(() => ({ nom: "?", bot: false })); x.gens.set(i, m); } gens.set(i, m); } }
     if (e.salon !== s) return; const l = [...gens].filter(([, m]) => !m.bot).map(([i, m]) => ({ id: i, nom: m.nom, moi: i === e.id, accord: this.accord(e, i) })), t = JSON.stringify(l);
     e.gens = gens; if (t !== e.liste || forcer) { e.liste = t; this.dire(e, { type: "gens", liste: l }); } if (s) await this.annoncer(e);
   }
   personne(m) { return { nom: m.nick || m.user.global_name || m.user.username, bot: !!m.user.bot }; }
   texte(e) {
     const noms = oui => [...e.gens].filter(([i, m]) => !m.bot && this.accord(e, i) === oui).map(([, m]) => propre(m.nom)).join(", "), oui = noms(true), non = noms(false);
-    if (e.langue === "en") return `**Parlote is taking notes of this call for ${propre(e.nom)}.**\nYour voice becomes text on their PC. The audio is never recorded. The text is then sorted by Claude, an AI.\nOnly people who click “I agree” are written down. You can change your mind at any time.\n${oui ? "\nWritten down: " + oui : ""}${non ? "\nNot written down: " + non : ""}`.slice(0, 1990);
-    return `**Parlote prend des notes de cet appel pour ${propre(e.nom)}.**\nTa voix devient du texte sur son PC. Le son n’est jamais enregistré. Le texte est ensuite trié par Claude, une IA.\nSeuls ceux qui cliquent sur « J’accepte » sont notés. Tu peux changer d’avis quand tu veux.\n${oui ? "\nNotés : " + oui : ""}${non ? "\nPas notés : " + non : ""}`.slice(0, 1990);
+    const t = T(e.langue), d = (x, v) => x.split("{0}").join(v);
+    return `**${d(t[2], propre(e.nom))}**\n${t[3]}\n${t[4]}\n${oui ? "\n" + d(t[5], oui) : ""}${non ? "\n" + d(t[6], non) : ""}`.slice(0, 1990);
   }
   async annoncer(e) { // un message à la fois, toujours avec la dernière liste
     if (e.annonce) { e.encore = true; return; } e.annonce = true;
-    try { do { e.encore = false; const s = e.salon, t = this.texte(e); if (!s || (e.message && t === e.ecrit)) break; e.ecrit = t; const c = { content: t, components: boutons(e.langue === "en"), allowed_mentions: { parse: [] } };
-      if (e.message) await this.discord("PATCH", `/channels/${s.c}/messages/${e.message}`, c); else { const m = await this.discord("POST", `/channels/${s.c}/messages`, { ...c, flags: 4096 }); if (e.salon === s) e.message = m.id; else await this.discord("PATCH", `/channels/${s.c}/messages/${m.id}`, { content: FINI[e.langue], components: [] }); } } while (e.encore); }
+    try { do { e.encore = false; const s = e.salon, t = this.texte(e); if (!s || (e.message && t === e.ecrit)) break; e.ecrit = t; const c = { content: t, components: boutons(e.langue), allowed_mentions: { parse: [] } };
+      if (e.message) await this.discord("PATCH", `/channels/${s.c}/messages/${e.message}`, c); else { const m = await this.discord("POST", `/channels/${s.c}/messages`, { ...c, flags: 4096 }); if (e.salon === s) e.message = m.id; else await this.discord("PATCH", `/channels/${s.c}/messages/${m.id}`, { content: T(e.langue)[7], components: [] }); } } while (e.encore); }
     catch (x) { console.log("message", x.message); if (e.salon && !e.message) this.dire(e, { type: "erreur", code: "message" }); } finally { e.annonce = false; }
   }
   async clore(e, s, t) { const m = e.message; e.message = null; e.ecrit = ""; if (m) await this.discord("PATCH", `/channels/${s.c}/messages/${m}`, { content: t, components: [] }); }
   async clic(i) {
-    if (i.type !== 3 || !["oui", "non"].includes(i.data?.custom_id)) return; const u = i.member?.user || i.user, e = [...this.ecoutes.values()].find(x => x.message === i.message?.id); let r = { type: 7, data: { content: FINI[i.locale === "fr" ? "fr" : "en"], components: [] } };
-    if (e) { const oui = i.data.custom_id === "oui"; if (u.id !== e.id) { oui ? e.accords.add(u.id) : e.accords.delete(u.id); this.dire(e, { type: "accord", id: u.id, nom: i.member ? this.personne(i.member).nom : u.username, oui }); } const t = this.texte(e); e.ecrit = t; r = { type: 7, data: { content: t, components: boutons(e.langue === "en"), allowed_mentions: { parse: [] } } }; this.presents(e, true); }
+    if (i.type !== 3 || !["oui", "non"].includes(i.data?.custom_id)) return; const u = i.member?.user || i.user, e = [...this.ecoutes.values()].find(x => x.message === i.message?.id); let r = { type: 7, data: { content: T(i.locale)[7], components: [] } };
+    if (e) { const oui = i.data.custom_id === "oui"; if (u.id !== e.id) { oui ? e.accords.add(u.id) : e.accords.delete(u.id); this.dire(e, { type: "accord", id: u.id, nom: i.member ? this.personne(i.member).nom : u.username, oui }); } const t = this.texte(e); e.ecrit = t; r = { type: 7, data: { content: t, components: boutons(e.langue), allowed_mentions: { parse: [] } } }; this.presents(e, true); }
     await this.discord("POST", `/interactions/${i.id}/${i.token}/callback`, r, "").catch(x => console.log("clic", x.message));
   }
 
@@ -226,7 +227,7 @@ export class Gardien extends DurableObject {
     if (u === this.moi) {
       if (!e) { if (d.channel_id) this.sortir(d.guild_id); return; }
       if (d.channel_id === e.salon.c) { e.voix ||= {}; e.voix.session = d.session_id; this.vocal(e); }
-      else if (!d.channel_id && e.voix?.session && avant === e.salon.c) { const a = e.salon; e.chasse = a.c; e.salon = null; e.voix = null; this.dire(e, { type: "raccroche" }); this.dire(e, { type: "etat", etat: "sorti" }); this.presents(e); this.clore(e, a, e.langue === "en" ? "Parlote has stopped taking notes in this channel." : "Parlote a arrêté de prendre des notes dans ce salon.").catch(() => { }); this.libere(); } // sorti par quelqu'un : il n'insiste pas
+      else if (!d.channel_id && e.voix?.session && avant === e.salon.c) { const a = e.salon; e.chasse = a.c; e.salon = null; e.voix = null; this.dire(e, { type: "raccroche" }); this.dire(e, { type: "etat", etat: "sorti" }); this.presents(e); this.clore(e, a, T(e.langue)[7]).catch(() => { }); this.libere(); } // sorti par quelqu'un : il n'insiste pas
       else if (d.channel_id && d.channel_id !== e.salon.c) this.envoyer(4, { guild_id: e.salon.g, channel_id: e.salon.c, self_mute: false, self_deaf: false }); // déplacé : il reste avec la personne qu'il suit
       return;
     }

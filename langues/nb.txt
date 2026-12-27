@@ -1,0 +1,269 @@
+Tilbake til startsiden
+Samtalene dine kommer hit.
+Innstillinger
+Tittel på samtalen
+Slett
+Begynn å notere
+Meg
+Venner
+Ideer
+Samtale
+Samtaler
+Sorter ideene
+Prompt til Claude Code
+Kast ideer på bordet, gå derfra med en prompt.
+Parlote lytter til Discord-samtalen deres, samler ideene etter tema og gjør dem om til prompter for Claude Code.
+Midt i et spill merker {0} det siste minuttet som viktig.
+Tilbake til pågående samtale
+Jeg er alene
+En siste ting å installere
+For å skrive ned det dere sier uten å sende lyden over internett trenger Parlote en modell for talegjenkjenning: Whisper fra OpenAI, som lastes ned én gang fra Hugging Face.
+Last ned ({0} MB)
+{0} MB av {1} MB
+Sett på pause
+Start nedlastingen på nytt
+I dag kl. {0}
+I går kl. {0}
+{0} kl. {1}
+Pågår
+1 setning
+{0} setninger
+Parlote lytter
+
+Stopp
+Skriver ferdig…
+Talegjenkjenningen gjør seg klar, dere kan snakke allerede.
+Bare snakk, teksten kommer på slutten av hver setning.
+Dere snakker samtidig…
+Jeg lytter til deg…
+{0} snakker…
+{0} snakker…
+En venn snakker…
+Rett
+Slett
+Discord er ikke åpent. Start det, så finner Parlote det selv.
+Windows kan ikke skille ut Discord: Parlote lytter til all lyd på PC-en. Slå av musikk og videoer.
+Kan ikke lytte til lyden på PC-en. Sjekk at hodetelefoner eller høyttalere er koblet til.
+Mikrofonen din svarer ikke. Sjekk den i innstillingene eller tillat den i Windows: Personvern, så Mikrofon.
+Talegjenkjenningen startet ikke. Stopp og begynn på nytt. Hvis det fortsetter, start Parlote på nytt.
+Skjermkortet svarer ikke: teksten kommer med forsinkelse.
+
+Vet vennene dine om det?
+Mange land, blant annet Frankrike, forbyr å fange opp noens private ord uten samtykke. Spør først, for eksempel med denne meldingen:
+Jeg har en app som skriver ned det vi sier for å sortere ideene våre. Lyden blir på PC-en min og lagres ikke, men teksten sendes til Claude, en KI. Er det greit for dere?
+Kopier meldingen
+Meldingen er kopiert
+Skill hver stemme med en bot
+De er enige, start
+Avbryt
+Slette denne samtalen?
+Teksten og notatfilen slettes for godt.
+
+Claude sorterer ideene deres
+Claude samler ideene etter tema og lar vitsene ligge. Det tar som regel under ett minutt.
+Hvordan vil du sortere ideene?
+Med et Claude-abonnement
+Alt skjer automatisk, uten å kopiere noe. Du må installere Claude Code: et svart vindu åpnes, og når det er ferdig kommer du tilbake hit.
+Installer Claude Code
+Prøv igjen
+Med en gratis Claude-konto
+Du kopierer samtalen til claude.ai og tar med svaret tilbake til Parlote. Regn med høyst én times samtale.
+Bruk gratiskontoen min
+Koble Claude Code til kontoen din
+Du trenger et Claude-abonnement. Et svart vindu åpnes og fører deg til innloggingssiden. Når du er logget inn, lukker du det og kommer tilbake hit.
+Logg inn
+Jeg har en gratis konto
+Sorteringen gikk ikke
+En annen sortering er allerede i gang. Vent til den er ferdig.
+Claude Code svarte:
+Ingenting.
+Bruk claude.ai i stedet
+Claude svarte i et uventet format.
+Parlote fikk ikke kontakt med Claude Code.
+Sorter med Claude-kontoen din
+En gratis konto er nok. Etterpå samler Parlote ideene etter tema.
+Denne samtalen har mer enn en time med tale. Med en gratis konto kan Claude avvise den eller stoppe før slutten.
+Jeg har et abonnement
+Kopier samtalen
+Parlote kopierer den med instruksjonene og åpner claude.ai i nettleseren.
+Kopier og åpne Claude
+Kopier på nytt
+Lim den inn i Claude
+Trykk Ctrl + V i meldingsfeltet og send. Hvis teksten blir et vedlegg, skriv «Sorter dette» ved siden av.
+Ta med svaret tilbake
+Når Claude er ferdig, klikker du på kopieringsikonet under svaret. Kom tilbake hit og lim det inn.
+Lim inn svaret
+Den kopierte teksten er fortsatt den fra Parlote. Kopier svaret fra Claude med kopieringsikonet under det.
+Slutten av svaret mangler. Vent til Claude har skrevet ferdig, og kopier så alt.
+Den kopierte teksten er ikke svaret fra Claude. Kopier det med kopieringsikonet under det og prøv igjen.
+
+Ideene sorteres til slutt
+Dere trenger ikke holde dere til ett emne: til slutt legger Claude hver idé i sitt tema. Du kan også sortere det som er sagt så langt.
+Sorter nå
+Ideene er ikke sortert ennå
+Ingen idé å bygge i denne samtalen
+All teksten ligger i fanen Samtale. Merk en setning for å vise Claude at den teller, og sorter på nytt.
+Sorter på nytt
+Sorter på nytt med resten
+Samle etter tema
+Ny funksjon
+Feil
+Grensesnitt
+Annet
+Legg i prompten eller fjern
+Må avgjøres: {0}
+Ikke avgjort ennå
+Se stedet
+Bytt tema
+Nytt tema…
+1 idé
+{0} ideer
+1 forkastet idé
+{0} forkastede ideer
+Gi nytt navn
+Navn på temaet
+Kopier dette temaet
+Kopiert
+Kopierer en prompt med bare dette temaet
+Prosjekt uten navn
+Navn på prosjektet
+
+Temaer til prompten
+Antall prompter
+Én prompt
+Én per tema
+Forrige tema
+Neste tema
+Teksten i prompten
+Kopier prompten
+Alt
+{0} av {1}
+Kryss av et tema eller klikk på en idé for å legge den i prompten.
+Prompten vises her når ideene er sortert.
+Start på nytt fra ideene
+Endret for hånd
+Kopier «{0}»
+Prompten er kopiert, lim den inn i Claude Code
+Kopiert, det var den siste
+Kopiert. Neste: {0}
+
+Mikrofonen min
+Standard i Windows
+Stemmene til vennene mine
+Bare Discord
+All lyd på PC-en (Discord i nettleseren)
+Discord-bot (skiller hver stemme)
+Vi snakker
+Legg til et språk
+Alle språk
+Med få språk gjør Parlote færre feil.
+Ord som må bli riktige
+Navn på prosjekter, verktøy eller spill, atskilt med komma.
+Sortering av ideene
+Automatisk, med et Claude-abonnement
+Språk i prompten
+Språk i Parlote
+Navnet mitt i notatene
+Lukk
+Åpne notatmappen
+
+Discord-boten
+Den går inn i talekanalen din og får stemmen til hver enkelt for seg. Den kan ikke gå inn i private samtaler.
+Sett opp boten
+Boten min: {0}
+Discord-konto: {0}
+Koble til Discord-kontoen din
+Nettleseren åpnes og Discord ber om tillatelse. Parlote ser bare navnet ditt, aldri passordet eller meldingene dine.
+Logg inn med Discord
+Åpner Discord…
+Begynn på nytt
+Fullfør i nettleseren og kom tilbake hit.
+Tilkoblet: {0}
+Legg boten til på serveren din
+Gjøres én gang per server, av en som administrerer den. Velg serveren og klikk på «Godkjenn».
+Legg til på en server
+Ferdig
+Logg ut
+Bruk min egen bot
+Bruk Parlote-boten
+Glem denne boten
+Lag boten
+Discord åpnes i nettleseren. Gi boten et navn og klikk på «Create».
+Åpne Discord-nettstedet
+Lim inn tokenet
+Klikk på «Bot» til venstre, så på «Reset Token», og kopier tokenet. Ikke gi det til noen: det styrer boten.
+Token for boten
+Sjekk tokenet
+Sjekker…
+Det er lagret på denne PC-en, beskyttet av Windows.
+Den er på: {0}
+Det er gjort
+Dette er ikke et bot-token. Kopier det som vises etter «Reset Token».
+Discord avviser dette tokenet. Ta «Reset Token» på nytt og kopier det nye. Du kan også bruke Parlote-boten.
+Ikke noe svar. Sjekk internettforbindelsen og prøv igjen.
+Windows klarte ikke å beskytte tokenet. Start PC-en på nytt og prøv igjen.
+Boten klarte ikke å starte. Antivirusprogrammet kan ha blokkert den.
+Parlote-boten er ikke åpen for alle ennå. I mellomtiden kan du bruke din egen bot.
+
+Boten kobler seg til Discord…
+Boten går inn i kanalen «{0}»…
+Boten kom ikke inn i kanalen. Gi den lov til å koble til, forlat kanalen og kom tilbake.
+Gå inn i en talekanal: boten kommer av seg selv.
+Hvis den ikke kommer, er den ikke på den serveren ennå.
+Legg til boten
+Boten lytter allerede på denne serveren, for {0}. Etterpå kommer den til deg.
+Boten er ikke på noen server. Legg den til i innstillingene.
+Noen har tatt boten ut av kanalen. Forlat kanalen og kom tilbake for å få den igjen.
+Forbindelsen til Discord er brutt. Boten prøver igjen av seg selv.
+Discord avviser bot-tokenet. Skriv det inn på nytt i innstillingene.
+Discord-kontoen din er ikke lenger koblet til Parlote. Stopp og koble den til på nytt i innstillingene.
+Parlote noterer allerede på en annen PC med Discord-kontoen din.
+For mange bruker boten akkurat nå. Prøv igjen litt senere.
+Parlote-boten svarer ikke. Prøv igjen senere, eller velg «Bare Discord» i innstillingene.
+Boten har stoppet. Stopp og begynn å notere på nytt.
+Boten får ikke skrive i chatten til kanalen, så vennene dine kan ikke gi samtykke. Gi den den rettigheten i Discord.
+{0} har ikke klikket på «Jeg godtar» i chatten til kanalen «{1}» ennå. Stemmen blir ikke notert.
+{0} har ikke klikket på «Jeg godtar» i chatten til kanalen «{1}» ennå. Stemmene blir ikke notert.
+
+Jeg godtar
+Ikke noter meg
+Parlote noterer fra denne samtalen for {0}.
+Stemmen din blir til tekst på PC-en til den personen. Lyden tas aldri opp. Teksten sorteres deretter av Claude, en KI.
+Bare de som klikker på «Jeg godtar» blir notert. Du kan ombestemme deg når du vil.
+Noteres: {0}
+Noteres ikke: {0}
+Parlote har sluttet å notere.
+Parlote kom ikke inn i denne kanalen.
+
+Samtale fra {0}
+Sorterte ideer
+må avgjøres
+forkastet
+Kan ikke skrive modellen til disken.
+Forbindelsen ble brutt. Start på nytt: nedlastingen fortsetter der den slapp.
+Disken er full: det trengs omtrent 600 MB ledig plass.
+Hugging Face svarte {0}. Prøv igjen om noen minutter.
+Får ikke kontakt med huggingface.co. Sjekk internettforbindelsen.
+Den mottatte filen var skadet og er slettet. Start nedlastingen på nytt.
+Windows klarte ikke å starte Claude Code.
+Claude svarte ikke innen fire minutter.
+Sånn, du er tilkoblet
+Du kan lukke denne fanen og gå tilbake til Parlote.
+Innloggingen gikk ikke
+Gå tilbake til Parlote og klikk på «Logg inn med Discord» på nytt.
+Parlote klarte ikke å starte: Windows nekter å åpne en lokal port.
+
+Jeg vil videreutvikle prosjektet mitt {0}.
+Jeg vil lage et nytt prosjekt {0}.
+Jeg vil jobbe med temaet {0} i prosjektet mitt {1}.
+Her er den valgte ideen.
+Her er de valgte ideene, i den rekkefølgen jeg vil gjøre dem.
+feil som må rettes
+Før du koder:
+Hold deg til dette temaet. De andre kommer i en annen forespørsel: {0}.
+Se på koden i prosjektet og fortell meg med noen få linjer hva du har forstått.
+Fortell meg med noen få linjer hva du har forstått og hvilke teknologier du anbefaler.
+Still meg spørsmålene merket «Må avgjøres», og ellers bare dem som stopper deg.
+Finn først årsaken til en feil og forklar den for meg.
+Vis meg en skisse først av alt som synes på skjermen.
+Foreslå en kort plan og vent på at jeg sier ja før du endrer filer.

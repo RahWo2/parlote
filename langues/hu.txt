@@ -1,0 +1,269 @@
+Vissza a kezdőképernyőre
+Itt jelennek meg a beszélgetéseid.
+Beállítások
+A beszélgetés címe
+Törlés
+Jegyzetelés indítása
+Én
+Barátok
+Ötletek
+Beszélgetés
+Beszélgetések
+Ötletek rendezése
+Prompt a Claude Code számára
+Dobáljatok be ötleteket, és távozz egy prompttal.
+A Parlote figyeli a Discord-hívásotokat, téma szerint csoportosítja az ötleteket, és promptokat készít belőlük a Claude Code számára.
+Játék közben a {0} fontosnak jelöli az utolsó percet.
+Vissza a folyamatban lévő beszélgetéshez
+Egyedül vagyok
+Már csak egy dolgot kell telepíteni
+Ahhoz, hogy a hang internetre küldése nélkül leírja, amit mondotok, a Parlote-nak beszédfelismerő modell kell: az OpenAI Whisper modellje, amelyet csak egyszer kell letölteni a Hugging Face oldaláról.
+Letöltés ({0} MB)
+{0} MB / {1} MB
+Szünet
+Letöltés újraindítása
+Ma, {0}
+Tegnap, {0}
+{0}, {1}
+Folyamatban
+1 mondat
+{0} mondat
+A Parlote figyel
+
+Leállítás
+Befejezem az írást…
+A felismerés előkészül, már beszélhettek.
+Beszélj, a szöveg minden mondat végén megjelenik.
+Egyszerre beszéltek…
+Figyelek rád…
+{0} beszél…
+{0} beszélnek…
+Egy barát beszél…
+Javítás
+Törlés
+A Discord nincs megnyitva. Indítsd el, a Parlote magától megtalálja.
+A Windows nem tudja elkülöníteni a Discordot: a Parlote a gép minden hangját figyeli. Kapcsold ki a zenét és a videókat.
+A gép hangja nem figyelhető. Ellenőrizd, hogy csatlakozik-e fejhallgató vagy hangszóró.
+A mikrofonod nem válaszol. Ellenőrizd a beállításokban, vagy engedélyezd a Windowsban: Adatvédelem, majd Mikrofon.
+A beszédfelismerés nem indult el. Állítsd le, és kezdd újra. Ha így marad, indítsd újra a Parlote-ot.
+A videokártya nem válaszol: a szöveg késve érkezik.
+
+Tudnak róla a barátaid?
+Sok ország, például Franciaország is tiltja valaki magánbeszédének rögzítését a beleegyezése nélkül. Kérdezd meg őket előbb, például ezzel az üzenettel:
+Van egy alkalmazásom, amely leírja, amit mondunk, hogy rendezze az ötleteinket. A hang a gépemen marad, és nem mentődik, de a szöveg elmegy Claude-nak, egy MI-nek. Rendben van ez nektek?
+Üzenet másolása
+Üzenet másolva
+Hangok szétválasztása bottal
+Beleegyeztek, indulhat
+Mégse
+Törlöd ezt a beszélgetést?
+A szöveg és a jegyzetfájl végleg törlődik.
+
+Claude rendezi az ötleteiteket
+Téma szerint csoportosítja az ötleteket, és kihagyja a vicceket. Általában egy percnél kevesebb.
+Hogyan szeretnéd rendezni az ötleteket?
+Claude-előfizetéssel
+Minden magától megy, másolás nélkül. Telepíteni kell a Claude Code-ot: megnyílik egy fekete ablak, és ha végzett, gyere vissza ide.
+Claude Code telepítése
+Újra
+Ingyenes Claude-fiókkal
+Bemásolod a beszélgetést a claude.ai oldalra, majd visszahozod a választ a Parlote-ba. Legfeljebb egy óra beszélgetéssel számolj.
+Az ingyenes fiókom használata
+Kapcsold össze a Claude Code-ot a fiókoddal
+Claude-előfizetés kell hozzá. Megnyílik egy fekete ablak, és elvezet a bejelentkezési oldalra. Bejelentkezés után zárd be, és gyere vissza ide.
+Bejelentkezés
+Ingyenes fiókom van
+A rendezés nem sikerült
+Már folyik egy másik rendezés. Várd meg, amíg befejeződik.
+A Claude Code válasza:
+Semmi.
+Inkább a claude.ai
+Claude váratlan formában válaszolt.
+A Parlote nem érte el a Claude Code-ot.
+Rendezés a Claude-fiókoddal
+Elég egy ingyenes fiók. Utána a Parlote téma szerint csoportosítja az ötleteket.
+Ebben a beszélgetésben több mint egy óra beszéd van. Ingyenes fiókkal Claude elutasíthatja, vagy a vége előtt megállhat.
+Van előfizetésem
+Másold ki a beszélgetést
+A Parlote az utasításokkal együtt kimásolja, majd megnyitja a claude.ai oldalt a böngésződben.
+Másolás és Claude megnyitása
+Másolás újra
+Illeszd be Claude-ba
+Nyomd meg a Ctrl + V billentyűket az üzenetmezőben, és küldd el. Ha a szövegből melléklet lesz, írd mellé: „Rendezd ezt”.
+Hozd vissza a választ
+Ha Claude végzett, kattints a válasza alatti másolás ikonra. Gyere vissza ide, és illeszd be.
+Válasz beillesztése
+A kimásolt szöveg még a Parlote szövege. Másold ki Claude válaszát az alatta lévő másolás ikonnal.
+Hiányzik a válasz vége. Várd meg, amíg Claude befejezi az írást, majd másold ki az egészet.
+A kimásolt szöveg nem Claude válasza. Másold ki az alatta lévő másolás ikonnal, és próbáld újra.
+
+Az ötletek a végén lesznek rendezve
+Nem kell egy témánál maradni: a végén Claude minden ötletet a saját témájába tesz. Azt is rendezheted most, ami eddig elhangzott.
+Rendezés most
+Az ötletek még nincsenek rendezve
+Ebben a hívásban nincs megvalósítható ötlet
+A teljes szöveg a Beszélgetés lapon van. Emelj ki egy mondatot, hogy Claude tudja, hogy fontos, majd rendezd újra.
+Rendezés újra
+Rendezés újra a folytatással
+Csoportosítás téma szerint
+Új funkció
+Hiba
+Felület
+Egyéb
+Hozzáadás a prompthoz vagy eltávolítás
+Eldöntendő: {0}
+Még nincs eldöntve
+Részlet megtekintése
+Téma módosítása
+Új téma…
+1 ötlet
+{0} ötlet
+1 elvetett ötlet
+{0} elvetett ötlet
+Átnevezés
+A téma neve
+Téma másolása
+Másolva
+Csak ezt a témát tartalmazó promptot másol
+Névtelen projekt
+A projekt neve
+
+A promptba kerülő témák
+Promptok száma
+Egy prompt
+Témánként egy
+Előző téma
+Következő téma
+A prompt szövege
+Prompt másolása
+Minden
+{0} / {1}
+Jelölj be egy témát, vagy kattints egy ötletre, hogy a promptba kerüljön.
+A prompt itt jelenik meg, ha az ötletek rendezve vannak.
+Újrakezdés az ötletekből
+Kézzel módosítva
+„{0}” másolása
+Prompt másolva, illeszd be a Claude Code-ba
+Másolva, ez volt az utolsó
+Másolva. Következő: {0}
+
+Mikrofonom
+A Windows alapértelmezettje
+A barátaim hangja
+Csak a Discord
+A gép minden hangja (Discord a böngészőben)
+Discord-bot (szétválasztja a hangokat)
+Ezeken beszélünk
+Nyelv hozzáadása
+Minden nyelv
+Kevés nyelvvel a Parlote kevesebbet téved.
+Pontosan felismerendő szavak
+Projektek, eszközök vagy játékok nevei, vesszővel elválasztva.
+Ötletek rendezése
+Automatikus, Claude-előfizetéssel
+A prompt nyelve
+A Parlote nyelve
+A nevem a jegyzetekben
+Bezárás
+Jegyzetmappa megnyitása
+
+A Discord-bot
+Belép a hangcsatornádba, és mindenki hangját külön kapja meg. Privát hívásokba nem tud belépni.
+Bot beállítása
+Botom: {0}
+Discord-fiók: {0}
+Kapcsold össze a Discord-fiókodat
+Megnyílik a böngésződ, és a Discord az engedélyedet kéri. A Parlote csak a nevedet látja, a jelszavadat és az üzeneteidet soha.
+Bejelentkezés Discorddal
+Discord megnyitása…
+Újrakezdés
+Fejezd be a böngészőben, aztán gyere vissza ide.
+Csatlakozva: {0}
+Add hozzá a botot a szerveredhez
+Szerverenként egyszer kell, és olyan végezze, aki kezeli a szervert. Válaszd ki, majd kattints az „Engedélyezés” gombra.
+Hozzáadás szerverhez
+Kész
+Kijelentkezés
+Saját bot használata
+A Parlote botjának használata
+Bot elfelejtése
+Hozd létre a botot
+A Discord megnyílik a böngészőben. Adj nevet a botnak, majd kattints a „Create” gombra.
+A Discord oldalának megnyitása
+Illeszd be a tokenjét
+Bal oldalt kattints a „Bot”, majd a „Reset Token” gombra, és másold ki a tokent. Ne add oda senkinek: ezzel irányítható a bot.
+A bot tokenje
+Token ellenőrzése
+Ellenőrzés…
+Ezen a gépen van elmentve, a Windows védelmével.
+Itt van jelen: {0}
+Kész
+Ez nem bot token. Azt másold ki, amelyik a „Reset Token” után jelenik meg.
+A Discord elutasítja ezt a tokent. Végezd el újra a „Reset Token” lépést, és másold ki az újat. Használhatod a Parlote botját is.
+Nincs válasz. Ellenőrizd az internetkapcsolatot, és próbáld újra.
+A Windows nem tudta megvédeni a tokent. Indítsd újra a gépet, és próbáld újra.
+A bot nem tudott elindulni. Lehet, hogy a vírusirtód blokkolta.
+A Parlote botja még nem nyitott mindenki számára. Addig használhatod a saját botodat.
+
+A bot csatlakozik a Discordhoz…
+A bot belép a(z) „{0}” csatornába…
+A bot nem tudott belépni a csatornába. Adj neki csatlakozási jogot, majd lépj ki a csatornából, és gyere vissza.
+Lépj be egy hangcsatornába: a bot magától csatlakozik.
+Ha nem jön, még nincs azon a szerveren.
+Bot hozzáadása
+A bot már figyel ezen a szerveren, neki: {0}. Utána hozzád is csatlakozik.
+A bot egyik szerveren sincs jelen. Add hozzá a beállításokban.
+Valaki eltávolította a botot a csatornából. Hogy visszajöjjön, lépj ki a csatornából, és gyere vissza.
+Megszakadt a kapcsolat a Discorddal. A bot magától újrapróbálja.
+A Discord elutasítja a bot tokenjét. Add meg újra a beállításokban.
+A Discord-fiókod már nincs összekapcsolva a Parlote-tal. Állítsd le, majd kapcsold össze újra a beállításokban.
+A Parlote már jegyzetel egy másik gépen a Discord-fiókoddal.
+Most túl sokan használják a botot. Próbáld újra kicsit később.
+A Parlote botja nem válaszol. Próbáld később, vagy válaszd a „Csak a Discord” lehetőséget a beállításokban.
+A bot leállt. Állítsd le, és kezdd újra a jegyzetelést.
+A bot nem írhat a csatorna csevegésébe, így a barátaid nem tudnak beleegyezni. Adj neki jogot a Discordban.
+{0} még nem kattintott a „Beleegyezem” gombra a(z) „{1}” csatorna csevegésében. A hangja nincs leírva.
+{0} még nem kattintottak a „Beleegyezem” gombra a(z) „{1}” csatorna csevegésében. A hangjuk nincs leírva.
+
+Beleegyezem
+Engem ne írj le
+A Parlote jegyzetet készít erről a hívásról, neki: {0}.
+A hangod szöveggé alakul az ő gépén. A hangot soha nem veszi fel. A szöveget ezután Claude, egy MI rendezi.
+Csak azok szavai kerülnek be, akik a „Beleegyezem” gombra kattintanak. Bármikor meggondolhatod magad.
+Bekerül: {0}
+Nem kerül be: {0}
+A Parlote abbahagyta a jegyzetelést.
+A Parlote nem tudott belépni ebbe a csatornába.
+
+Beszélgetés, {0}
+Rendezett ötletek
+eldöntendő
+elvetve
+A modell nem írható a lemezre.
+Megszakadt a kapcsolat. Indítsd újra: a letöltés onnan folytatódik, ahol abbamaradt.
+A lemez megtelt: körülbelül 600 MB szabad hely kell.
+A Hugging Face válasza: {0}. Próbáld újra néhány perc múlva.
+A huggingface.co nem érhető el. Ellenőrizd az internetkapcsolatot.
+A kapott fájl sérült volt, ezért törlődött. Indítsd újra a letöltést.
+A Windows nem tudta elindítani ezt: Claude Code.
+Claude négy percen belül nem válaszolt.
+Rendben, csatlakoztál
+Bezárhatod ezt a lapot, és visszatérhetsz a Parlote-ba.
+A bejelentkezés nem sikerült
+Térj vissza a Parlote-ba, és kattints újra a „Bejelentkezés Discorddal” gombra.
+A Parlote nem tudott elindulni: a Windows nem enged helyi portot nyitni.
+
+Szeretném továbbfejleszteni a projektemet: {0}.
+Szeretnék létrehozni egy új projektet: {0}.
+A(z) {0} témán szeretnék dolgozni ebben a projektemben: {1}.
+Íme a kiválasztott ötlet.
+Íme a kiválasztott ötletek abban a sorrendben, ahogy meg szeretném csinálni őket.
+javítandó hiba
+Kódolás előtt:
+Maradj ennél a témánál. A többi egy másik kérésben jön: {0}.
+Nézd meg a projekt kódját, és írd le pár sorban, mit értettél meg.
+Írd le pár sorban, mit értettél meg, és milyen technológiákat ajánlasz.
+Tedd fel az „Eldöntendő” jelölésű kérdéseket, és ezeken kívül csak azokat, amelyek nélkül nem tudsz haladni.
+Hiba esetén először találd meg az okát, és magyarázd el.
+Ami a képernyőn látszik, ahhoz előbb mutass egy vázlatot.
+Javasolj egy rövid tervet, és várd meg a jóváhagyásomat, mielőtt fájlokat módosítasz.

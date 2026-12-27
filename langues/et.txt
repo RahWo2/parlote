@@ -1,0 +1,269 @@
+Tagasi avalehele
+Siia ilmuvad sinu vestlused.
+Seaded
+Vestluse pealkiri
+Kustuta
+Alusta märkmeid
+Mina
+Sõbrad
+Ideed
+Vestlus
+Vestlused
+Sorteeri ideed
+Viip Claude Code’ile
+Visake ideid õhku, lahku valmis viibaga.
+Parlote kuulab teie Discordi kõnet, rühmitab ideed teemade kaupa ja teeb neist viibad Claude Code’ile.
+Keset mängu märgib {0} viimase minuti oluliseks.
+Tagasi käimasolevasse vestlusesse
+Olen üksi
+Veel üks asi paigaldada
+Et teie jutt üles kirjutada ilma heli internetti saatmata, vajab Parlote kõnetuvastuse mudelit: OpenAI Whisper, mis laaditakse üks kord alla Hugging Face’ist.
+Laadi alla ({0} MB)
+{0} MB / {1} MB
+Peata
+Käivita allalaadimine uuesti
+Täna kell {0}
+Eile kell {0}
+{0} kell {1}
+Käimas
+1 lause
+{0} lauset
+Parlote kuulab
+
+Lõpeta
+Kirjutan lõpuni…
+Tuvastus valmistub, võite juba rääkida.
+Räägi, tekst ilmub iga lause lõpus.
+Räägite korraga…
+Kuulan sind…
+{0} räägib…
+{0} räägivad…
+Sõber räägib…
+Paranda
+Kustuta
+Discord ei ole avatud. Käivita see, Parlote leiab selle ise üles.
+Windows ei saa Discordi eraldada: Parlote kuulab kogu arvuti heli. Lülita muusika ja videod välja.
+Arvuti heli ei saa kuulata. Kontrolli, kas kõrvaklapid või kõlarid on ühendatud.
+Sinu mikrofon ei vasta. Kontrolli seda seadetes või luba see Windowsis: Privaatsus, siis Mikrofon.
+Kõnetuvastus ei käivitunud. Lõpeta ja alusta uuesti. Kui see kordub, taaskäivita Parlote.
+Videokaart ei vasta: tekst tuleb hilinemisega.
+
+Kas su sõbrad teavad?
+Paljud riigid, näiteks Prantsusmaa, keelavad kellegi eravestluse jäädvustamise ilma nõusolekuta. Küsi enne, näiteks selle sõnumiga:
+Mul on rakendus, mis kirjutab meie jutu üles, et ideid sorteerida. Heli jääb minu arvutisse ja seda ei säilitata, aga tekst saadetakse Claude’ile, tehisintellektile. Kas olete nõus?
+Kopeeri sõnum
+Sõnum kopeeritud
+Erista iga häält botiga
+Nad on nõus, alusta
+Loobu
+Kas kustutada see vestlus?
+Tekst ja märkmefail kustutatakse jäädavalt.
+
+Claude sorteerib teie ideid
+Rühmitab ideed teemade kaupa ja jätab naljad kõrvale. Tavaliselt võtab see alla minuti.
+Kuidas soovid ideid sorteerida?
+Claude’i tellimusega
+Kõik käib ise, midagi pole vaja kopeerida. Tuleb paigaldada Claude Code: avaneb must aken ja kui see on valmis, tule siia tagasi.
+Paigalda Claude Code
+Proovi uuesti
+Tasuta Claude’i kontoga
+Kopeerid vestluse lehele claude.ai ja tood vastuse tagasi Parlotesse. Arvesta kuni tunni jagu vestlust.
+Kasuta minu tasuta kontot
+Ühenda Claude Code oma kontoga
+Vaja on Claude’i tellimust. Avaneb must aken, mis juhatab sind sisselogimislehele. Kui oled sisse loginud, sulge see ja tule siia tagasi.
+Logi sisse
+Mul on tasuta konto
+Sorteerimine ei õnnestunud
+Teine sorteerimine juba käib. Oota, kuni see lõpeb.
+Claude Code vastas:
+Mitte midagi.
+Kasuta lehte claude.ai
+Claude vastas ootamatus vormingus.
+Parlote ei saanud ühendust: Claude Code ei vasta.
+Sorteeri oma Claude’i kontoga
+Tasuta kontost piisab. Seejärel rühmitab Parlote ideed teemade kaupa.
+Selles vestluses on üle tunni juttu. Tasuta kontoga võib Claude sellest keelduda või enne lõppu peatuda.
+Mul on tellimus
+Kopeeri vestlus
+Parlote kopeerib selle koos juhistega ja avab brauseris claude.ai.
+Kopeeri ja ava Claude
+Kopeeri uuesti
+Kleebi see Claude’i
+Vajuta sõnumiväljal Ctrl + V ja saada. Kui tekst muutub manuseks, kirjuta kõrvale „Sorteeri see“.
+Too vastus tagasi
+Kui Claude on valmis, klõpsa vastuse all kopeerimisikoonil. Tule siia tagasi ja kleebi see.
+Kleebi vastus
+Kopeeritud tekst on ikka veel Parlote oma. Kopeeri Claude’i vastus selle all oleva kopeerimisikooniga.
+Vastuse lõpp on puudu. Oota, kuni Claude lõpetab kirjutamise, ja kopeeri siis kõik.
+Kopeeritud tekst ei ole Claude’i vastus. Kopeeri see selle all oleva kopeerimisikooniga ja proovi uuesti.
+
+Ideed sorteeritakse lõpus
+Te ei pea ühe teema juurde jääma: lõpus paneb Claude iga idee selle teema alla. Võid ka kohe sorteerida selle, mis on juba öeldud.
+Sorteeri kohe
+Ideed pole veel sorteeritud
+Selles kõnes pole ühtegi teostatavat ideed
+Kogu tekst on vahekaardil Vestlus. Tõsta lause esile, et Claude teaks, et see loeb, ja sorteeri uuesti.
+Sorteeri uuesti
+Sorteeri uuesti koos ülejäänuga
+Rühmita teemade kaupa
+Uus funktsioon
+Viga
+Kasutajaliides
+Muu
+Lisa viipa või eemalda
+Otsustada: {0}
+Veel otsustamata
+Vaata kohta
+Muuda teemat
+Uus teema…
+1 idee
+{0} ideed
+1 tagasilükatud idee
+{0} tagasilükatud ideed
+Nimeta ümber
+Teema nimi
+Kopeeri see teema
+Kopeeritud
+Kopeerib viiba ainult selle teemaga
+Nimetu projekt
+Projekti nimi
+
+Viipa pandavad teemad
+Viipade arv
+Üks viip
+Üks teema kohta
+Eelmine teema
+Järgmine teema
+Viiba tekst
+Kopeeri viip
+Kõik
+{0} / {1}
+Märgi teema või klõpsa ideel, et see viipa lisada.
+Viip ilmub siia, kui ideed on sorteeritud.
+Alusta uuesti ideedest
+Käsitsi muudetud
+Kopeeri „{0}“
+Viip kopeeritud, kleebi see: Claude Code
+Kopeeritud, see oli viimane
+Kopeeritud. Järgmine: {0}
+
+Minu mikrofon
+Windowsi vaikimisi
+Minu sõprade hääled
+Ainult Discord
+Kogu arvuti heli (Discord brauseris)
+Discordi bot (eristab iga häält)
+Räägime
+Lisa keel
+Kõik keeled
+Mida vähem keeli, seda vähem Parlote eksib.
+Sõnad, mis peavad õiged olema
+Projektide, tööriistade või mängude nimed, komadega eraldatud.
+Ideede sorteerimine
+Automaatne, Claude’i tellimusega
+Viiba keel
+Parlote keel
+Minu nimi märkmetes
+Sulge
+Ava märkmete kaust
+
+Discordi bot
+See tuleb sinu kõnekanalisse ja saab iga inimese hääle eraldi. Erakõnedesse see ei pääse.
+Seadista bot
+Minu bot: {0}
+Discordi konto: {0}
+Ühenda oma Discordi konto
+Avaneb brauser ja Discord küsib sinu luba. Parlote näeb ainult sinu nime, mitte kunagi parooli ega sõnumeid.
+Logi sisse Discordiga
+Avan Discordi…
+Alusta algusest
+Lõpeta brauseris ja tule siia tagasi.
+Ühendatud: {0}
+Lisa bot oma serverisse
+Üks kord serveri kohta, seda teeb keegi, kes serverit haldab. Vali server ja klõpsa „Autoriseeri“.
+Lisa serverisse
+Valmis
+Logi välja
+Kasuta oma botti
+Kasuta Parlote botti
+Unusta see bot
+Loo bot
+Discord avaneb brauseris. Anna botile nimi ja klõpsa „Create“.
+Ava Discordi veebileht
+Kleebi selle tunnus
+Klõpsa vasakul „Bot“, siis „Reset Token“ ja kopeeri tunnus. Ära anna seda kellelegi: sellega juhitakse botti.
+Boti tunnus
+Kontrolli tunnust
+Kontrollin…
+See on salvestatud selles arvutis Windowsi kaitse all.
+See on siin: {0}
+Tehtud
+See ei ole boti tunnus. Kopeeri see, mis ilmub pärast „Reset Token“ klõpsamist.
+Discord lükkab tunnuse tagasi. Tee uuesti „Reset Token“ ja kopeeri uus. Võid kasutada ka Parlote botti.
+Vastust ei ole. Kontrolli internetiühendust ja proovi uuesti.
+Windows ei saanud tunnust kaitsta. Taaskäivita arvuti ja proovi uuesti.
+Bot ei käivitunud. Võib-olla blokeeris selle viirusetõrje.
+Parlote bot ei ole veel kõigile avatud. Seni võid kasutada oma botti.
+
+Bot ühendub Discordiga…
+Bot tuleb kanalisse „{0}“…
+Bot ei pääsenud kanalisse. Anna talle õigus ühenduda, lahku siis kanalist ja tule tagasi.
+Mine kõnekanalisse: bot tuleb ise.
+Kui ta ei tule, pole ta veel selles serveris.
+Lisa bot
+Bot juba kuulab selles serveris, kasutajale {0}. Pärast tuleb ta sinu juurde.
+Bot ei ole üheski serveris. Lisa ta seadetes.
+Keegi eemaldas boti kanalist. Et ta tagasi tuleks, lahku kanalist ja tule uuesti.
+Ühendus Discordiga katkes. Bot proovib ise uuesti.
+Discord lükkab boti tunnuse tagasi. Sisesta see seadetes uuesti.
+Sinu Discordi konto ei ole enam Parlotega ühendatud. Lõpeta ja ühenda see seadetes uuesti.
+Parlote teeb juba teises arvutis sinu Discordi kontoga märkmeid.
+Praegu kasutab botti liiga palju inimesi. Proovi veidi hiljem.
+Parlote bot ei vasta. Proovi hiljem või vali seadetes „Ainult Discord“.
+Bot peatus. Lõpeta ja alusta märkmeid uuesti.
+Bot ei tohi kanali vestluses kirjutada, seega ei saa sõbrad nõusolekut anda. Anna talle Discordis see õigus.
+{0} ei ole veel klõpsanud „Nõustun“ kanali „{1}“ vestluses. Seda häält üles ei kirjutata.
+{0} ei ole veel klõpsanud „Nõustun“ kanali „{1}“ vestluses. Neid hääli üles ei kirjutata.
+
+Nõustun
+Ära kirjuta mind üles
+Parlote teeb sellest kõnest märkmeid kasutajale {0}.
+Sinu hääl muutub tema arvutis tekstiks. Heli ei salvestata kunagi. Seejärel sorteerib teksti Claude, tehisintellekt.
+Üles kirjutatakse ainult need, kes klõpsavad „Nõustun“. Võid igal ajal meelt muuta.
+Kirjutatakse üles: {0}
+Ei kirjutata üles: {0}
+Parlote lõpetas märkmete tegemise.
+Parlote ei pääsenud sellesse kanalisse.
+
+Vestlus {0}
+Sorteeritud ideed
+otsustada
+tagasi lükatud
+Mudelit ei saa kettale kirjutada.
+Ühendus katkes. Käivita uuesti: allalaadimine jätkub sealt, kus pooleli jäi.
+Ketas on täis: vaja on umbes 600 MB vaba ruumi.
+Hugging Face vastas {0}. Proovi mõne minuti pärast uuesti.
+Lehele huggingface.co ei saa ühendust. Kontrolli internetiühendust.
+Saadud fail oli vigane ja on kustutatud. Käivita allalaadimine uuesti.
+Windows ei saanud käivitada: Claude Code.
+Claude ei vastanud nelja minuti jooksul.
+Valmis, oled ühendatud
+Võid selle vahekaardi sulgeda ja Parlotesse naasta.
+Sisselogimine ei õnnestunud
+Mine tagasi Parlotesse ja klõpsa uuesti „Logi sisse Discordiga“.
+Parlote ei käivitunud: Windows ei luba kohalikku porti avada.
+
+Tahan arendada oma projekti {0}.
+Tahan luua uue projekti {0}.
+Tahan tegeleda teemaga {0} oma projektis {1}.
+Siin on valitud idee.
+Siin on valitud ideed selles järjekorras, milles tahan need teha.
+parandatav viga
+Enne kodeerimist:
+Jää selle teema juurde. Teised tulevad teises päringus: {0}.
+Vaata projekti koodi ja ütle mõne reaga, millest aru said.
+Ütle mõne reaga, millest aru said ja milliseid tehnoloogiaid soovitad.
+Küsi minult küsimusi märkega „Otsustada“ ja peale nende ainult neid, mis sind takistavad.
+Vea puhul leia kõigepealt põhjus ja selgita seda mulle.
+Kõige jaoks, mis on ekraanil näha, näita mulle enne kavandit.
+Paku lühike plaan ja oota minu nõusolekut, enne kui faile muudad.

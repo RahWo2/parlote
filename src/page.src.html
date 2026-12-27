@@ -1,14 +1,13 @@
 <!doctype html>
-<html lang="fr">
+<html lang="@@L@@" dir="@@DIR@@">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Parlote</title>
 <link rel="icon" href="data:image/png;base64,@@ICONE@@">
 <style>
-@font-face{font-family:Bricolage;src:url(data:font/woff2;base64,@@BRICOLAGE@@) format("woff2");font-weight:200 800}
-@font-face{font-family:Literata;src:url(data:font/woff2;base64,@@LITERATA@@) format("woff2");font-weight:200 900}
-:root{
+@@POLICES@@
+:root{--ui:Bricolage,system-ui,sans-serif;--texte:Literata,Georgia,serif;
   --fond:#e9eef3; --marge:#dbe3eb; --feuille:#f6f9fb; --encre:#14213b; --doux:#54627d; --trait:#c3cfdb;
   --moi:#3a49c4; --amis:#08705d; --fluo:#ffe14a; --sur-fluo:#14213b; --rouge:#c9283a; --vl:.5; --action:#14213b; --sur-action:#f6f9fb;
   color-scheme:light;
@@ -20,7 +19,7 @@
 }}
 *{box-sizing:border-box}
 html,body{height:100%;margin:0}
-body{background:var(--fond);color:var(--encre);font:400 15px/1.45 Bricolage,system-ui,sans-serif;overflow:hidden}
+body{background:var(--fond);color:var(--encre);font:400 15px/1.45 var(--ui);overflow:hidden}
 button,input,select,textarea{font:inherit;color:inherit}
 button{cursor:pointer;background:none;border:0;padding:0}
 button:disabled{cursor:default;opacity:.5}
@@ -31,11 +30,11 @@ button:disabled{cursor:default;opacity:.5}
 
 /* conversations passées */
 .passe{background:var(--marge);display:flex;flex-direction:column;min-height:0;padding:18px 0 12px}
-.nom{align-self:flex-start;font-weight:750;font-size:25px;letter-spacing:-.03em;line-height:1;margin:-6px 0 12px 12px;padding:6px 6px 8px;background:linear-gradient(var(--fluo),var(--fluo)) no-repeat 6px 100%/0 4px;transition:background-size .3s cubic-bezier(.2,.8,.2,1)}
+.nom{align-self:flex-start;font-weight:750;font-size:25px;letter-spacing:-.03em;line-height:1;margin:-6px 0 12px;margin-inline-start:12px;padding:6px 6px 8px;background:linear-gradient(var(--fluo),var(--fluo)) no-repeat 6px 100%/0 4px;transition:background-size .3s cubic-bezier(.2,.8,.2,1)}
 .nom:hover,.nom:focus-visible{background-size:calc(100% - 12px) 4px}
 .passe h2{font-size:13px;font-weight:600;color:var(--doux);margin:0;padding:0 18px 6px}
 .liste{list-style:none;margin:0;padding:0 8px;overflow:auto}
-.liste button{display:block;width:100%;text-align:left;padding:8px 10px;border-radius:7px;line-height:1.3}
+.liste button{display:block;width:100%;text-align:start;padding:8px 10px;border-radius:7px;line-height:1.3}
 .liste button:hover{background:color-mix(in srgb,var(--fond) 60%,transparent)}
 .liste [aria-current=true]{background:var(--fond)}
 .liste b{display:block;font-weight:560;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
@@ -56,33 +55,33 @@ button:disabled{cursor:default;opacity:.5}
 .gros:active:not(:disabled){transform:scale(.98)}
 .gros.stop{background:var(--rouge);color:#fff}
 @media (prefers-color-scheme:dark){.gros.stop{color:#14213b}}
-.gros time{font-variant-numeric:tabular-nums;font-weight:450;margin-left:8px}
+.gros time{font-variant-numeric:tabular-nums;font-weight:450;margin-inline-start:8px}
 
 .voix{position:relative;height:0;overflow:hidden;transition:height .45s cubic-bezier(.2,.8,.2,1)}
 .ecoute .voix{height:92px}
 .voix canvas{position:absolute;left:28px;right:28px;top:6px;width:calc(100% - 56px);height:80px}
-.voix span{position:absolute;left:28px;font-weight:620;font-size:13px;background:linear-gradient(90deg,var(--fond) 70%,transparent);padding-right:18px}
+.voix span{position:absolute;inset-inline-start:28px;font-weight:620;font-size:13px;background:linear-gradient(90deg,var(--fond) 70%,transparent);padding-inline-end:18px}
 .voix .vm{top:14px;color:var(--moi)} .voix .va{bottom:18px;color:var(--amis)}
-.avis{margin:0 28px;padding:9px 12px;border-left:3px solid var(--fluo);background:var(--feuille);font-size:14px}
+.avis{margin:0 28px;padding:9px 12px;border-inline-start:3px solid var(--fluo);background:var(--feuille);font-size:14px}
 .avis+.avis{margin-top:6px}
 
 .texte{flex:1;overflow:auto;padding:12px 28px 60px;scroll-behavior:smooth}
 .tour{display:grid;grid-template-columns:62px minmax(0,66ch);column-gap:18px;margin:0 0 14px}
-.tour>h3{margin:0;font-size:14px;font-weight:650;text-align:right;line-height:28px}
+.tour>h3{margin:0;font-size:14px;font-weight:650;text-align:end;line-height:28px}
 .tour.moi>h3{color:var(--moi)} .tour.amis>h3{color:var(--amis)}
-.noms .tour{grid-template-columns:96px minmax(0,66ch)} .noms .tour>h3{overflow-wrap:anywhere;line-height:20px;padding-top:4px} .noms+.encours{padding-left:114px}
+.noms .tour{grid-template-columns:96px minmax(0,66ch)} .noms .tour>h3{overflow-wrap:anywhere;line-height:20px;padding-top:4px} .noms+.encours{padding-inline-start:114px}
 .tour>h3[style]{color:oklch(var(--vl) .13 var(--h))}
-.ligne{position:relative;font:400 17px/28px Literata,Georgia,serif;padding-right:0;cursor:pointer}
+.ligne{position:relative;font:400 17px/28px var(--texte);padding-inline-end:0;cursor:pointer}
 .ligne:hover .mots{text-decoration:underline;text-decoration-color:var(--fluo);text-decoration-thickness:3px;text-underline-offset:4px}
 .ligne.garde .mots.mots{background-size:100% 86%;color:var(--sur-fluo);text-decoration:none}
 .ligne .mots.mots[contenteditable=true]{cursor:text;outline:2px solid var(--moi);background-size:0 0;color:var(--encre)}
-.ligne .outils{position:absolute;right:-4px;top:100%;margin-top:-6px;z-index:2;display:flex;gap:2px;opacity:0;pointer-events:none;background:var(--feuille);border:1px solid var(--trait);border-radius:7px;padding:2px;font:400 13px/1 Bricolage,sans-serif;transition:opacity .15s .25s}
+.ligne .outils{position:absolute;inset-inline-end:-4px;top:100%;margin-top:-6px;z-index:2;display:flex;gap:2px;opacity:0;pointer-events:none;background:var(--feuille);border:1px solid var(--trait);border-radius:7px;padding:2px;font:400 13px/1 var(--ui);transition:opacity .15s .25s}
 .ligne:hover .outils,.ligne:focus-within .outils{opacity:1;pointer-events:auto}
 .outils time{padding:6px 8px;color:var(--doux);font-variant-numeric:tabular-nums}
 .outils button{padding:6px 8px;border-radius:5px} .outils button:hover{background:var(--fond)}
 .ligne.neuve .mots{animation:ecrire .7s cubic-bezier(.3,.1,.3,1)}
 @keyframes ecrire{from{-webkit-mask:linear-gradient(90deg,#000,#000) no-repeat 0 0/0% 100%;mask:linear-gradient(90deg,#000,#000) no-repeat 0 0/0% 100%}to{-webkit-mask:linear-gradient(90deg,#000,#000) no-repeat 0 0/100% 100%;mask:linear-gradient(90deg,#000,#000) no-repeat 0 0/100% 100%}}
-.encours{color:var(--doux);font-size:14px;padding-left:80px;min-height:24px}
+.encours{color:var(--doux);font-size:14px;padding-inline-start:80px;min-height:24px}
 
 .accueil{flex:1;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;padding:0 28px 12vh;max-width:620px}
 .accueil>*{animation:monte .4s cubic-bezier(.2,.8,.2,1) backwards}.accueil>:nth-child(2){animation-delay:.05s}.accueil>:nth-child(n+3){animation-delay:.1s}
@@ -94,15 +93,15 @@ button:disabled{cursor:default;opacity:.5}
 .barre i{display:block;height:100%;width:0;background:var(--amis);transition:width .4s linear}
 .accueil .suite{margin:14px 0 0;font-size:14px}
 .accueil .faute{color:var(--rouge);margin:0 0 16px}
-kbd{font:560 .92em Bricolage,sans-serif;border:1px solid var(--trait);border-bottom-width:2px;border-radius:5px;padding:1px 6px;white-space:nowrap}
+kbd{font:560 .92em var(--ui);border:1px solid var(--trait);border-bottom-width:2px;border-radius:5px;padding:1px 6px;white-space:nowrap}
 
 .seul .voix .va{display:none}
 /* onglets et idées */
 .onglets{display:flex;align-items:center;gap:22px;margin:0 28px;border-bottom:1px solid var(--trait)}
 .onglets [role=tab]{position:relative;padding:8px 0 10px;color:var(--doux);font-weight:560;transition:color .2s}
 .onglets [role=tab]:hover,.onglets [aria-selected=true]{color:var(--encre)}
-.onglets i{position:absolute;left:0;bottom:-1px;height:3px;width:100%;transform-origin:0 0;background:var(--fluo);border-radius:2px;transition:transform .35s cubic-bezier(.2,.8,.2,1),width .35s cubic-bezier(.2,.8,.2,1)}
-.onglets .lien{margin-left:auto}
+.onglets i{position:absolute;inset-inline-start:0;bottom:-1px;height:3px;width:100%;transform-origin:0 0;background:var(--fluo);border-radius:2px;transition:transform .35s cubic-bezier(.2,.8,.2,1),width .35s cubic-bezier(.2,.8,.2,1)}
+.onglets .lien{margin-inline-start:auto}
 .idees{flex:1;overflow:auto;padding:22px 28px 60px;scroll-behavior:smooth}
 .etape{max-width:54ch;padding-top:7vh}
 .etape h2{font-size:26px;font-weight:700;letter-spacing:-.03em;line-height:1.12;margin:0 0 10px;text-wrap:balance}
@@ -115,7 +114,7 @@ kbd{font:560 .92em Bricolage,sans-serif;border:1px solid var(--trait);border-bot
 .gestes li{display:grid;grid-template-columns:34px minmax(0,1fr);padding:14px 0;border-top:1px solid var(--trait)}
 .gestes li>b{font-size:18px;font-weight:660;line-height:26px;color:var(--doux);font-variant-numeric:tabular-nums}
 .gestes h3,.voies h3{margin:0;font-size:18px;font-weight:660;letter-spacing:-.015em;line-height:26px}
-.gestes h3 span{background:linear-gradient(var(--fluo),var(--fluo)) no-repeat 0 60%/0% 86%;border-radius:2px;padding:1px 3px;margin-left:-3px;transition:background-size .5s cubic-bezier(.3,.1,.2,1),color .3s}
+.gestes h3 span{background:linear-gradient(var(--fluo),var(--fluo)) no-repeat 0 60%/0% 86%;border-radius:2px;padding:1px 3px;margin-inline-start:-3px;transition:background-size .5s cubic-bezier(.3,.1,.2,1),color .3s}
 .gestes li.la h3 span{background-size:100% 86%;color:var(--sur-fluo)}
 .gestes p,.voies p{margin:2px 0 10px;font-size:15px}
 .gestes li.simple p{margin-bottom:0}
@@ -130,21 +129,21 @@ kbd{font:560 .92em Bricolage,sans-serif;border:1px solid var(--trait);border-bot
 .idee{display:grid;grid-template-columns:30px minmax(0,62ch);margin:0 0 22px}
 .idee>b{font-weight:560;font-size:17px;line-height:28px;color:var(--doux);font-variant-numeric:tabular-nums}
 .idee h3{margin:0;font-size:18px;font-weight:650;letter-spacing:-.012em;line-height:28px}
-.idee h3 button{text-align:left;font-weight:inherit;letter-spacing:inherit}
-.idee .mots,.ligne .mots{background:linear-gradient(var(--fluo),var(--fluo)) no-repeat 0 60%/0% 86%;border-radius:2px;padding:1px 3px;margin-left:-3px;transition:background-size .5s cubic-bezier(.3,.1,.2,1),color .3s}
+.idee h3 button{text-align:start;font-weight:inherit;letter-spacing:inherit}
+.idee .mots,.ligne .mots{background:linear-gradient(var(--fluo),var(--fluo)) no-repeat 0 60%/0% 86%;border-radius:2px;padding:1px 3px;margin-inline-start:-3px;transition:background-size .5s cubic-bezier(.3,.1,.2,1),color .3s}
 .idee button:hover .mots{text-decoration:underline;text-decoration-color:var(--fluo);text-decoration-thickness:3px;text-underline-offset:4px}
 .idee.prise .mots{background-size:100% 86%;color:var(--sur-fluo);text-decoration:none}
-.idee p{margin:3px 0 0;font:400 16px/1.5 Literata,Georgia,serif}
-.idee ul{margin:5px 0 0;padding-left:18px;font:400 15px/1.5 Literata,Georgia,serif}
+.idee p{margin:3px 0 0;font:400 16px/1.5 var(--texte)}
+.idee ul{margin:5px 0 0;padding-inline-start:18px;font:400 15px/1.5 var(--texte)}
 .idee li::marker{color:var(--doux)}
-.idee .question{color:var(--moi);font:560 14.5px/1.45 Bricolage,sans-serif;margin-top:7px}
+.idee .question{color:var(--moi);font:560 14.5px/1.45 var(--ui);margin-top:7px}
 .idee footer{display:flex;gap:14px;margin-top:6px;font-size:14px;color:var(--doux)}
 .idee.arrive{animation:pose .5s cubic-bezier(.2,.8,.2,1) backwards;animation-delay:calc(var(--i)*70ms)}
 @keyframes pose{from{opacity:0;transform:translateX(-14px)}}
 /* thèmes : les sous-menus */
 .theme{border-top:1px solid var(--trait)} .theme:last-child{border-bottom:1px solid var(--trait)}
 .theme>header{display:flex;align-items:center;gap:16px}
-.theme .tete-t{flex:1;min-width:0;display:grid;grid-template-columns:22px auto minmax(0,1fr);align-items:baseline;gap:0 8px;padding:13px 0;text-align:left}
+.theme .tete-t{flex:1;min-width:0;display:grid;grid-template-columns:22px auto minmax(0,1fr);align-items:baseline;gap:0 8px;padding:13px 0;text-align:start}
 .theme .tete-t::before{content:"";width:8px;height:8px;border:solid var(--doux);border-width:0 2px 2px 0;transform:rotate(-45deg);align-self:center;transition:transform .3s cubic-bezier(.2,.8,.2,1)}
 .theme.ouvert .tete-t::before{transform:rotate(45deg) translate(-1px,-1px)}
 .theme .tete-t b{font-size:18px;font-weight:660;letter-spacing:-.015em}
@@ -159,8 +158,8 @@ kbd{font:560 .92em Bricolage,sans-serif;border:1px solid var(--trait);border-bot
 .idee select{border:0;background:none;color:var(--doux);font-size:14px;padding:0;max-width:150px;text-decoration:underline;text-underline-offset:3px;text-decoration-color:var(--trait);cursor:pointer}
 .idee select option{color:#14213b;background:#fff}
 .theme.vise>header{animation:flash 1.6s ease-out}
-details.non{margin:0 0 0 30px;color:var(--doux)} details.non summary{cursor:pointer;font-size:14.5px;padding:4px 0}
-details.non[open] summary{margin-bottom:10px} details.non .idee{margin-left:-30px;color:var(--encre)}
+details.non{margin:0;margin-inline-start:30px;color:var(--doux)} details.non summary{cursor:pointer;font-size:14.5px;padding:4px 0}
+details.non[open] summary{margin-bottom:10px} details.non .idee{margin-inline-start:-30px;color:var(--encre)}
 .ligne.vue{animation:flash 2.4s ease-out;border-radius:4px}
 @keyframes flash{0%,45%{background:color-mix(in srgb,var(--moi) 26%,transparent);box-shadow:-8px 0 0 -4px var(--moi)}100%{background:transparent;box-shadow:-8px 0 0 -4px transparent}}
 
@@ -171,6 +170,9 @@ details.non[open] summary{margin-bottom:10px} details.non .idee{margin-left:-30p
 .choix button{padding:7px 12px;border-radius:7px;font-size:14px;background:var(--fond);transition:background .2s,color .2s}
 .choix button:hover{background:var(--marge)}
 .choix [aria-pressed=true]{background:var(--action);color:var(--sur-action);font-weight:560}
+.puces{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 6px}
+.puce{display:inline-flex;align-items:center;gap:7px;padding:6px 11px;border-radius:99px;background:var(--fond);color:var(--encre);font-size:14.5px;line-height:1.2;border:1px solid transparent;transition:border-color .2s,background .2s;animation:pose .3s cubic-bezier(.2,.8,.2,1)}
+.puce:not(:disabled):hover{border-color:var(--rouge)} .puce:disabled{cursor:default} .puce i{font-style:normal;color:var(--doux)} .puce:hover i{color:var(--rouge)}
 .champ{display:block;font-size:14px;color:var(--doux)}
 .champ input,.champ select,.champ textarea{display:block;width:100%;margin-top:4px;padding:8px 10px;color:var(--encre);background:var(--fond);border:1px solid transparent;border-radius:7px;font-size:15px}
 .champ input:hover,.champ select:hover,.champ textarea:hover{border-color:var(--trait)}
@@ -192,7 +194,7 @@ details.non[open] summary{margin-bottom:10px} details.non .idee{margin-left:-30p
 .sortie.glisse{animation:glisse .32s cubic-bezier(.2,.8,.2,1)} @keyframes glisse{from{opacity:0;transform:translateX(18px)}}
 .base{display:flex;justify-content:space-between;align-items:baseline;gap:10px;font-size:14px;min-height:22px}
 .base mark{background:var(--fluo);color:var(--sur-fluo);padding:1px 5px;border-radius:2px}
-.prompt textarea.sortie{flex:1;min-height:120px;resize:none;border:0;border-radius:7px;background:var(--fond);padding:14px;font:400 14px/1.55 Literata,Georgia,serif}
+.prompt textarea.sortie{flex:1;min-height:120px;resize:none;border:0;border-radius:7px;background:var(--fond);padding:14px;font:400 14px/1.55 var(--texte)}
 .prompt .gros{width:100%;padding:12px}
 .prompt .gros.fait{background:var(--amis);color:var(--feuille)}
 
@@ -202,7 +204,7 @@ dialog[open]{opacity:1;transform:none}
 dialog::backdrop{background:rgb(10 18 36/.5)}
 dialog h2{margin:0 0 10px;font-size:22px;font-weight:700;letter-spacing:-.02em;line-height:1.15}
 dialog p{margin:0 0 14px}
-.message{background:var(--fond);border-radius:8px;padding:12px 14px;margin:0 0 6px;font:400 15.5px/1.5 Literata,Georgia,serif}
+.message{background:var(--fond);border-radius:8px;padding:12px 14px;margin:0 0 6px;font:400 15.5px/1.5 var(--texte)}
 .rang{display:flex;gap:16px;align-items:center;margin-top:20px;flex-wrap:wrap}
 .reg{display:grid;gap:14px}
 .reg .suite{margin:-8px 0 0}
@@ -210,9 +212,15 @@ dialog p{margin:0 0 14px}
 #d-bot .gestes li.fini>b{color:var(--amis)} #d-bot .faute{color:var(--rouge);margin:0 0 10px} #d-bot .ok{color:var(--amis);font-weight:560;margin:0 0 10px} #d-bot .gestes .rang{margin-top:0}
 .reg small{display:block;margin-top:4px;font-size:13px}
 
-@media (max-width:1120px){.appli{grid-template-columns:188px minmax(0,1fr) 330px}.tete,.texte,.accueil,.idees{padding-left:20px;padding-right:20px}.onglets{margin:0 20px}.tour{grid-template-columns:48px minmax(0,1fr);column-gap:12px}.encours{padding-left:60px}}
+@media (max-width:1120px){.appli{grid-template-columns:188px minmax(0,1fr) 330px}.tete,.texte,.accueil,.idees{padding-inline-start:20px;padding-inline-end:20px}.onglets{margin:0 20px}.tour{grid-template-columns:48px minmax(0,1fr);column-gap:12px}.encours{padding-inline-start:60px}}
 @media (max-width:860px){body{overflow:auto}.appli{display:block;height:auto}.passe{padding-bottom:16px}.liste{max-height:150px}.centre{min-height:75vh}.prompt{min-height:80vh}}
 @media (prefers-reduced-motion:reduce){*,::before,::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+/* autres écritures */
+html:lang(ar),html:lang(he),html:lang(ru),html:lang(uk),html:lang(bg),html:lang(el),html:lang(ja),html:lang(ko),html:lang(zh),html:lang(th),html:lang(hi){--ui:"Segoe UI Variable Text","Segoe UI","Leelawadee UI","Nirmala UI",system-ui,sans-serif}
+html:lang(ja){--ui:"Yu Gothic UI","Meiryo",system-ui,sans-serif} html:lang(ko){--ui:"Malgun Gothic",system-ui,sans-serif} html:lang(zh-CN){--ui:"Microsoft YaHei UI",system-ui,sans-serif} html:lang(zh-TW){--ui:"Microsoft JhengHei UI",system-ui,sans-serif}
+html:lang(ar) *,html:lang(hi) *,html:lang(th) *,html:lang(ja) *,html:lang(ko) *,html:lang(zh) *,html:lang(vi) *{letter-spacing:0!important} html:lang(ja){word-break:auto-phrase} html:lang(ko){word-break:keep-all}
+[dir=rtl] .sortie:placeholder-shown,[dir=rtl] input:placeholder-shown{direction:rtl;unicode-bidi:normal;text-align:right} [dir=rtl] [dir=auto]:not(.sortie){text-align:right}
+[dir=rtl] .theme:not(.ouvert) .tete-t::before{transform:rotate(135deg)} [dir=rtl] #pas button{transform:scaleX(-1)} [dir=rtl] .neuve .mots{animation:none}
 </style>
 </head>
 <body>
@@ -227,7 +235,7 @@ dialog p{margin:0 0 14px}
 
   <main class="centre">
     <header class="tete" id="tete">
-      <input class="titre" id="titre" aria-label="Titre de la conversation" maxlength="120" spellcheck="false">
+      <input class="titre" id="titre" dir="auto" aria-label="Titre de la conversation" maxlength="120" spellcheck="false">
       <button class="lien" id="b-suppr">Supprimer</button>
       <button class="gros" id="b-ecoute">Commencer à noter</button>
     </header>
@@ -250,7 +258,7 @@ dialog p{margin:0 0 14px}
     <div class="mode" id="mode" role="group" aria-label="Nombre de prompts" hidden><button data-m="un">Un seul prompt</button><button data-m="par">Un par thème</button></div>
     <div class="pas" id="pas" hidden><button id="pas-av" aria-label="Thème précédent">‹</button><b id="pas-nom" aria-live="polite"></b><button id="pas-ap" aria-label="Thème suivant">›</button></div>
     <div class="base"><span id="base"></span><button class="lien" id="b-base"></button></div>
-    <textarea class="sortie" id="sortie" aria-label="Texte du prompt" spellcheck="false"></textarea>
+    <textarea class="sortie" id="sortie" dir="auto" aria-label="Texte du prompt" spellcheck="false"></textarea>
     <button class="gros" id="b-copier">Copier le prompt</button>
   </aside>
 </div>
@@ -258,8 +266,8 @@ dialog p{margin:0 0 14px}
 <dialog id="d-accord" aria-labelledby="t-accord">
   <h2 id="t-accord">Tes amis sont au courant ?</h2>
   <p>En France, capter les paroles privées de quelqu’un sans son accord est interdit. Demande-leur avant, avec ce message par exemple :</p>
-  <p class="message" id="msg"></p>
-  <div class="base"><button class="lien" id="b-msg">Copier le message</button><button class="lien" id="b-msg-l">En anglais</button><button class="lien" id="b-msg-bot">Séparer chaque voix avec un bot</button></div>
+  <p class="message" id="msg" dir="auto"></p>
+  <div class="base"><button class="lien" id="b-msg">Copier le message</button><button class="lien" id="b-msg-l"></button><button class="lien" id="b-msg-bot">Séparer chaque voix avec un bot</button></div>
   <div class="rang"><button class="gros" id="b-accord">Ils sont d’accord, commencer</button><button class="lien" id="b-seul">Je suis seul</button><button class="lien" data-ferme>Annuler</button></div>
 </dialog>
 
@@ -269,11 +277,11 @@ dialog p{margin:0 0 14px}
     <label class="champ">Mon micro<select id="r-micro"></select></label>
     <label class="champ">Voix de mes amis<select id="r-source"><option value="discord">Discord seulement</option><option value="tout">Tout le son du PC (Discord dans le navigateur)</option><option value="bot">Bot Discord (sépare chaque voix)</option></select></label>
     <p class="suite" id="l-bot" hidden><button class="lien" id="b-bot"></button></p>
-    <label class="champ">On parle<select id="r-langue"><option value="auto">Français et anglais</option><option value="fr">Français</option><option value="en">Anglais</option></select></label>
+    <div class="champ" role="group" aria-labelledby="t-lang"><span id="t-lang">On parle</span><div class="puces" id="r-langues"></div><select id="r-plus" aria-label="Ajouter une langue"></select><small>Avec peu de langues, Parlote se trompe moins.</small></div>
     <label class="champ">Mots à bien reconnaître<textarea id="r-voc" rows="3" maxlength="500" spellcheck="false"></textarea><small>Noms de projets, d’outils, de jeux, séparés par des virgules.</small></label>
     <label class="champ">Tri des idées<select id="r-tri"><option value="auto">Automatique, avec un abonnement Claude</option><option value="site">Avec un compte Claude gratuit</option></select></label>
-    <label class="champ">Langue du prompt<select id="r-lp"><option value="fr">Français</option><option value="en">Anglais</option></select></label>
-    <label class="champ">Langue de Parlote<select id="r-ui"><option value="fr">Français</option><option value="en">English</option></select></label>
+    <label class="champ">Langue du prompt<select id="r-lp"></select></label>
+    <label class="champ">Langue de Parlote<select id="r-ui"></select></label>
     <label class="champ">Mon nom dans les notes<input id="r-nom" maxlength="30" spellcheck="false"></label>
   </div>
   <div class="rang"><button class="gros" data-ferme>Fermer</button><button class="lien" id="b-dossier">Ouvrir le dossier des notes</button></div>
@@ -298,26 +306,31 @@ const $=s=>document.querySelector(s), un=(t,c,x)=>{const e=document.createElemen
 const p=new URLSearchParams(location.search); let cle=p.get("cle"); try{ if(cle){sessionStorage.setItem("cle",cle);history.replaceState(null,"","/")} else cle=sessionStorage.getItem("cle") }catch{}
 const api=async(c,b)=>{const r=await fetch("/api/"+c,{method:b===undefined?"GET":"POST",headers:{"X-Cle":cle||"","Content-Type":"application/json"},body:b===undefined?undefined:JSON.stringify(b)});if(!r.ok)throw Object.assign(new Error(c),{code:r.status});return r.json()};
 
-const LOC="fr-FR", MOI="Moi", UI="fr"; // remplacés dans la version anglaise (outils/anglais.py)
+/* Chaque texte entre guillemets présent dans langues/fr.txt est remplacé à l'ouverture par celui de la langue choisie. */
+const UI="@@L@@", LANGUES="@@LANGUES@@".split(","), MOI="Moi", FR=UI==="fr", f=(t,...a)=>t.replace(/\{(\d)\}/g,(m,i)=>a[i]);
+const LOC=UI==="sr"?"sr-Latn":UI==="en"&&/^en-/.test(navigator.language)?navigator.language:UI; /* serbe en lettres latines, heures du pays pour l’anglais */
+const auto=e=>{ e.dir="auto"; return e }; /* textes écrits par les gens : chacun dans son sens de lecture */
+const nomL=(c,l)=>{ const p={ba:"Башҡортса",bo:"བོད་སྐད"}[c]; if(p) return p; if(c==="jw") c="jv"; try{ const n=new Intl.DisplayNames([l||LOC],{type:"language"}).of(c); return n[0].toLocaleUpperCase(l||UI)+n.slice(1) }catch{ return c } };
+const DEFAUTS=["Mo"+"i","Me"]; // noms enregistrés par les premières versions tant qu'on n'en avait pas choisi un
 let E=null, conv=null, fige=false, finition=false, niv={m:0,a:0,mp:false,ap:false};
 const heure=t=>new Date(t).toLocaleTimeString(LOC,{hour:"2-digit",minute:"2-digit"});
-const jour=t=>{const d=new Date(t),a=new Date();const j=Math.round((new Date(a.getFullYear(),a.getMonth(),a.getDate())-new Date(d.getFullYear(),d.getMonth(),d.getDate()))/864e5);return (j===0?"Aujourd’hui":j===1?"Hier":d.toLocaleDateString(LOC,{day:"numeric",month:"long"}))+" à "+heure(t)};
-const nom=()=>{ const n=E.reglages.mon_nom; return !n||n==="Moi"||n==="Me"?MOI:n }, ecoute=()=>!!E.active&&!finition;
+const jour=t=>{const d=new Date(t),a=new Date();const j=Math.round((new Date(a.getFullYear(),a.getMonth(),a.getDate())-new Date(d.getFullYear(),d.getMonth(),d.getDate()))/864e5);return j===0?f("Aujourd’hui à {0}",heure(t)):j===1?f("Hier à {0}",heure(t)):f("{0} à {1}",d.toLocaleDateString(LOC,{day:"numeric",month:"long"}),heure(t))};
+const nom=()=>{ const n=E.reglages.mon_nom; return !n||DEFAUTS.includes(n)?MOI:n }, ecoute=()=>!!E.active&&!finition;
 
 /* ---------- tri des idées ---------- */
 @@TRI@@
 let onglet="texte", tri={etat:"",id:"",msg:""}, choisi=0;
 const idees=()=>conv&&conv.tri&&conv.tri.projets?conv.tri.projets:[], lot=p=>p.themes.filter(t=>t.choisi).map(t=>({t,l:t.idees.filter(i=>i.prise)})).filter(x=>x.l.length), prises=p=>lot(p).flatMap(x=>x.l), toutes=p=>p.themes.flatMap(t=>t.idees), vives=t=>t.idees.filter(i=>i.statut!=="ecartee");
 const norme=s=>s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[^a-z0-9]+/g," ").trim().replace(/^(les?|la|l|du|des?|une?|the|an?) (?=.)/,"");
-const nomT=t=>t.nom.trim()||"Idées";
+const nomT=t=>t.nom.trim()||"Idées", nbI=n=>n===1?"1 idée":f("{0} idées",n), nbE=n=>n===1?"1 idée écartée":f("{0} idées écartées",n);
 function ranger(t){ if(t&&t.projets) for(const p of t.projets) if(!p.themes){ p.themes=[{nom:"",idees:p.idees||[],choisi:true,ouvert:true}]; delete p.idees } return t } // tris faits avant les thèmes
 const sansTheme=()=>idees().length>0&&idees().every(p=>p.themes.length<2&&!p.themes[0]?.nom);
 const txt=(x,n)=>typeof x==="string"?x.trim().slice(0,n||400):"", listeTxt=(x,n)=>Array.isArray(x)?x.map(y=>txt(y)).filter(Boolean).slice(0,n):[];
-const pseudo=n=>{ const p=n.replace(/[\n\r:<>«»]/g," ").trim()||"Ami"; return p===nom()?p+" (ami)":p };
+const pseudo=n=>{ const p=n.replace(/[\n\r:<>«»“”"]/g," ").trim()||(FR?"Ami":"Friend"); return p===nom()?p+(FR?" (ami)":" (friend)"):p };
 function demande(c){
-  const vu=c.tri&&c.tri.projets&&c.tri.projets.length?"\nTri précédent, à compléter. Garde les mêmes thèmes, et les mêmes titres pour les idées qui n'ont pas changé. Ajoute les nouvelles idées dans ces thèmes quand elles y ont leur place, et crée un thème seulement pour un sujet nouveau :\n"+JSON.stringify({projets:c.tri.projets.map(p=>({nom:p.nom,themes:p.themes.map(t=>({nom:t.nom,idees:t.idees.map(i=>({titre:i.titre,statut:i.statut,detail:i.detail}))}))}))})+"\n":"";
-  const l=c.lignes.map(x=>`${x.id}. ${x.garde?"★ ":""}${x.qui==="moi"?nom():x.nom?pseudo(x.nom):"Amis"} : ${x.texte.replace(/<\/?conversation>/gi,"")}`).join("\n");
-  const g=noms(c).map(n=>`« ${pseudo(n)} »`), GENS=g.length?`Les autres personnes sont ${g.join(", ")} : sers-toi des noms pour savoir qui propose une idée, qui l'accepte et qui s'y oppose.`:"« Amis » regroupe toutes les autres personnes ;"; const v={GENS,NOM:nom(),MOTS:E.reglages.vocabulaire||"aucun",LANGUE:E.reglages.langue_prompt==="en"?"anglais":"français",AVANT:vu,TEXTE:l}; return DEMANDE.replace(/\{\{(\w+)\}\}/g,(m,k)=>v[k]??m);
+  const D=DEMANDES[FR?"fr":"en"], tri=c.tri&&c.tri.projets&&c.tri.projets.length?D.avant+JSON.stringify({projets:c.tri.projets.map(p=>({nom:p.nom,themes:p.themes.map(t=>({nom:t.nom,idees:t.idees.map(i=>({titre:i.titre,statut:i.statut,detail:i.detail}))}))}))})+"\n":"";
+  const l=c.lignes.map(x=>`${x.id}. ${x.garde?"★ ":""}${x.qui==="moi"?nom():x.nom?pseudo(x.nom):D.amis}${D.deux}${x.texte.replace(/<\/?conversation>/gi,"")}`).join("\n"), g=noms(c).map(n=>D.g(pseudo(n)));
+  const v={GENS:g.length?D.gens(g.join(", ")):D.seuls,NOM:nom(),MOTS:E.reglages.vocabulaire||D.aucun,LANGUE:FR?nomL(E.reglages.langue_prompt,"fr").toLowerCase():nomL(E.reglages.langue_prompt,"en"),AVANT:tri,TEXTE:l}; return D.demande.replace(/\{\{(\w+)\}\}/g,(m,k)=>v[k]??m);
 }
 function comprendre(t,c){ // la réponse de Claude, vérifiée champ par champ
   const a=t.indexOf("{"), z=t.lastIndexOf("}"); if(a<0||z<a) throw 0; let j; t=t.slice(a,z+1); try{ j=JSON.parse(t) }catch{ j=JSON.parse(t.replace(/,(\s*[}\]])/g,"$1")) } if(!Array.isArray(j.projets)) throw 0;
@@ -342,7 +355,7 @@ async function trier(){
 }
 /* Avec un compte gratuit, Claude Code n'est pas disponible : la demande passe par claude.ai, à la main. */
 function trierSite(garder){ if(!conv||!conv.lignes.length) return; if(garder) regle({tri:"site"}); tri={etat:"site",id:conv.id,copie:false,msg:""}; montrer("idees") }
-const demandeSite=c=>demande(c).replace("Réponds uniquement avec ce JSON, sans rien autour :","Réponds uniquement avec ce JSON, directement dans ta réponse, dans un seul bloc de code. N’écris rien d’autre et ne crée ni fichier ni artéfact :");
+const demandeSite=c=>{ const D=DEMANDES[FR?"fr":"en"]; return demande(c).replace(...D.site) };
 const longue=c=>c.lignes.reduce((n,x)=>n+x.texte.length,0)>50000; // environ une heure de paroles sans pause
 function coller(t){
   const c=conv; t=t||""; let faute="";
@@ -367,24 +380,24 @@ function dessinerIdees(neuf){
   if(ici==="en_cours"){ const d=etape("Claude trie vos idées","Il range vos idées par thème et laisse les blagues de côté. Ça prend en général moins d’une minute."), t=un("div","traits"); t.setAttribute("aria-hidden","true"); t.append(un("span"),un("span"),un("span")); d.insertBefore(t,d.children[1]); return z.replaceChildren(d) }
   if(ici==="absent"){ const d=etape("Comment veux-tu trier les idées ?"), v=un("div","voies"), voie=(t,x,...b)=>{ const e=un("div"), g=un("div","rang"); g.append(...b); e.append(un("h3","",t),un("p","",x),g); return e };
     v.append(voie("Avec un abonnement Claude","Le tri se fait tout seul, sans rien copier. Il faut installer Claude Code : une fenêtre noire s’ouvre, et quand elle a fini, reviens ici.",bouton("Installer Claude Code",()=>{ api("claude",{}); guette=true }),bouton("Réessayer",trier,"lien")),voie("Avec un compte Claude gratuit","Tu copies la conversation dans claude.ai, puis tu rapportes la réponse dans Parlote. Compte une heure de conversation au maximum.",gratuit("Utiliser mon compte gratuit",true))); d.append(v); return z.replaceChildren(d) }
-  if(ici==="connexion") return z.replaceChildren(etape("Connecte Claude Code à ton compte","Il faut un abonnement Claude. Une fenêtre noire va s’ouvrir et te guider jusqu’à la page de connexion. Une fois connecté, ferme-la et reviens ici.",bouton("Me connecter",()=>api("claude",{connecter:true})),bouton("Réessayer le tri",trier,"lien"),gratuit("J’ai un compte gratuit",true,"lien")));
+  if(ici==="connexion") return z.replaceChildren(etape("Connecte Claude Code à ton compte","Il faut un abonnement Claude. Une fenêtre noire va s’ouvrir et te guider jusqu’à la page de connexion. Une fois connecté, ferme-la et reviens ici.",bouton("Me connecter",()=>api("claude",{connecter:true})),bouton("Réessayer",trier,"lien"),gratuit("J’ai un compte gratuit",true,"lien")));
   if(ici==="erreur"||ici==="occupe"){ const d=etape("Le tri n’a pas abouti",ici==="occupe"?"Un autre tri est déjà en cours. Attends qu’il se termine.":"Claude Code a répondu :",bouton("Réessayer",trier),gratuit("Passer par claude.ai",false,"lien")); if(ici==="erreur") d.insertBefore(un("blockquote","",tri.msg||"Rien du tout."),d.lastChild); return z.replaceChildren(d) }
   if(ici==="site"){ const d=etape("Trie avec ton compte Claude","Un compte gratuit suffit. Parlote range ensuite les idées par thème."), g=un("div","rang"); if(longue(conv)) d.append(un("p","long","Cette conversation dépasse une heure de paroles. Avec un compte gratuit, Claude peut la refuser ou s’arrêter avant la fin."));
     d.append(gestes()); if(tri.msg){ const m=un("blockquote","",tri.msg); m.setAttribute("role","alert"); d.append(m) } g.append(bouton("J’ai un abonnement",()=>{ regle({tri:"auto"}); trier() },"lien")); if(conv.tri) g.append(bouton("Annuler",()=>{ tri={etat:"",id:""}; dessinerIdees(); vueTri() },"lien")); d.append(g); return z.replaceChildren(d) }
-  if(!conv.tri) return z.replaceChildren(conv.id===E.active?etape("Les idées se trieront à la fin",(E.sources.amis==="seul"?"Parle normalement":"Parlez normalement")+". Vous pouvez sauter d’un sujet à l’autre : à la fin, Claude range chaque idée dans son thème. Tu peux aussi trier maintenant ce qui a déjà été dit.",...(conv.lignes.length?[bouton("Trier maintenant",trier)]:[])):etape("Les idées ne sont pas encore triées","",bouton("Trier les idées",trier)));
+  if(!conv.tri) return z.replaceChildren(conv.id===E.active?etape("Les idées se trieront à la fin","Pas besoin de rester sur un seul sujet : à la fin, Claude range chaque idée dans son thème. Tu peux aussi trier maintenant ce qui a déjà été dit.",...(conv.lignes.length?[bouton("Trier maintenant",trier)]:[])):etape("Les idées ne sont pas encore triées","",bouton("Trier les idées",trier)));
   if(!idees().length) return z.replaceChildren(etape("Aucune idée à construire dans cet appel","Tout le texte est dans l’onglet Conversation. Surligne une phrase pour dire à Claude qu’elle compte, puis relance le tri.",bouton("Retrier",trier)));
   const G={fonction:"Nouvelle fonction",bug:"Bug",interface:"Interface",autre:"Autre"}; let k=0;
-  const carte=(p,t,i,n)=>{ const dedans=t.choisi&&i.prise, a=un("article","idee"+(dedans?" prise":"")+(neuf&&t.ouvert?" arrive":"")); a.style.setProperty("--i",k++); const d=un("div"), h=un("h3"), b=un("button"), f=un("footer"); b.append(un("span","mots",i.titre)); b.setAttribute("aria-pressed",dedans); b.title="Mettre dans le prompt, ou l’enlever"; h.append(b); d.append(h,un("p","",i.detail));
-    if(i.points.length){ const u=un("ul"); i.points.forEach(x=>u.append(un("li","",x))); d.append(u) } i.questions.forEach(q=>d.append(un("p","question","À décider : "+q)));
+  const carte=(p,t,i,n)=>{ const dedans=t.choisi&&i.prise, a=un("article","idee"+(dedans?" prise":"")+(neuf&&t.ouvert?" arrive":"")); a.style.setProperty("--i",k++); const d=un("div"), h=un("h3"), b=un("button"), f=un("footer"); b.append(auto(un("span","mots",i.titre))); b.setAttribute("aria-pressed",dedans); b.title="Mettre dans le prompt, ou l’enlever"; h.append(b); d.append(h,auto(un("p","",i.detail)));
+    if(i.points.length){ const u=un("ul"); i.points.forEach(x=>{ const l=un("li"); l.append(auto(un("span","",x))); u.append(l) }); d.append(u) } i.questions.forEach(q=>d.append(un("p","question",f("À décider : {0}",q))));
     f.append(un("span","",G[i.genre])); if(i.statut==="a_decider") f.append(un("span","","Pas encore tranché")); if(i.phrases.length) f.append(bouton("Relire le passage",()=>relire(i.phrases),"lien")); f.append(deplacer(p,t,i)); d.append(f); a.append(un("b","",n||""),d);
     b.onclick=()=>{ if(!t.choisi){ t.idees.forEach(x=>x.prise=x===i); t.choisi=true } else i.prise=!i.prise; if(i.prise) choisi=idees().indexOf(p); touche() }; return a };
   const deplacer=(p,t,i)=>{ const s=un("select"); s.setAttribute("aria-label","Changer de thème"); s.add(new Option("Changer de thème","")); p.themes.forEach((x,n)=>{ if(x!==t) s.add(new Option(nomT(x),n)) }); s.add(new Option("Nouveau thème…","+")); s.onchange=()=>{ let v; if(s.value==="+") p.themes.push(v={nom:"",choisi:true,ouvert:true,idees:[]}); else v=p.themes[+s.value]; t.idees.splice(t.idees.indexOf(i),1); v.idees.push(i); v.ouvert=true; if(!t.idees.length) p.themes.splice(p.themes.indexOf(t),1); touche(true); const e=themeDom(v); if(s.value==="+") e.querySelector(".renomme").click(); else viser(e) }; return s };
-  const theme=(p,t)=>{ const s=un("section","theme"+(t.ouvert?" ouvert":"")), h=un("header"), b=un("button","tete-t"), v=vives(t), e=t.idees.filter(i=>i.statut==="ecartee"), c=un("div","corps"), d=un("div"); s.t=t; const resume=()=>t.ouvert?(v.length>1?v.length+" idées":v.length+" idée"):v.map(i=>i.titre).join(", ")||"idées écartées"; const r=un("span","",resume()); b.append(un("b","",nomT(t)),r); b.setAttribute("aria-expanded",!!t.ouvert);
+  const theme=(p,t)=>{ const s=un("section","theme"+(t.ouvert?" ouvert":"")), h=un("header"), b=un("button","tete-t"), v=vives(t), e=t.idees.filter(i=>i.statut==="ecartee"), c=un("div","corps"), d=un("div"); s.t=t; const resume=()=>t.ouvert?nbI(v.length):v.map(i=>i.titre).join(", ")||nbE(e.length); const r=un("span","",resume()); b.append(auto(un("b","",nomT(t))),auto(r)); b.setAttribute("aria-expanded",!!t.ouvert);
     b.onclick=()=>{ t.ouvert=!t.ouvert; s.classList.toggle("ouvert",t.ouvert); b.setAttribute("aria-expanded",t.ouvert); r.textContent=resume(); garderTri() };
-    const nr=bouton("Renommer",()=>{ const n=un("input","nom-t"); n.value=t.nom; n.maxLength=60; n.placeholder="Nom du thème"; n.setAttribute("aria-label","Nom du thème"); b.replaceWith(n); n.focus(); n.select(); let fini=false; const ok=garde=>{ if(fini) return; fini=true; const x=n.value.trim(); if(garde&&x){ const autre=p.themes.find(y=>y!==t&&norme(y.nom)===norme(x)); if(autre){ autre.idees.push(...t.idees); autre.ouvert=true; p.themes.splice(p.themes.indexOf(t),1) } else t.nom=x } touche(true) }; n.onblur=()=>ok(true); n.onkeydown=k=>{ if(k.key==="Enter") ok(true); if(k.key==="Escape") ok(false) } },"lien renomme");
+    const nr=bouton("Renommer",()=>{ const n=auto(un("input","nom-t")); n.value=t.nom; n.maxLength=60; n.placeholder="Nom du thème"; n.setAttribute("aria-label","Nom du thème"); b.replaceWith(n); n.focus(); n.select(); let fini=false; const ok=garde=>{ if(fini) return; fini=true; const x=n.value.trim(); if(garde&&x){ const autre=p.themes.find(y=>y!==t&&norme(y.nom)===norme(x)); if(autre){ autre.idees.push(...t.idees); autre.ouvert=true; p.themes.splice(p.themes.indexOf(t),1) } else t.nom=x } touche(true) }; n.onblur=()=>ok(true); n.onkeydown=k=>{ if(k.key==="Enter") ok(true); if(k.key==="Escape") ok(false) } },"lien renomme");
     const cp=bouton("Copier ce thème",async()=>{ const l=t.idees.filter(i=>i.prise); await copier(prompt(p,[{t,l:l.length?l:v}])); cp.textContent="Copié"; setTimeout(()=>cp.textContent="Copier ce thème",1800) },"lien"); cp.disabled=!v.length; cp.title="Copie un prompt avec ce thème seulement";
-    h.append(b,nr,cp); v.forEach((i,n)=>d.append(carte(p,t,i,n+1))); if(e.length){ const x=un("details","non"); x.append(un("summary","",e.length===1?"1 idée écartée":e.length+" idées écartées"),...e.map(i=>carte(p,t,i))); d.append(x) } c.append(d); s.append(h,c); return s };
-  z.replaceChildren(...idees().map((p,x)=>{ const s=un("section","projet"), t=un("input"); t.value=p.nom; t.placeholder="Projet à préciser"; t.maxLength=80; t.spellcheck=false; t.setAttribute("aria-label","Nom du projet"); t.oninput=()=>{ p.nom=t.value; choisi=x; garderTri(); if(!fige) majPrompt() }; t.onkeydown=e=>{ if(e.key==="Enter") t.blur() }; s.append(t,...p.themes.map(t=>theme(p,t))); return s }));
+    h.append(b,nr,cp); v.forEach((i,n)=>d.append(carte(p,t,i,n+1))); if(e.length){ const x=un("details","non"); x.append(un("summary","",nbE(e.length)),...e.map(i=>carte(p,t,i))); d.append(x) } c.append(d); s.append(h,c); return s };
+  z.replaceChildren(...idees().map((p,x)=>{ const s=un("section","projet"), t=auto(un("input")); t.value=p.nom; t.placeholder="Projet à préciser"; t.maxLength=80; t.spellcheck=false; t.setAttribute("aria-label","Nom du projet"); t.oninput=()=>{ p.nom=t.value; choisi=x; garderTri(); if(!fige) majPrompt() }; t.onkeydown=e=>{ if(e.key==="Enter") t.blur() }; s.append(t,...p.themes.map(t=>theme(p,t))); return s }));
 }
 const themeDom=t=>[...document.querySelectorAll(".theme")].find(e=>e.t===t), viser=e=>{ if(!e) return; e.scrollIntoView({block:"nearest"}); e.classList.add("vise"); setTimeout(()=>e.classList.remove("vise"),1700) };
 function touche(structure){ // un choix a changé : idées surlignées, prompt et enregistrement suivent
@@ -399,38 +412,41 @@ let guette=false; addEventListener("focus",async()=>{ if(guette&&tri.etat==="abs
 
 /* ---------- prompt ---------- */
 let pas=0, mode="un"; const copies=new Set(); // copies : thèmes déjà copiés en mode « un par thème »
-const T={fr:{evol:n=>`Je veux faire évoluer mon projet${n}.`,neuf:n=>`Je veux créer un nouveau projet${n}.`,theme:(t,n,neuf)=>`Je veux travailler sur le thème${t} de mon ${neuf?"nouveau ":""}projet${n}.`,g:x=>` «\u00a0${x}\u00a0»`,liste:(k,s,th)=>`Voici ${k>1?"les idées retenues":"l’idée retenue"}${s?"":" après une discussion avec des amis"}${th?", par thème et":k>1?",":""}${k>1?" dans l’ordre où je veux les faire":""}.`,genre:{bug:" (bug à corriger)",interface:" (interface)"},q:"À décider : ",avant:"Avant de coder :",reste:l=>`Reste sur ce thème. ${l.length>1?"Les autres":"L’autre"} (${l.join(", ")}) ${l.length>1?"viendront":"viendra"} dans une autre demande.`,code:"Regarde le code du projet et dis-moi en quelques lignes ce que tu as compris.",rien:"Dis-moi en quelques lignes ce que tu as compris et quelles technologies tu conseilles.",qs:"Pose-moi les questions marquées « À décider », et seulement celles qui te bloquent en plus.",bug:"Pour un bug, trouve d’abord la cause et explique-la-moi.",maq:"Pour ce qui se voit à l’écran, montre-moi une maquette avant.",plan:"Propose un plan court, puis attends mon accord avant de modifier des fichiers."},
- en:{evol:n=>`I want to improve my project${n}.`,neuf:n=>`I want to create a new project${n}.`,theme:(t,n,neuf)=>`I want to work on the${t} theme of my ${neuf?"new ":""}project${n}.`,g:x=>` "${x}"`,liste:(k,s,th)=>`Here ${k>1?"are the ideas":"is the idea"} I kept${s?"":" after a discussion with friends"}${th?", by theme and":k>1?",":""}${k>1?" in the order I want them done":""}.`,reste:l=>`Stay on this theme. The other${l.length>1?"s":""} (${l.join(", ")}) will come in another request.`,genre:{bug:" (bug to fix)",interface:" (interface)"},q:"To decide: ",avant:"Before coding:",code:"Look at the project’s code and tell me in a few lines what you understood.",rien:"Tell me in a few lines what you understood and which technologies you recommend.",qs:"Ask me the questions marked \"To decide\", plus only those that block you.",bug:"For a bug, find the cause first and explain it to me.",maq:"For anything visible on screen, show me a mockup first.",plan:"Suggest a short plan, then wait for my approval before changing any files."}};
+/*garde*/ const T={fr:{evol:n=>`Je veux faire évoluer mon projet${n}.`,neuf:n=>`Je veux créer un nouveau projet${n}.`,theme:(t,n,neuf)=>`Je veux travailler sur le thème${t} de mon ${neuf?"nouveau ":""}projet${n}.`,g:x=>` «\u00a0${x}\u00a0»`,liste:(k,s,th)=>`Voici ${k>1?"les idées retenues":"l’idée retenue"}${s?"":" après une discussion avec des amis"}${th?", par thème et":k>1?",":""}${k>1?" dans l’ordre où je veux les faire":""}.`,genre:{bug:" (bug à corriger)",interface:" (interface)"},q:"À décider : {0}",avant:"Avant de coder :",reste:l=>`Reste sur ce thème. ${l.length>1?"Les autres":"L’autre"} (${l.join(", ")}) ${l.length>1?"viendront":"viendra"} dans une autre demande.`,code:"Regarde le code du projet et dis-moi en quelques lignes ce que tu as compris.",rien:"Dis-moi en quelques lignes ce que tu as compris et quelles technologies tu conseilles.",qs:"Pose-moi les questions marquées « À décider », et seulement celles qui te bloquent en plus.",bug:"Pour un bug, trouve d’abord la cause et explique-la-moi.",maq:"Pour ce qui se voit à l’écran, montre-moi une maquette avant.",plan:"Propose un plan court, puis attends mon accord avant de modifier des fichiers."},
+ en:{evol:n=>`I want to improve my project${n}.`,neuf:n=>`I want to create a new project${n}.`,theme:(t,n,neuf)=>`I want to work on the${t} theme of my ${neuf?"new ":""}project${n}.`,g:x=>` "${x}"`,liste:(k,s,th)=>`Here ${k>1?"are the ideas":"is the idea"} I kept${s?"":" after a discussion with friends"}${th?", by theme and":k>1?",":""}${k>1?" in the order I want them done":""}.`,reste:l=>`Stay on this theme. The other${l.length>1?"s":""} (${l.join(", ")}) will come in another request.`,genre:{bug:" (bug to fix)",interface:" (interface)"},q:"To decide: "+"{0}",avant:"Before coding:",code:"Look at the project’s code and tell me in a few lines what you understood.",rien:"Tell me in a few lines what you understood and which technologies you recommend.",qs:"Ask me the questions marked \"To decide\", plus only those that block you.",bug:"For a bug, find the cause first and explain it to me.",maq:"For anything visible on screen, show me a mockup first.",plan:"Suggest a short plan, then wait for my approval before changing any files."}}; /*fin*/
+/* Les autres langues, avec les textes de la page. */
+const net=t=>(/^(ja|zh)/.test(UI)?t.replace(/ +([「“])/g,"$1").replace(/([」”]) +/g,"$1").replace(/ {2,}/g,""):t).replace(/ +([.,。।])/g,"$1").replace(/ {2,}/g," ").trim(), g2=x=>{ const [a,b]="Copier « {0} »".split("{0}"); return (a.match(/[«»“”„‟"「」『』‹›]\s*$/)?.[0]||"")+x+(b.match(/^\s*[«»“”„‟"「」『』‹›]/)?.[0]||"") };
+if(!T[UI]) T[UI]={evol:n=>net(f("Je veux faire évoluer mon projet {0}.",n)),neuf:n=>net(f("Je veux créer un nouveau projet {0}.",n)),theme:(t,n)=>net(f("Je veux travailler sur le thème {0} de mon projet {1}.",t,n)),g:g2,liste:k=>k>1?"Voici les idées retenues, dans l’ordre où je veux les faire.":"Voici l’idée retenue.",genre:{bug:" ("+"bug à corriger"+")",interface:" ("+(UI==="de"?"Interface":"Interface".toLowerCase())+")"},q:"À décider : {0}",avant:"Avant de coder :",reste:l=>f("Reste sur ce thème. Les autres viendront dans une autre demande : {0}.",l.join(", ")),code:"Regarde le code du projet et dis-moi en quelques lignes ce que tu as compris.",rien:"Dis-moi en quelques lignes ce que tu as compris et quelles technologies tu conseilles.",qs:"Pose-moi les questions marquées « À décider », et seulement celles qui te bloquent en plus.",bug:"Pour un bug, trouve d’abord la cause et explique-la-moi.",maq:"Pour ce qui se voit à l’écran, montre-moi une maquette avant.",plan:"Propose un plan court, puis attends mon accord avant de modifier des fichiers."};
 function prompt(p,L){ // L : les thèmes à écrire, chacun avec ses idées
   const l=L.flatMap(x=>x.l); if(!l.length) return ""; const t=T[conv.tri.langue]||T[UI], n=p.nom.trim()?t.g(p.nom.trim()):"", seul=!conv.lignes.some(x=>x.qui!=="moi"), un1=L.length===1&&L[0].t.nom.trim(), autres=un1?p.themes.filter(x=>x!==L[0].t&&x.nom.trim()&&vives(x).length).map(x=>x.nom.trim()):[];
   const o=[un1?t.theme(t.g(un1),n,p.nouveau):(p.nouveau?t.neuf:t.evol)(n),t.liste(l.length,seul,L.length>1),""]; let k=0;
-  for(const x of L){ if(L.length>1) o.push("## "+nomT(x.t),""); for(const i of x.l){ const r=l.length>1?"   ":""; o.push((l.length>1?++k+". ":"")+i.titre+(t.genre[i.genre]||""),r+i.detail,...i.points.map(y=>r+"- "+y),...i.questions.map(y=>r+t.q+y),"") } }
+  for(const x of L){ if(L.length>1) o.push("## "+nomT(x.t),""); for(const i of x.l){ const r=l.length>1?"   ":""; o.push((l.length>1?++k+". ":"")+i.titre+(t.genre[i.genre]||""),r+i.detail,...i.points.map(y=>r+"- "+y),...i.questions.map(y=>r+f(t.q,y)),"") } }
   o.push(t.avant); if(autres.length) o.push("- "+t.reste(autres)); o.push("- "+(p.nouveau?t.rien:t.code)); if(l.some(i=>i.questions.length)) o.push("- "+t.qs); if(l.some(i=>i.genre==="bug")) o.push("- "+t.bug); if(l.some(i=>i.genre==="interface")) o.push("- "+t.maq); o.push("- "+t.plan); return o.join("\n");
 }
-function coche(nom,nb,etat,f,c){ const l=un("label",c||""), i=un("input"); i.type="checkbox"; i.checked=etat===true; i.indeterminate=etat===null; i.onchange=()=>f(i.checked); l.append(i,un("span","",nom),un("small","",nb)); return l }
+function coche(nom,nb,etat,f,c){ const l=un("label",c||""), i=un("input"); i.type="checkbox"; i.checked=etat===true; i.indeterminate=etat===null; i.onchange=()=>f(i.checked); l.append(i,auto(un("span","",nom)),un("small","",nb)); return l }
 function majPrompt(force,glisse){
   if(force) fige=false; const P=idees(), b=$("#base"), r=$("#b-base"), c=$("#choix"); if(!P[choisi]) choisi=0; const p=P[choisi];
-  c.hidden=P.length<2; c.replaceChildren(...P.map((q,x)=>{ const k=bouton(q.nom.trim()||"Sans nom",()=>{ choisi=x; pas=0; copies.clear(); fige=false; majPrompt() },""); k.setAttribute("aria-pressed",x===choisi); return k }));
+  c.hidden=P.length<2; c.replaceChildren(...P.map((q,x)=>{ const k=bouton(q.nom.trim()||"Projet à préciser",()=>{ choisi=x; pas=0; copies.clear(); fige=false; majPrompt() },""); k.setAttribute("aria-pressed",x===choisi); return k }));
   const L=p?lot(p):[], th=p?p.themes.filter(t=>t.idees.length):[], par=mode==="par"&&L.length>1; pas=Math.max(0,Math.min(pas,L.length-1));
   const z=$("#coches"), foc=[...z.querySelectorAll("input")].indexOf(document.activeElement); z.hidden=th.length<2;
-  z.replaceChildren(...(th.length<2?[]:[coche("Tout","",L.length===0?false:th.every(t=>L.some(x=>x.t===t))?true:null,on=>{ th.forEach(t=>{ t.choisi=on; if(on&&!t.idees.some(i=>i.prise)) vives(t).forEach(i=>i.prise=true) }); touche() },"tout"),...th.map(t=>{ const x=L.find(y=>y.t===t), n=x?x.l.length:0, v=vives(t).length; return coche(nomT(t),par&&copies.has(t)?"copié":n&&n<v?n+" sur "+v:(n||v)+((n||v)>1?" idées":" idée"),n>0,on=>{ t.choisi=on; if(on&&!t.idees.some(i=>i.prise)) (v?vives(t):t.idees).forEach(i=>i.prise=true); touche() }) })])); if(foc>=0) z.querySelectorAll("input")[foc]?.focus();
-  $("#mode").hidden=L.length<2; $("#mode").querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",(x.dataset.m==="par")===par)); $("#pas").hidden=!par; if(par){ $("#pas-nom").textContent=nomT(L[pas].t)+", "+(pas+1)+" sur "+L.length; $("#pas-av").disabled=pas===0; $("#pas-ap").disabled=pas===L.length-1 }
+  z.replaceChildren(...(th.length<2?[]:[coche("Tout","",L.length===0?false:th.every(t=>L.some(x=>x.t===t))?true:null,on=>{ th.forEach(t=>{ t.choisi=on; if(on&&!t.idees.some(i=>i.prise)) vives(t).forEach(i=>i.prise=true) }); touche() },"tout"),...th.map(t=>{ const x=L.find(y=>y.t===t), n=x?x.l.length:0, v=vives(t).length; return coche(nomT(t),par&&copies.has(t)?"Copié":n&&n<v?f("{0} sur {1}",n,v):nbI(n||v),n>0,on=>{ t.choisi=on; if(on&&!t.idees.some(i=>i.prise)) (v?vives(t):t.idees).forEach(i=>i.prise=true); touche() }) })])); if(foc>=0) z.querySelectorAll("input")[foc]?.focus();
+  $("#mode").hidden=L.length<2; $("#mode").querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",(x.dataset.m==="par")===par)); $("#pas").hidden=!par; if(par){ $("#pas-nom").textContent="\u2068"+nomT(L[pas].t)+"\u2069, "+f("{0} sur {1}",pas+1,L.length); $("#pas-av").disabled=pas===0; $("#pas-ap").disabled=pas===L.length-1 }
   const n=par?L[pas].l.length:L.reduce((a,x)=>a+x.l.length,0), s=$("#sortie"); if(!fige){ const h=s.scrollTop; s.value=p?prompt(p,par?[L[pas]]:L):""; s.scrollTop=glisse?0:h; if(glisse){ s.classList.remove("glisse"); void s.offsetWidth; s.classList.add("glisse") } }
   s.placeholder=P.length?"Coche un thème ou clique une idée pour la mettre dans le prompt.":"Le prompt s’écrit ici une fois les idées triées."; b.replaceChildren(); r.textContent="Repartir des idées"; r.hidden=!fige;
-  if(fige) b.textContent="Modifié à la main"; else if(n) b.append(un("mark","",n===1?"1 idée surlignée":n+" idées surlignées")); const k=$("#b-copier"); k.disabled=!s.value.trim(); if(!k.classList.contains("fait")) k.textContent=par?"Copier « "+nomT(L[pas].t)+" »":"Copier le prompt";
+  if(fige) b.textContent="Modifié à la main"; else if(n) b.append(un("mark","",nbI(n))); const k=$("#b-copier"); k.disabled=!s.value.trim(); if(!k.classList.contains("fait")) k.textContent=par?f("Copier « {0} »",nomT(L[pas].t)):"Copier le prompt";
 }
 $("#mode").onclick=e=>{ const m=e.target.dataset?.m; if(!m||m===mode) return; mode=m; pas=0; copies.clear(); fige=false; majPrompt(false,true) };
 const avancer=d=>{ pas+=d; fige=false; majPrompt(false,true) }; $("#pas-av").onclick=()=>avancer(-1); $("#pas-ap").onclick=()=>avancer(1);
 $("#sortie").addEventListener("input",()=>{fige=true;majPrompt()}); $("#b-base").onclick=()=>majPrompt(true);
 async function copier(t){ try{ await navigator.clipboard.writeText(t) }catch{ const a=un("textarea"); a.value=t; document.body.append(a); a.select(); document.execCommand("copy"); a.remove() } }
 let tc; $("#b-copier").onclick=async()=>{ const b=$("#b-copier"), p=idees()[choisi], L=p?lot(p):[], par=mode==="par"&&L.length>1; await copier($("#sortie").value); let suite=-1;
-  if(par){ copies.add(L[pas].t); suite=[...L.keys()].map(k=>(pas+k)%L.length).find(k=>!copies.has(L[k].t))??-1 } b.classList.add("fait"); b.textContent=!par?"Prompt copié, colle-le dans Claude Code":suite<0?"Copié, c’était le dernier":"Copié. Ensuite : "+nomT(L[suite].t); majPrompt(); clearTimeout(tc);
+  if(par){ copies.add(L[pas].t); suite=[...L.keys()].map(k=>(pas+k)%L.length).find(k=>!copies.has(L[k].t))??-1 } b.classList.add("fait"); b.textContent=!par?"Prompt copié, colle-le dans Claude Code":suite<0?"Copié, c’était le dernier":f("Copié. Ensuite : {0}",nomT(L[suite].t)); majPrompt(); clearTimeout(tc);
   tc=setTimeout(()=>{ b.classList.remove("fait"); if(suite>=0&&!fige){ pas=suite; majPrompt(false,true) } else majPrompt() },2000) };
 
 /* ---------- transcription ---------- */
 function domLigne(x,neuve){
   const d=un("div","ligne"+(x.garde?" garde":"")+(neuve?" neuve":"")); d.dataset.id=x.id; d.lang=x.langue; d.tabIndex=0; d.setAttribute("role","button"); d.setAttribute("aria-pressed",x.garde);
-  const m=un("span","mots",x.texte), o=un("div","outils"), c=un("button","","Corriger"), s=un("button","","Effacer"); o.append(un("time","",heure(x.t)),c,s); d.append(m,o);
+  const m=un("span","mots",x.texte); m.dir="auto"; const o=un("div","outils"), c=un("button","","Corriger"), s=un("button","","Effacer"); o.append(un("time","",heure(x.t)),c,s); d.append(m,o);
   const garde=()=>{ if(m.isContentEditable) return; x.garde=!x.garde; d.classList.toggle("garde",x.garde); d.setAttribute("aria-pressed",x.garde); api("ligne",{conv:conv.id,id:x.id,garde:x.garde}) };
   d.onclick=e=>{ if(o.contains(e.target)||String(getSelection())) return; garde() };
   d.onkeydown=e=>{ if(e.target===d&&(e.key==="Enter"||e.key===" ")){ e.preventDefault(); garde() } };
@@ -448,13 +464,13 @@ function dessiner(neuf){
 }
 function dessinerListe(){
   const u=$("#liste"); u.replaceChildren(); $("#aucune").hidden=E.conversations.length>0;
-  for(const c of E.conversations){ const li=un("li"), b=un("button"); b.append(un("b","",c.titre||jour(c.debut)),un("span","",c.id===E.active?(finition?"Je termine d’écrire":"En cours"):(c.titre?jour(c.debut)+", ":"")+(c.nb<2?c.nb+" phrase":c.nb+" phrases"))); if(conv&&conv.id===c.id) b.setAttribute("aria-current","true"); b.onclick=()=>ouvrir(c.id); li.append(b); u.append(li) }
+  for(const c of E.conversations){ const li=un("li"), b=un("button"); b.append(auto(un("b","",c.titre||jour(c.debut))),un("span","",c.id===E.active?(finition?"Je termine d’écrire…":"En cours"):(c.titre?jour(c.debut)+", ":"")+(c.nb===1?"1 phrase":f("{0} phrases",c.nb)))); if(conv&&conv.id===c.id) b.setAttribute("aria-current","true"); b.onclick=()=>ouvrir(c.id); li.append(b); u.append(li) }
 }
 async function ouvrir(id){ conv=await api("conversation?id="+encodeURIComponent(id)); ranger(conv.tri); fige=false; choisi=0; pas=0; copies.clear(); onglet=id===E.active&&!conv.tri&&tri.id!==id?"texte":"idees"; vue(); dessiner(); $("#idees").scrollTop=0; if(id===E.active) $("#texte").scrollTop=1e9; else $("#texte").scrollTop=0; majPrompt() }
 
 /* ---------- vues ---------- */
 function vue(){
-  const m=E.modele, vide=!conv; $("#appli").classList.toggle("ecoute",ecoute()); $("#appli").classList.toggle("seul",E.sources.amis==="seul"); document.title=ecoute()?"● Parlote écoute":"Parlote";
+  const m=E.modele, vide=!conv; $("#appli").classList.toggle("ecoute",ecoute()); $("#appli").classList.toggle("seul",E.sources.amis==="seul"); document.title=ecoute()?"● "+"Parlote écoute":"Parlote";
   $("#accueil").hidden=!vide; $("#onglets").hidden=vide; montrer(onglet); $("#titre").hidden=vide; $("#b-suppr").hidden=vide||conv.id===E.active; $("#tete").hidden=vide&&!ecoute();
   if(conv){ if(document.activeElement!==$("#titre")) $("#titre").value=conv.titre; $("#titre").placeholder=jour(conv.debut) }
   const b=$("#b-ecoute"); b.classList.toggle("stop",ecoute()); b.disabled=finition||!m.present; if(finition) b.textContent="Je termine d’écrire…"; else if(!ecoute()) b.textContent="Commencer à noter"; else tic();
@@ -462,14 +478,14 @@ function vue(){
 }
 function accueil(){
   const a=$("#accueil"), m=E.modele, mo=x=>Math.round(x/1e6); 
-  const v="pret"+(ecoute()?1:"")+(finition?2:""); if(m.present){ if(a.dataset.v===v) return; a.dataset.v=v; a.replaceChildren(un("h1","","Lancez des idées, repars avec un prompt.")); const t=un("p"); t.append("Parlote écoute votre appel Discord, range les idées par thème et en fait des prompts pour Claude Code. En plein jeu, ",un("kbd","","Ctrl Alt G")," signale que la dernière minute est importante."); const b=un("button","gros","Commencer à noter"); b.onclick=demander; const g=un("div","rang"); g.style.marginTop=0; if(ecoute()||finition) g.append(bouton("Revenir à la conversation en cours",()=>ouvrir(E.active))); else g.append(b,bouton("Je suis seul",()=>demarrer(true),"lien")); a.append(t,g); return }
-  if(m.en_cours&&a.dataset.v==="dl"){ a.querySelector("i").style.width=100*m.recu/m.total+"%"; a.querySelector(".ou").textContent=`${mo(m.recu)} Mo sur ${mo(m.total)}`; return }
+  const v="pret"+(ecoute()?1:"")+(finition?2:""); if(m.present){ if(a.dataset.v===v) return; a.dataset.v=v; a.replaceChildren(un("h1","","Lancez des idées, repars avec un prompt.")); const t=un("p"); const [k1,k2]="En plein jeu, {0} signale que la dernière minute est importante.".split("{0}"); t.append("Parlote écoute votre appel Discord, range les idées par thème et en fait des prompts pour Claude Code."," ",k1,un("kbd","","Ctrl Alt G"),k2); const b=un("button","gros","Commencer à noter"); b.onclick=demander; const g=un("div","rang"); g.style.marginTop=0; if(ecoute()||finition) g.append(bouton("Revenir à la conversation en cours",()=>ouvrir(E.active))); else g.append(b,bouton("Je suis seul",()=>demarrer(true),"lien")); a.append(t,g); return }
+  if(m.en_cours&&a.dataset.v==="dl"){ a.querySelector("i").style.width=100*m.recu/m.total+"%"; a.querySelector(".ou").textContent=f("{0} Mo sur {1} Mo",mo(m.recu),mo(m.total)); return }
   a.dataset.v=m.en_cours?"dl":"sans"; a.replaceChildren(un("h1","","Une dernière chose à installer"));
   a.append(un("p","","Pour écrire vos paroles sans envoyer le son sur Internet, Parlote a besoin d’un modèle de reconnaissance vocale : Whisper, d’OpenAI, téléchargé une seule fois depuis Hugging Face."));
   if(m.en_cours){ const r=un("div","barre"); r.append(un("i")); const o=un("p","ou"); o.style.fontVariantNumeric="tabular-nums"; const s=un("button","lien","Mettre en pause"); s.onclick=()=>api("modele",{arreter:true}); a.append(r,o,s); accueil(); return }
-  if(m.erreur) a.append(un("p","faute",m.erreur)); const b=un("button","gros",m.erreur?"Relancer le téléchargement":`Télécharger (${mo(m.total)} Mo)`); b.onclick=async()=>{ E.modele=await api("modele",{}); vue() }; a.append(b);
+  if(m.erreur) a.append(un("p","faute",m.erreur)); const b=un("button","gros",m.erreur?"Relancer le téléchargement":f("Télécharger ({0} Mo)",mo(m.total))); b.onclick=async()=>{ E.modele=await api("modele",{}); vue() }; a.append(b);
 }
-const liste=l=>l.length>1?l.slice(0,-1).join(", ")+" et "+l[l.length-1]:l[0]||"";
+const liste=l=>new Intl.ListFormat(LOC,{type:"conjunction"}).format(l);
 function avis(){
   const z=$("#avis"), t=[]; if(ecoute()){ const s=E.sources, k=E.moteur;
     if(s.amis==="attente_discord") t.push("Discord n’est pas ouvert. Lance-le, Parlote le trouvera tout seul.");
@@ -479,19 +495,19 @@ function avis(){
     if(k.etat==="erreur") t.push("La reconnaissance vocale n’a pas démarré. Arrête, puis recommence. Si ça continue, redémarre Parlote.");
     else if(k.cpu_force) t.push("La carte graphique ne répond pas : le texte arrivera avec du retard."); }
   const B=E.bot; if(ecoute()&&E.sources.amis==="bot"){ const att=B.gens.filter(g=>!g.accord).map(g=>g.nom), l=liste(att);
-    if(B.etat==="connexion") t.push(B.salon?"Le bot rejoint le salon «\u00a0"+B.salon+"\u00a0»…":"Le bot se connecte à Discord…");
-    if(B.etat==="attente") t.push(B.faute==="salon"?"Le bot n’a pas pu entrer dans le salon. Donne-lui le droit de s’y connecter, puis sors du salon et reviens.":B.mode==="perso"?"Entre dans un salon vocal de ton serveur : le bot t’y rejoindra tout seul.":["Entre dans un salon vocal : le bot t’y rejoindra tout seul. S’il ne vient pas, il n’est pas encore sur ce serveur. ",bouton("Ajouter le bot",()=>api("bot",{ouvrir:"inviter"}),"lien")]);
-    if(B.etat==="pris") t.push("Le bot écoute déjà sur ce serveur, pour "+B.par+". Il te rejoindra quand "+B.par+" aura fini.");
-    if(B.etat==="sans_serveur") t.push("Le bot n’est sur aucun serveur. Ajoute-le depuis Réglages, « Mon bot ».");
+    if(B.etat==="connexion") t.push(B.salon?f("Le bot rejoint le salon « {0} »…",B.salon):"Le bot se connecte à Discord…");
+    if(B.etat==="attente") t.push(B.faute==="salon"?"Le bot n’a pas pu entrer dans le salon. Donne-lui le droit de s’y connecter, puis sors du salon et reviens.":B.mode==="perso"?"Entre dans un salon vocal : le bot t’y rejoindra tout seul.":["Entre dans un salon vocal : le bot t’y rejoindra tout seul."," ","S’il ne vient pas, il n’est pas encore sur ce serveur."," ",bouton("Ajouter le bot",()=>api("bot",{ouvrir:"inviter"}),"lien")]);
+    if(B.etat==="pris") t.push(f("Le bot écoute déjà sur ce serveur, pour {0}. Il te rejoindra ensuite.",B.par));
+    if(B.etat==="sans_serveur") t.push("Le bot n’est sur aucun serveur. Ajoute-le depuis les réglages.");
     if(B.etat==="sorti") t.push("Quelqu’un a sorti le bot du salon. Pour qu’il revienne, sors du salon et reviens.");
     if(B.etat==="coupure") t.push("La liaison avec Discord est coupée. Le bot réessaie tout seul.");
-    if(B.etat==="erreur") t.push({cle:"Discord refuse la clé du bot. Remets-la depuis Réglages, « Mon bot ».",connexion:"Ton compte Discord n’est plus connecté à Parlote. Arrête, puis reconnecte-le depuis Réglages, « Installer le bot ».",ailleurs:"Parlote prend déjà des notes sur un autre PC avec ton compte Discord.",plein:"Trop de personnes utilisent le bot en ce moment. Réessaie un peu plus tard.",cle_gardien:"Le bot de Parlote est en panne. Préviens son propriétaire, ou choisis « Discord seulement » dans les réglages.",gardien:"Le bot de Parlote est injoignable. Réessaie plus tard, ou choisis « Discord seulement » dans les réglages."}[B.faute]||"Le bot s’est arrêté. Arrête, puis recommence à noter.");
+    if(B.etat==="erreur"){ const panne="Le bot de Parlote ne répond pas. Réessaie plus tard, ou choisis « Discord seulement » dans les réglages."; t.push({cle:"Discord refuse la clé du bot. Remets-la depuis les réglages.",connexion:"Ton compte Discord n’est plus connecté à Parlote. Arrête, puis reconnecte-le depuis les réglages.",ailleurs:"Parlote prend déjà des notes sur un autre PC avec ton compte Discord.",plein:"Trop de personnes utilisent le bot en ce moment. Réessaie un peu plus tard.",cle_gardien:panne,gardien:panne}[B.faute]||"Le bot s’est arrêté. Arrête, puis recommence à noter.") }
     if(B.etat==="ecoute"&&B.faute==="message") t.push("Le bot n’a pas le droit d’écrire dans la discussion du salon : tes amis ne peuvent pas donner leur accord. Donne-lui ce droit dans Discord.");
-    else if(B.etat==="ecoute"&&att.length) t.push(l+(att.length>1?" n’ont pas encore cliqué":" n’a pas encore cliqué")+" sur « J’accepte » dans la discussion du salon «\u00a0"+B.salon+"\u00a0». "+(att.length>1?"Leurs voix ne sont pas notées.":"Sa voix n’est pas notée.")) }
+    else if(B.etat==="ecoute"&&att.length) t.push(f(att.length>1?"{0} n’ont pas encore cliqué sur « J’accepte » dans la discussion du salon « {1} ». Leurs voix ne sont pas notées.":"{0} n’a pas encore cliqué sur « J’accepte » dans la discussion du salon « {1} ». Sa voix n’est pas notée.",l,B.salon)) }
   z.replaceChildren(...t.map(x=>{ if(typeof x==="string") return un("p","avis",x); const p=un("p","avis"); p.append(...x); return p }));
 }
 function enCours(){ const e=$("#encours"); if(!conv||conv.id!==E.active){ e.textContent=""; return } const k=E.moteur.etat;
-  e.textContent=finition?"Je termine d’écrire les dernières phrases…":k==="charge"?"La reconnaissance se prépare, vous pouvez déjà parler.":niv.mp&&niv.ap?(niv.p&&niv.p.length?liste([nom(),...niv.p])+" parlent…":"Vous parlez en même temps…"):niv.mp?nom()+(nom()===MOI?" : je t’écoute…":" parle…"):niv.ap?(niv.p&&niv.p.length?liste(niv.p)+(niv.p.length>1?" parlent…":" parle…"):"Un ami parle…"):conv.lignes.length?"":"Parle, le texte arrive à la fin de chaque phrase." }
+  const dit=l=>f(l.length>1?"{0} parlent…":"{0} parle…",liste(l)), p=niv.p||[]; e.textContent=finition?"Je termine d’écrire…":k==="charge"?"La reconnaissance se prépare, vous pouvez déjà parler.":niv.mp&&niv.ap?(p.length?dit([nom(),...p]):"Vous parlez en même temps…"):niv.mp?(nom()===MOI?"Je t’écoute…":dit([nom()])):niv.ap?(p.length?dit(p):"Un ami parle…"):conv.lignes.length?"":"Parle, le texte arrive à la fin de chaque phrase." }
 function tic(){ if(!ecoute()||!E.debut) return; const s=Math.max(0,Math.floor((Date.now()-E.debut)/1000)), h=Math.floor(s/3600), f=x=>String(x).padStart(2,"0"); const b=$("#b-ecoute"); b.replaceChildren("Arrêter",un("time","",(h?h+":":"")+f(Math.floor(s/60)%60)+":"+f(s%60))) }
 setInterval(tic,1000);
 
@@ -501,10 +517,10 @@ const RB=[]; function ruban(){ const c=$("#ruban"), w=c.clientWidth, h=c.clientH
   for(let i=0;i<Math.min(n,RB.length);i++){ const q=RB[RB.length-1-i], x=w-(i+1)*pas; for(const [v,on,k,d] of [[q.m,q.mp,"--moi",-1],[q.a,q.ap,"--amis",1]]){ const l=on?3+v*(y-6):v>.05?2:0; if(!l) continue; g.globalAlpha=on?1:.35; g.fillStyle=s.getPropertyValue(k); g.beginPath(); g.roundRect(x,d<0?y-2-l:y+2,3,l,1.5); g.fill() } } g.globalAlpha=1 }
 
 /* ---------- écoute ---------- */
-const MSG={fr:"J’ai une appli qui écrit ce qu’on dit pour trier nos idées. Le son reste sur mon PC et n’est pas gardé, mais le texte est envoyé à Claude, une IA. Vous êtes d’accord ?",en:"I have an app that writes down what we say to sort our ideas. The audio stays on my PC and isn’t kept, but the text is sent to Claude, an AI. Are you all OK with that?"}; let ml=UI;
-const majMsg=()=>{ $("#msg").textContent=MSG[ml]; $("#msg").lang=ml; $("#b-msg-l").textContent=ml==="fr"?"En anglais":"En français"; $("#b-msg").textContent="Copier le message" };
+const MSG={en:"I have an app that writes down what we say to sort our ideas. The audio stays on my PC and isn\u2019t kept, but the text is sent to Claude, an AI. Are you all OK with that?",fr:"J\u2019ai une appli qui écrit ce qu\u2019on dit pour trier nos idées. Le son reste sur mon PC et n\u2019est pas gardé, mais le texte est envoyé à Claude, une IA. Vous êtes d\u2019accord ?"}; MSG[UI]="J’ai une appli qui écrit ce qu’on dit pour trier nos idées. Le son reste sur mon PC et n’est pas gardé, mais le texte est envoyé à Claude, une IA. Vous êtes d’accord ?"; const autreL=UI==="en"?"fr":"en"; let ml=UI;
+const majMsg=()=>{ $("#msg").textContent=MSG[ml]; $("#msg").lang=ml; $("#b-msg-l").textContent=nomL(ml===UI?autreL:UI); $("#b-msg").textContent="Copier le message" };
 function demander(){ if(E.reglages.source==="bot"){ if(E.bot.la) return demarrer(false); return ouvrirBot() } majMsg(); $("#d-accord").showModal() } // avec le bot, chacun donne son accord dans Discord
-$("#b-msg-l").onclick=()=>{ ml=ml==="fr"?"en":"fr"; majMsg() }; $("#b-msg").onclick=async()=>{ await copier(MSG[ml]); $("#b-msg").textContent="Message copié" };
+$("#b-msg-l").onclick=()=>{ ml=ml===UI?autreL:UI; majMsg() }; $("#b-msg").onclick=async()=>{ await copier(MSG[ml]); $("#b-msg").textContent="Message copié" };
 const demarrer=async seul=>{ $("#d-accord").close(); RB.length=0; await api("demarrer",{seul}) }; $("#b-accord").onclick=()=>demarrer(false); $("#b-seul").onclick=()=>demarrer(true);
 $("#b-ecoute").onclick=()=>{ if(ecoute()){ api("arreter",{}) } else demander() };
 $("#b-accueil").onclick=()=>{ if(!conv||!E) return; $("#titre").blur(); conv=null; fige=false; choisi=0; pas=0; copies.clear(); vue(); majPrompt() };
@@ -517,12 +533,17 @@ document.querySelectorAll("dialog").forEach(d=>d.addEventListener("click",e=>{ i
 /* ---------- réglages ---------- */
 let tr,at={}; function regle(o,ms){ Object.assign(E.reglages,o); Object.assign(at,o); clearTimeout(tr); tr=setTimeout(()=>{ const b=at; at={}; api("reglages",b) },ms||0) }
 $("#b-reglages").onclick=async()=>{ E.micros=(await api("etat")).micros; remplir(); $("#d-reg").showModal() };
-function remplir(){ const r=E.reglages, s=$("#r-micro"); s.replaceChildren(new Option("Celui de Windows par défaut","")); for(const m of E.micros) s.add(new Option(m.nom,m.id)); s.value=r.micro; if(s.selectedIndex<0) s.value=""; $("#r-source").value=r.source; $("#r-langue").value=r.langue; $("#r-voc").value=r.vocabulaire; $("#r-nom").value=nom(); $("#r-ui").value=UI; $("#r-lp").value=r.langue_prompt; $("#r-tri").value=r.tri==="site"?"site":"auto"; majBot() }
+function remplir(){ const r=E.reglages, s=$("#r-micro"); s.replaceChildren(new Option("Celui de Windows par défaut","")); for(const m of E.micros) s.add(new Option(m.nom,m.id)); s.value=r.micro; if(s.selectedIndex<0) s.value=""; $("#r-source").value=r.source; puces(); $("#r-voc").value=r.vocabulaire; $("#r-nom").value=nom(); $("#r-lp").replaceChildren(...[...new Set([UI,"en","fr",r.langue_prompt])].map(c=>new Option(nomL(c),c))); $("#r-lp").value=r.langue_prompt; if(!$("#r-ui").length) $("#r-ui").append(...LANGUES.map(c=>[nomL(c,c),c]).sort((a,b)=>a[0].localeCompare(b[0])).map(a=>new Option(...a))); $("#r-ui").value=UI; $("#r-tri").value=r.tri==="site"?"site":"auto"; majBot() }
+
+/* les langues parlées : Parlote hésite seulement entre celles-là */
+function puces(){ const L=E.reglages.langues==="*"?["*"]:E.reglages.langues.split(",").filter(Boolean), dite=c=>c==="*"?"Toutes les langues":nomL(c), z=$("#r-langues");
+  z.replaceChildren(...L.map(c=>{ const b=un("button","puce",dite(c)); b.type="button"; b.disabled=L.length===1; if(L.length>1){ b.append(un("i","","×")); b.title="Supprimer" } b.onclick=()=>{ regle({langues:L.filter(x=>x!==c).join(",")}); puces(); (z.querySelector("button:not(:disabled)")||$("#r-plus")).focus() }; return b }));
+  const s=$("#r-plus"); s.replaceChildren(new Option("Ajouter une langue",""),...(L[0]==="*"?[]:[new Option("Toutes les langues","*")]),...E.langues_voix.filter(c=>!L.includes(c)).map(c=>[nomL(c),c]).sort((a,b)=>a[0].localeCompare(b[0],UI)).map(a=>new Option(...a))); s.value="" }
 
 /* ---------- bot Discord ---------- */
 let botFaute="", botCherche=false, botInvite=false, botAttend=false, botPerso=false;
-const majBot=()=>{ const B=E.bot; $("#l-bot").hidden=E.reglages.source!=="bot"; $("#b-bot").textContent=!B.la?"Installer le bot":B.mode==="perso"?"Mon bot : "+B.nom:"Compte Discord : "+B.compte };
-const FAUTES={forme:"Ce n’est pas une clé de bot. Copie celle qui apparaît après « Reset Token ».",cle:"Discord refuse cette clé. Refais « Reset Token », puis copie la nouvelle.",reseau:"Pas de réponse. Vérifie ta connexion Internet, puis réessaie.",windows:"Windows n’a pas pu protéger la clé. Redémarre le PC, puis réessaie.",lancement:"Le bot n’a pas pu démarrer. Ton antivirus l’a peut-être bloqué.",pas_ouvert:"Le bot de Parlote n’est pas encore ouvert à tous. En attendant, tu peux utiliser ton propre bot."};
+const majBot=()=>{ const B=E.bot; $("#l-bot").hidden=E.reglages.source!=="bot"; $("#b-bot").textContent=!B.la?"Installer le bot":B.mode==="perso"?f("Mon bot : {0}",B.nom):f("Compte Discord : {0}",B.compte) };
+const FAUTES={forme:"Ce n’est pas une clé de bot. Copie celle qui apparaît après « Reset Token ».",cle:"Discord refuse cette clé. Refais « Reset Token », puis copie la nouvelle. Tu peux aussi utiliser le bot de Parlote.",reseau:"Pas de réponse. Vérifie ta connexion Internet, puis réessaie.",windows:"Windows n’a pas pu protéger la clé. Redémarre le PC, puis réessaie.",lancement:"Le bot n’a pas pu démarrer. Ton antivirus l’a peut-être bloqué.",pas_ouvert:"Le bot de Parlote n’est pas encore ouvert à tous. En attendant, tu peux utiliser ton propre bot."};
 function ouvrirBot(){ botFaute=""; botInvite=botAttend=false; botPerso=E.bot.mode==="perso"; $("#d-reg").close(); $("#d-accord").close(); dessinerBot(); $("#d-bot").showModal(); if(E.bot.la&&botPerso) actualiserBot() }
 async function actualiserBot(){ const x=await api("bot",{actualiser:true}); E.bot=x; botFaute=x.faute&&x.etat!=="ecoute"?x.faute:""; if($("#d-bot").open) dessinerBot(); majBot() }
 function dessinerBot(){
@@ -530,14 +551,14 @@ function dessinerBot(){
   const g=(...b)=>{ const d=un("div","rang"); d.append(...b); return d }, inviter=()=>{ botInvite=true; api("bot",{ouvrir:"inviter"}) }, faute=()=>botFaute?[un("p","faute",FAUTES[botFaute]||FAUTES.reseau)]:[];
   if(!botPerso){ // le bot commun : on connecte son compte, sans clé
     const co=bouton(botCherche?"J’ouvre Discord…":botAttend?"Recommencer":"Se connecter avec Discord",async()=>{ if(botCherche) return; botCherche=true; botFaute=""; dessinerBot(); let x; try{ x=await api("bot",{connexion:true}) }catch{ x={...E.bot,faute:"reseau"} } botCherche=false; botFaute=x.faute||""; botAttend=!botFaute; if(!E.bot.la) dessinerBot() },botAttend?"lien":undefined); co.disabled=botCherche;
-    o.replaceChildren(geste(1,la?"fini":"la","Connecte ton compte Discord",la?"Connecté : "+B.compte+".":botAttend?"Termine dans ton navigateur, puis reviens ici.":"Ton navigateur s’ouvre et Discord te demande ton accord. Parlote voit seulement ton nom, jamais ton mot de passe ni tes messages.",...(la?[]:[...faute(),g(co)])),
+    o.replaceChildren(geste(1,la?"fini":"la","Connecte ton compte Discord",la?f("Connecté : {0}",B.compte):botAttend?"Termine dans ton navigateur, puis reviens ici.":"Ton navigateur s’ouvre et Discord te demande ton accord. Parlote voit seulement ton nom, jamais ton mot de passe ni tes messages.",...(la?[]:[...faute(),g(co)])),
       geste(2,la?"la":"","Ajoute le bot à ton serveur","À faire une fois par serveur, par quelqu’un qui le gère. Choisis le serveur, puis clique sur « Autoriser ».",...(la?[g(bouton("Ajouter à un serveur",inviter,botInvite?"lien":undefined))]:[])));
     $("#b-bot-fin").textContent=la?"Terminer":"Fermer"; $("#b-bot-fin").className=la&&botInvite?"gros":"lien"; $("#b-bot-oubli").hidden=!la; $("#b-bot-oubli").textContent="Se déconnecter"; $("#b-bot-mode").hidden=la; $("#b-bot-mode").textContent="Utiliser mon propre bot"; return }
   const cle=un("input"); cle.type="password"; cle.placeholder="Clé du bot"; cle.autocomplete="off"; cle.setAttribute("aria-label","Clé du bot"); const ok=bouton(botCherche?"Je vérifie…":"Vérifier la clé",async()=>{ if(!cle.value.trim()||botCherche) return cle.focus(); const v=cle.value; botCherche=true; ok.textContent="Je vérifie…"; ok.disabled=true; let x; try{ x=await api("bot",{cle:v}) }catch{ x={...E.bot,faute:"reseau"} } botCherche=false; botFaute=x.faute||""; E.bot=x; if(!botFaute&&E.reglages.source!=="bot") regle({source:"bot"}); dessinerBot(); majBot() }); cle.onkeydown=e=>{ if(e.key==="Enter") ok.click() };
   o.replaceChildren(
-    geste(1,la?"fini":"la","Crée le bot",la?"Il s’appelle « "+B.nom+" ».":"Discord s’ouvre dans ton navigateur. Donne un nom au bot, puis clique sur « Create ».",...(la?[]:[g(bouton("Ouvrir le site de Discord",()=>api("bot",{ouvrir:"portail"})))])),
+    geste(1,la?"fini":"la","Crée le bot",la?B.nom:"Discord s’ouvre dans ton navigateur. Donne un nom au bot, puis clique sur « Create ».",...(la?[]:[g(bouton("Ouvrir le site de Discord",()=>api("bot",{ouvrir:"portail"})))])),
     geste(2,la?"fini":"la","Colle sa clé",la?"Elle est enregistrée sur ce PC, protégée par Windows.":"À gauche, clique sur « Bot », puis sur « Reset Token », et copie la clé. Ne la donne à personne : elle permet de contrôler le bot.",...(la?[]:[cle,...faute(),g(ok)])),
-    geste(3,la&&ici?"fini":la?"la":"","Ajoute-le à ton serveur",la&&ici?"Il est sur : "+B.serveurs.join(", ")+".":"Choisis le serveur où vous parlez, puis clique sur « Autoriser ».",...(la?[...faute(),g(bouton(ici?"Ajouter à un autre serveur":"Ajouter à mon serveur",inviter,ici?"lien":undefined),...(ici?[]:[bouton("C’est fait",actualiserBot,"lien")]))]:[])));
+    geste(3,la&&ici?"fini":la?"la":"","Ajoute le bot à ton serveur",la&&ici?f("Il est sur : {0}",B.serveurs.join(", ")):"À faire une fois par serveur, par quelqu’un qui le gère. Choisis le serveur, puis clique sur « Autoriser ».",...(la?[...faute(),g(bouton("Ajouter à un serveur",inviter,ici?"lien":undefined),...(ici?[]:[bouton("C’est fait",actualiserBot,"lien")]))]:[])));
   $("#b-bot-oubli").hidden=!la; $("#b-bot-oubli").textContent="Oublier ce bot"; $("#b-bot-mode").hidden=false; $("#b-bot-mode").textContent="Utiliser le bot de Parlote"; $("#b-bot-fin").textContent=la&&ici?"Terminer":"Fermer"; $("#b-bot-fin").className=la&&ici?"gros":"lien";
 }
 $("#b-bot-mode").onclick=()=>{ botPerso=!botPerso; botFaute=""; botAttend=false; dessinerBot() };
@@ -545,9 +566,9 @@ $("#b-bot").onclick=$("#b-msg-bot").onclick=ouvrirBot; $("#b-bot-fin").onclick=(
 $("#d-bot").addEventListener("close",()=>{ if(!E.bot.la&&E.reglages.source==="bot"){ regle({source:"discord"}); remplir() } });
 $("#b-bot-oubli").onclick=async()=>{ E.bot=await api("bot",{oublier:true}); E.reglages.source=E.bot.source; botFaute=""; botAttend=botInvite=false; dessinerBot(); remplir() };
 addEventListener("focus",()=>{ if(botInvite&&botPerso&&$("#d-bot").open&&!E.bot.serveurs.length) actualiserBot() });
-$("#r-micro").onchange=e=>regle({micro:e.target.value}); $("#r-source").onchange=e=>{ regle({source:e.target.value}); majBot(); if(e.target.value==="bot"&&!E.bot.la) ouvrirBot() }; $("#r-langue").onchange=e=>regle({langue:e.target.value}); $("#r-lp").onchange=e=>regle({langue_prompt:e.target.value}); $("#r-tri").onchange=e=>{ regle({tri:e.target.value}); if(tri.etat&&tri.etat!=="en_cours"){ tri={etat:"",id:""}; dessinerIdees(); vueTri() } }; $("#r-voc").oninput=e=>regle({vocabulaire:e.target.value},500);
-let recharge=false; $("#r-ui").onchange=async e=>{ const v=e.target.value; clearTimeout(tr); const b={...at,interface:v}; at={}; await api("reglages",b); recharge=true; location.reload() };
-$("#r-nom").oninput=e=>{ regle({mon_nom:e.target.value.trim()||"Moi"},500); vue(); dessiner() }; $("#b-dossier").onclick=()=>api("dossier",{});
+$("#r-micro").onchange=e=>regle({micro:e.target.value}); $("#r-source").onchange=e=>{ regle({source:e.target.value}); majBot(); if(e.target.value==="bot"&&!E.bot.la) ouvrirBot() }; $("#r-plus").onchange=e=>{ const v=e.target.value; if(!v) return; const l=E.reglages.langues; regle({langues:v==="*"||l==="*"?v:l+","+v}); puces() }; $("#r-lp").onchange=e=>regle({langue_prompt:e.target.value}); $("#r-tri").onchange=e=>{ regle({tri:e.target.value}); if(tri.etat&&tri.etat!=="en_cours"){ tri={etat:"",id:""}; dessinerIdees(); vueTri() } }; $("#r-voc").oninput=e=>regle({vocabulaire:e.target.value},500);
+let recharge=false; $("#r-ui").onchange=async e=>{ const v=e.target.value; clearTimeout(tr); const b={...at,interface:v}; if((b.langue_prompt??E.reglages.langue_prompt)===UI) b.langue_prompt=v; at={}; await api("reglages",b); recharge=true; location.reload() };
+$("#r-nom").oninput=e=>{ regle({mon_nom:e.target.value.trim()===MOI?"":e.target.value.trim()},500); vue(); dessiner() }; $("#b-dossier").onclick=()=>api("dossier",{});
 
 /* ---------- direct ---------- */
 const resume=c=>({id:c.id,titre:c.titre,debut:c.debut,fin:c.fin,nb:c.lignes?c.lignes.length:c.nb});

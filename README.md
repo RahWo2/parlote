@@ -24,7 +24,7 @@ Parlote is a Windows app that takes notes of your Discord calls, groups the idea
 >
 > **With a free Claude account**, sorting takes two copy-pastes with claude.ai, for about one hour of conversation.
 
-Your friends don't have to install anything. Parlote is in English or in French, depending on your PC, and understands both languages.
+Your friends don't have to install anything. Parlote speaks [37 languages](#languages) and understands about 100 when you talk.
 
 ## Guide
 
@@ -141,12 +141,22 @@ In both cases, it's up to you to ask your friends for their consent. Parlote giv
 |---|---|
 | My microphone | The microphone to listen to, if it isn't the Windows default |
 | My friends' voices | Discord bot, Discord only, or all the sound on the PC |
-| We speak | French, English, or both |
+| We speak | The languages of your calls, among about 100. Keep only the ones you speak: Parlote makes fewer mistakes |
 | Words to get right | The names of your projects, tools or games, separated by commas |
 | Sorting the ideas | Automatic with a subscription, or with a free account |
-| Prompt language | French or English |
-| Parlote's language | French or English |
+| Prompt language | Parlote's language, English or French |
+| Parlote's language | 37 languages. By default, the language of your PC |
 | My name in the notes | What appears next to your sentences |
+
+## Languages
+
+<p><img src="docs/guide/languages.png" width="760" alt="Parlote in Spanish, German, Portuguese, Japanese, Russian and Arabic"></p>
+
+**The app and the bot's messages** follow the language of your PC, and you can change it in the settings: English, Arabic, Bulgarian, Chinese (simplified and traditional), Croatian, Czech, Danish, Dutch, Estonian, Finnish, French, German, Greek, Hebrew, Hindi, Hungarian, Indonesian, Italian, Japanese, Korean, Latvian, Lithuanian, Norwegian, Polish, Portuguese (Brazil), Romanian, Russian, Serbian, Slovak, Slovenian, Spanish, Swedish, Thai, Turkish, Ukrainian and Vietnamese. On a PC in another language, Parlote is usually in English.
+
+**When you talk**, Parlote understands the 100 languages of the Whisper model. It starts with the language of your PC and English. Add or remove languages in the settings. The most widely spoken languages are recognized best.
+
+The translations were made with AI. If a sentence sounds wrong in your language, correct it in [`langues/`](langues) or [open an issue](https://github.com/RahWo2/parlote/issues).
 
 ## Something isn't working?
 

@@ -20,10 +20,10 @@ pub async fn principal(debut: Value, ordres: mpsc::UnboundedReceiver<Value>) -> 
     }
     let jeton = debut["jeton"].as_str().unwrap_or("").to_string();
     if debut["oublier"] == true { let _ = client().post(format!("{base}/oublier")).bearer_auth(&jeton).send().await; dire(json!({"type":"fini"})); return 0 }
-    ecouter(base, jeton, debut["accords"].clone(), ordres).await
+    ecouter(base, jeton, debut["accords"].clone(), debut["langue"].as_str().unwrap_or("fr").to_string(), ordres).await
 }
 
-async fn ecouter(base: String, jeton: String, accords: Value, mut ordres: mpsc::UnboundedReceiver<Value>) -> i32 {
+async fn ecouter(base: String, jeton: String, accords: Value, langue: String, mut ordres: mpsc::UnboundedReceiver<Value>) -> i32 {
     let p: Partage = Arc::new(Mutex::new(Etat::default()));
     { let mut e = p.lock().unwrap(); for i in accords.as_array().into_iter().flatten() { if let Some(i) = i.as_str().and_then(|i| i.parse().ok()) { e.accords.insert(i, true); } } }
     let mut conduite = Driver::new(Config::default().decode_mode(DecodeMode::Decrypt));
@@ -35,7 +35,7 @@ async fn ecouter(base: String, jeton: String, accords: Value, mut ordres: mpsc::
         let ws = match r { Ok(Ok((ws, _))) => Some(ws), Ok(Err(Ws::Http(r))) if r.status().as_u16() == 401 => { conduite.leave(); return faute("connexion", "le gardien ne reconnaît plus ce compte") } Ok(Err(Ws::Http(r))) if r.status().as_u16() == 500 => { conduite.leave(); return faute("cle_gardien", "clé absente") } Ok(Err(e)) => { eprintln!("gardien : {e}"); None } Err(_) => None };
         if let Some(ws) = ws {
             let (mut tx, mut rx) = ws.split(); let accords: Vec<String> = p.lock().unwrap().accords.iter().filter(|(_, o)| **o).map(|(i, _)| i.to_string()).collect();
-            let mut vu = Instant::now(); let mut ping = tokio::time::interval(Duration::from_secs(20)); let _ = tx.send(Msg::text(json!({"ordre":"commencer","accords":accords,"langue":if crate::EN.load(std::sync::atomic::Ordering::Relaxed) { "en" } else { "fr" }}).to_string())).await;
+            let mut vu = Instant::now(); let mut ping = tokio::time::interval(Duration::from_secs(20)); let _ = tx.send(Msg::text(json!({"ordre":"commencer","accords":accords,"langue":langue}).to_string())).await;
             loop { tokio::select! {
                 _ = ping.tick() => { if vu.elapsed() > Duration::from_secs(65) || tx.send(Msg::text("{}")).await.is_err() || tx.send(Msg::Ping(Vec::new().into())).await.is_err() { break } }
                 _ = relance().notified() => { refaire = Some(tokio::time::Instant::now() + Duration::from_secs(3)) } // si le bot vient d'être sorti par quelqu'un, le gardien nous le dira avant

@@ -67,17 +67,18 @@ impl Etat {
     fn noms(&self, f: impl Fn(u64) -> bool) -> String { self.gens.iter().filter(|(i, p)| !p.bot && f(**i)).map(|(_, p)| propre(&p.nom)).collect::<Vec<_>>().join(", ") }
     fn texte(&self) -> String {
         let oui = self.noms(|i| self.accord(i)); let non = self.noms(|i| !self.accord(i));
-        let mut t = tr("**Parlote prend des notes de cet appel pour {}.**\nTa voix devient du texte sur son PC. Le son n’est jamais enregistré. Le texte est ensuite trié par Claude, une IA.\nSeuls ceux qui cliquent sur « J’accepte » sont notés. Tu peux changer d’avis quand tu veux.\n\n", "**Parlote is taking notes of this call for {}.**\nYour voice becomes text on their PC. The audio is never recorded. The text is then sorted by Claude, an AI.\nOnly people who click “I agree” are written down. You can change your mind at any time.\n\n").replace("{}", &self.nom_moi);
-        if !oui.is_empty() { t += &format!("{}{oui}\n", tr("Notés : ", "Written down: ")) }
-        if !non.is_empty() { t += &format!("{}{non}\n", tr("Pas notés : ", "Not written down: ")) }
+        let mut t = format!("**{}**\n{}\n{}\n\n", tr(2).replace("{0}", &self.nom_moi), tr(3), tr(4));
+        if !oui.is_empty() { t += &tr(5).replace("{0}", &oui); t.push('\n') }
+        if !non.is_empty() { t += &tr(6).replace("{0}", &non); t.push('\n') }
         t
     }
     fn dire_gens(&self) { dire(json!({"type":"gens","liste":self.gens.iter().filter(|(_, p)| !p.bot).map(|(i, p)| json!({"id":i.to_string(),"nom":p.nom,"moi":*i==self.moi,"accord":self.accord(*i)})).collect::<Vec<_>>()})) }
 }
-static EN: std::sync::atomic::AtomicBool = std::sync::atomic::AtomicBool::new(false);
-/// Les messages dans Discord suivent la langue de Parlote chez la personne qui prend les notes.
-fn tr(f: &'static str, e: &'static str) -> &'static str { if EN.load(std::sync::atomic::Ordering::Relaxed) { e } else { f } }
-fn boutons() -> Vec<CreateActionRow> { vec![CreateActionRow::Buttons(vec![CreateButton::new("oui").label(tr("J’accepte", "I agree")).style(ButtonStyle::Success), CreateButton::new("non").label(tr("Ne pas me noter", "Leave me out")).style(ButtonStyle::Secondary)])] }
+/// Les messages dans Discord, écrits par Parlote dans la langue de la personne qui prend les notes :
+/// accepter, refuser, titre, ce qui se passe, l'accord, notés, pas notés, fini.
+static TEXTES: OnceLock<Vec<String>> = OnceLock::new();
+fn tr(i: usize) -> &'static str { TEXTES.get().and_then(|t| t.get(i)).map(|x| x.as_str()).unwrap_or(["I agree", "Leave me out", "Parlote is taking notes of this call for {0}.", "Your voice becomes text on their PC. The audio is never recorded. The text is then sorted by Claude, an AI.", "Only people who click “I agree” are written down. You can change your mind at any time.", "Written down: {0}", "Not written down: {0}", "Parlote has stopped taking notes."][i]) }
+fn boutons() -> Vec<CreateActionRow> { vec![CreateActionRow::Buttons(vec![CreateButton::new("oui").label(tr(0)).style(ButtonStyle::Success), CreateButton::new("non").label(tr(1)).style(ButtonStyle::Secondary)])] }
 
 // ---------- le salon vocal ----------
 struct Oreille(Partage);
@@ -116,7 +117,7 @@ async fn suivre(ctx: &Context, p: &Partage, forcer: bool) {
     if but != actuel || forcer {
         let sb = songbird::get(ctx).await.expect("songbird");
         if let Some((g, _)) = actuel { if but.map(|b| b.0) != Some(g) { let _ = sb.remove(g).await; } }
-        if but != actuel { clore(ctx, p, tr("Parlote a arrêté de prendre des notes dans ce salon.", "Parlote has stopped taking notes in this channel.")).await }
+        if but != actuel { clore(ctx, p, tr(7)).await }
         { let mut e = p.lock().unwrap(); e.salon = None; e.qui.clear(); e.voix.clear(); if e.chasse.is_some() && e.chasse == but.map(|b| b.1) { return } e.chasse = None; e.salon = but } // sorti de ce salon par un modérateur : le bot n'insiste pas
         match but {
             None => if !arret { dire(json!({"type":"etat","etat":"attente"})) },
@@ -156,7 +157,7 @@ impl EventHandler for Bot {
     async fn guild_create(&self, ctx: Context, _: Guild, _: Option<bool>) { suivre(&ctx, &self.p, false).await; if self.p.lock().unwrap().salon.is_none() { dire(json!({"type":"etat","etat":"attente"})) } }
     async fn voice_state_update(&self, ctx: Context, vieux: Option<VoiceState>, v: VoiceState) {
         let (moi, bot, salon) = { let e = self.p.lock().unwrap(); (e.moi, e.bot, e.salon) }; let qui = v.user_id.get();
-        if qui == bot { if let (Some((g, c)), None) = (salon, v.channel_id) { if v.guild_id == Some(g) && vieux.and_then(|x| x.channel_id) == Some(c) && !self.p.lock().unwrap().arret { { let mut e = self.p.lock().unwrap(); e.chasse = Some(c); e.salon = None; e.gens.clear(); } clore(&ctx, &self.p, tr("Parlote a arrêté de prendre des notes dans ce salon.", "Parlote has stopped taking notes in this channel.")).await; if let Some(sb) = songbird::get(&ctx).await { let _ = sb.remove(g).await; } dire(json!({"type":"etat","etat":"sorti"})) } } return }
+        if qui == bot { if let (Some((g, c)), None) = (salon, v.channel_id) { if v.guild_id == Some(g) && vieux.and_then(|x| x.channel_id) == Some(c) && !self.p.lock().unwrap().arret { { let mut e = self.p.lock().unwrap(); e.chasse = Some(c); e.salon = None; e.gens.clear(); } clore(&ctx, &self.p, tr(7)).await; if let Some(sb) = songbird::get(&ctx).await { let _ = sb.remove(g).await; } dire(json!({"type":"etat","etat":"sorti"})) } } return }
         if qui == moi { suivre(&ctx, &self.p, false).await } else { let c = salon.map(|s| s.1); if c.is_some() && (v.channel_id == c || vieux.and_then(|x| x.channel_id) == c) { presents(&ctx, &self.p).await } }
     }
     async fn interaction_create(&self, ctx: Context, i: Interaction) {
@@ -171,13 +172,13 @@ fn erreur(e: &serenity::Error) -> Value {
     json!({"type":"erreur","code":if cle { "cle" } else { "reseau" },"texte":t})
 }
 async fn principal(debut: Value, mut ordres: mpsc::UnboundedReceiver<Value>) -> i32 {
-    EN.store(debut["langue"] == "en", std::sync::atomic::Ordering::Relaxed);
+    if let Some(t) = debut["textes"].as_array() { let _ = TEXTES.set(t.iter().filter_map(|x| x.as_str().map(String::from)).collect()); }
     if debut["annuaire"].is_string() || debut["gardien"].is_string() { return gardien::principal(debut, ordres).await }
     let cle = debut["cle"].as_str().unwrap_or("").trim().to_string(); let essai = std::env::var("PARLOTE_TEST_DISCORD").ok();
     let http = || { let h = HttpBuilder::new(&cle); match &essai { Some(u) => h.proxy(u.clone()).ratelimiter_disabled(true), None => h }.build() };
     let h = http(); let app = match h.get_current_application_info().await { Ok(a) => a, Err(e) => { dire(erreur(&e)); return 1 } };
     let moi = app.team.as_ref().map(|t| t.owner_user_id.get()).or(app.owner.as_ref().map(|o| o.id.get())).unwrap_or(0);
-    let nom_moi = app.owner.as_ref().filter(|_| app.team.is_none()).map(|o| o.global_name.clone().unwrap_or_else(|| o.name.clone())).unwrap_or_else(|| tr("son créateur", "its owner").into());
+    let nom_moi = app.owner.as_ref().filter(|_| app.team.is_none()).map(|o| o.global_name.clone().unwrap_or_else(|| o.name.clone())).unwrap_or_else(|| "?".into());
     let serveurs = match h.get_guilds(None, None).await { Ok(g) => g, Err(e) => { dire(erreur(&e)); return 1 } };
     dire(json!({"type":"moi","app":app.id.to_string(),"nom":app.name,"proprio":nom_moi,"serveurs":serveurs.iter().map(|g| g.name.clone()).collect::<Vec<_>>()}));
     if debut["verifier"] == true { return 0 }
@@ -191,7 +192,7 @@ async fn principal(debut: Value, mut ordres: mpsc::UnboundedReceiver<Value>) -> 
         tokio::select! {
             r = &mut tache => { if let Ok(Err(e)) = r { dire(erreur(&e)); return 1 } return 0 }
             o = ordres.recv() => match o { Some(o) if o["ordre"] != "quitter" => {}, _ => {
-                p.lock().unwrap().arret = true; let fin = async { if let Some(c) = ctx.get() { clore(c, &p, tr("Parlote a arrêté de prendre des notes.", "Parlote has stopped taking notes.")).await; suivre(c, &p, false).await } gerant.shutdown_all().await };
+                p.lock().unwrap().arret = true; let fin = async { if let Some(c) = ctx.get() { clore(c, &p, tr(7)).await; suivre(c, &p, false).await } gerant.shutdown_all().await };
                 let _ = tokio::time::timeout(Duration::from_secs(4), fin).await; dire(json!({"type":"fini"})); return 0
             } }
         }

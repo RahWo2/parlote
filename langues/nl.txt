@@ -1,0 +1,269 @@
+Terug naar het beginscherm
+Je gesprekken komen hier te staan.
+Instellingen
+Titel van het gesprek
+Verwijderen
+Notities starten
+Ik
+Vrienden
+Ideeën
+Gesprek
+Gesprekken
+Ideeën sorteren
+Prompt voor Claude Code
+Gooi ideeën op tafel, vertrek met een prompt.
+Parlote luistert mee met jullie Discord-gesprek, groepeert de ideeën per thema en maakt er prompts voor Claude Code van.
+Midden in een game markeert {0} de laatste minuut als belangrijk.
+Terug naar het lopende gesprek
+Ik ben alleen
+Nog één ding installeren
+Om op te schrijven wat jullie zeggen zonder het geluid over internet te sturen, heeft Parlote een spraakherkenningsmodel nodig: Whisper van OpenAI, eenmalig gedownload van Hugging Face.
+Downloaden ({0} MB)
+{0} MB van {1} MB
+Pauzeren
+Download opnieuw starten
+Vandaag om {0}
+Gisteren om {0}
+{0} om {1}
+Bezig
+1 zin
+{0} zinnen
+Parlote luistert
+
+Stoppen
+Laatste zinnen opschrijven…
+De spraakherkenning start op, jullie kunnen al praten.
+Praat maar, de tekst verschijnt aan het eind van elke zin.
+Jullie praten door elkaar…
+Ik luister naar je…
+{0} praat…
+{0} praten…
+Een vriend praat…
+Aanpassen
+Wissen
+Discord is niet open. Start het, Parlote vindt het vanzelf.
+Windows kan Discord niet apart nemen: Parlote luistert naar al het geluid van de pc. Zet muziek en video’s uit.
+Kan het geluid van de pc niet horen. Controleer of er een koptelefoon of luidsprekers zijn aangesloten.
+Je microfoon reageert niet. Controleer hem in de instellingen of sta hem toe in Windows: Privacy, dan Microfoon.
+De spraakherkenning is niet gestart. Stop en begin opnieuw. Blijft het zo, start Parlote dan opnieuw.
+De grafische kaart reageert niet: de tekst komt later.
+
+Weten je vrienden het?
+Veel landen, waaronder Frankrijk, verbieden het om iemands privéwoorden zonder toestemming vast te leggen. Vraag het eerst, bijvoorbeeld met dit bericht:
+Ik heb een app die opschrijft wat we zeggen om onze ideeën te sorteren. Het geluid blijft op mijn pc en wordt niet bewaard, maar de tekst gaat naar Claude, een AI. Vinden jullie dat goed?
+Bericht kopiëren
+Bericht gekopieerd
+Elke stem scheiden met een bot
+Ze vinden het goed, starten
+Annuleren
+Dit gesprek verwijderen?
+De tekst en het notitiebestand worden voorgoed gewist.
+
+Claude sorteert jullie ideeën
+Claude groepeert de ideeën per thema en laat de grappen weg. Dat duurt meestal minder dan een minuut.
+Hoe wil je de ideeën sorteren?
+Met een Claude-abonnement
+Alles gaat vanzelf, zonder kopiëren. Je moet Claude Code installeren: er opent een zwart venster, en als het klaar is kom je hier terug.
+Claude Code installeren
+Opnieuw proberen
+Met een gratis Claude-account
+Je kopieert het gesprek naar claude.ai en brengt het antwoord terug naar Parlote. Reken op maximaal een uur gesprek.
+Mijn gratis account gebruiken
+Koppel Claude Code aan je account
+Je hebt een Claude-abonnement nodig. Er opent een zwart venster dat je naar de inlogpagina brengt. Sluit het als je bent ingelogd en kom hier terug.
+Inloggen
+Ik heb een gratis account
+Het sorteren is niet gelukt
+Er wordt al iets anders gesorteerd. Wacht tot het klaar is.
+Claude Code antwoordde:
+Helemaal niets.
+Via claude.ai gaan
+Claude antwoordde in een onverwacht formaat.
+Parlote kon Claude Code niet bereiken.
+Sorteer met je Claude-account
+Een gratis account is genoeg. Daarna groepeert Parlote de ideeën per thema.
+Dit gesprek bevat meer dan een uur spraak. Met een gratis account kan Claude het weigeren of eerder stoppen.
+Ik heb een abonnement
+Kopieer het gesprek
+Parlote kopieert het met de instructies en opent claude.ai in je browser.
+Kopiëren en Claude openen
+Opnieuw kopiëren
+Plak het in Claude
+Druk op Ctrl + V in het berichtvak en verstuur. Wordt de tekst een bijlage, typ er dan ‘Sorteer dit’ bij.
+Breng het antwoord terug
+Als Claude klaar is, klik je op het kopieerpictogram onder het antwoord. Kom hier terug en plak het.
+Antwoord plakken
+De gekopieerde tekst is nog die van Parlote. Kopieer het antwoord van Claude met het kopieerpictogram eronder.
+Het eind van het antwoord ontbreekt. Wacht tot Claude klaar is en kopieer dan alles.
+De gekopieerde tekst is niet het antwoord van Claude. Kopieer het met het kopieerpictogram eronder en probeer opnieuw.
+
+De ideeën worden aan het eind gesorteerd
+Jullie hoeven niet bij één onderwerp te blijven: aan het eind zet Claude elk idee bij zijn thema. Je kunt ook nu al sorteren wat er gezegd is.
+Nu sorteren
+De ideeën zijn nog niet gesorteerd
+Geen idee om te bouwen in dit gesprek
+Alle tekst staat op het tabblad Gesprek. Markeer een zin om Claude te laten weten dat hij telt en sorteer opnieuw.
+Opnieuw sorteren
+Opnieuw sorteren met de rest
+Groeperen per thema
+Nieuwe functie
+Bug
+Interface
+Overig
+In de prompt zetten of eruit halen
+Te beslissen: {0}
+Nog niet beslist
+Fragment bekijken
+Ander thema
+Nieuw thema…
+1 idee
+{0} ideeën
+1 afgewezen idee
+{0} afgewezen ideeën
+Naam wijzigen
+Naam van het thema
+Dit thema kopiëren
+Gekopieerd
+Kopieert een prompt met alleen dit thema
+Naamloos project
+Naam van het project
+
+Thema’s voor de prompt
+Aantal prompts
+Eén prompt
+Eén per thema
+Vorig thema
+Volgend thema
+Tekst van de prompt
+Prompt kopiëren
+Alles
+{0} van {1}
+Vink een thema aan of klik op een idee om het in de prompt te zetten.
+De prompt verschijnt hier zodra de ideeën gesorteerd zijn.
+Opnieuw vanuit de ideeën
+Met de hand aangepast
+‘{0}’ kopiëren
+Prompt gekopieerd, plak hem in Claude Code
+Gekopieerd, dat was de laatste
+Gekopieerd. Hierna: {0}
+
+Mijn microfoon
+Standaard van Windows
+Stemmen van mijn vrienden
+Alleen Discord
+Al het geluid van de pc (Discord in de browser)
+Discord-bot (scheidt elke stem)
+Wij spreken
+Taal toevoegen
+Alle talen
+Met weinig talen maakt Parlote minder fouten.
+Woorden die moeten kloppen
+Namen van projecten, tools of games, gescheiden door komma’s.
+Ideeën sorteren
+Automatisch, met een Claude-abonnement
+Taal van de prompt
+Taal van Parlote
+Mijn naam in de notities
+Sluiten
+Notitiemap openen
+
+De Discord-bot
+Hij komt in je spraakkanaal en ontvangt ieders stem apart. In privégesprekken kan hij niet.
+Bot instellen
+Mijn bot: {0}
+Discord-account: {0}
+Koppel je Discord-account
+Je browser opent en Discord vraagt je toestemming. Parlote ziet alleen je naam, nooit je wachtwoord of je berichten.
+Inloggen met Discord
+Discord openen…
+Opnieuw beginnen
+Rond het af in je browser en kom hier terug.
+Verbonden: {0}
+Voeg de bot toe aan je server
+Eén keer per server, door iemand die hem beheert. Kies de server en klik op ‘Autoriseren’.
+Aan een server toevoegen
+Klaar
+Uitloggen
+Mijn eigen bot gebruiken
+De Parlote-bot gebruiken
+Deze bot vergeten
+Maak de bot
+Discord opent in je browser. Geef de bot een naam en klik op ‘Create’.
+De Discord-site openen
+Plak het token
+Klik links op ‘Bot’, dan op ‘Reset Token’, en kopieer het token. Geef het aan niemand: je kunt er de bot mee besturen.
+Token van de bot
+Token controleren
+Controleren…
+Het staat op deze pc, beschermd door Windows.
+Hij staat op: {0}
+Gedaan
+Dit is geen bottoken. Kopieer het token dat na ‘Reset Token’ verschijnt.
+Discord weigert dit token. Doe opnieuw ‘Reset Token’ en kopieer het nieuwe. Je kunt ook de Parlote-bot gebruiken.
+Geen antwoord. Controleer je internetverbinding en probeer opnieuw.
+Windows kon het token niet beschermen. Start de pc opnieuw op en probeer opnieuw.
+De bot kon niet starten. Misschien heeft je antivirus hem geblokkeerd.
+De Parlote-bot is nog niet voor iedereen open. Tot die tijd kun je je eigen bot gebruiken.
+
+De bot maakt verbinding met Discord…
+De bot komt in het kanaal ‘{0}’…
+De bot kon het kanaal niet in. Geef hem toestemming om te verbinden, verlaat het kanaal en kom terug.
+Ga in een spraakkanaal: de bot komt vanzelf.
+Komt hij niet, dan staat hij nog niet op die server.
+Bot toevoegen
+De bot luistert op deze server al voor {0}. Daarna komt hij naar jou.
+De bot staat op geen enkele server. Voeg hem toe in de instellingen.
+Iemand heeft de bot uit het kanaal gehaald. Verlaat het kanaal en kom terug om hem terug te krijgen.
+De verbinding met Discord is weg. De bot probeert het vanzelf opnieuw.
+Discord weigert het bottoken. Voer het opnieuw in bij de instellingen.
+Je Discord-account is niet meer aan Parlote gekoppeld. Stop en koppel het opnieuw in de instellingen.
+Parlote maakt met jouw Discord-account al notities op een andere pc.
+Te veel mensen gebruiken de bot op dit moment. Probeer het straks opnieuw.
+De Parlote-bot reageert niet. Probeer het later of kies ‘Alleen Discord’ in de instellingen.
+De bot is gestopt. Stop en start de notities opnieuw.
+De bot mag niet schrijven in de chat van het kanaal, dus je vrienden kunnen geen toestemming geven. Geef hem dat recht in Discord.
+{0} heeft nog niet op ‘Akkoord’ geklikt in de chat van het kanaal ‘{1}’. Die stem wordt niet genoteerd.
+{0} hebben nog niet op ‘Akkoord’ geklikt in de chat van het kanaal ‘{1}’. Hun stemmen worden niet genoteerd.
+
+Akkoord
+Mij niet noteren
+Parlote maakt notities van dit gesprek voor {0}.
+Je stem wordt tekst op de pc van die persoon. Het geluid wordt nooit opgenomen. Daarna sorteert Claude, een AI, de tekst.
+Alleen wie op ‘Akkoord’ klikt, wordt genoteerd. Je kunt altijd van gedachten veranderen.
+Genoteerd: {0}
+Niet genoteerd: {0}
+Parlote maakt geen notities meer.
+Parlote kon dit kanaal niet in.
+
+Gesprek van {0}
+Gesorteerde ideeën
+te beslissen
+afgewezen
+Kan het model niet naar de schijf schrijven.
+De verbinding is verbroken. Start opnieuw: de download gaat verder waar hij was.
+De schijf is vol: er is ongeveer 600 MB vrije ruimte nodig.
+Hugging Face antwoordde {0}. Probeer het over een paar minuten opnieuw.
+Kan huggingface.co niet bereiken. Controleer de internetverbinding.
+Het ontvangen bestand was beschadigd en is gewist. Start de download opnieuw.
+Windows kon Claude Code niet starten.
+Claude heeft na vier minuten niet geantwoord.
+Gelukt, je bent verbonden
+Je kunt dit tabblad sluiten en teruggaan naar Parlote.
+Het inloggen is niet gelukt
+Ga terug naar Parlote en klik opnieuw op ‘Inloggen met Discord’.
+Parlote kon niet starten: Windows weigert een lokale poort te openen.
+
+Ik wil mijn project {0} verder ontwikkelen.
+Ik wil een nieuw project {0} maken.
+Ik wil werken aan het thema {0} van mijn project {1}.
+Dit is het gekozen idee.
+Dit zijn de gekozen ideeën, in de volgorde waarin ik ze wil doen.
+bug om op te lossen
+Voor het programmeren:
+Blijf bij dit thema. De andere komen in een andere vraag: {0}.
+Bekijk de code van het project en vertel me in een paar regels wat je hebt begrepen.
+Vertel me in een paar regels wat je hebt begrepen en welke technologieën je aanraadt.
+Stel me de vragen gemarkeerd met ‘Te beslissen’ en verder alleen vragen die je tegenhouden.
+Zoek bij een bug eerst de oorzaak en leg die aan me uit.
+Laat me voor alles wat op het scherm te zien is eerst een ontwerp zien.
+Stel een kort plan voor en wacht op mijn akkoord voordat je bestanden wijzigt.

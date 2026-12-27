@@ -1,0 +1,269 @@
+Revenir à l’accueil
+Tes conversations s’ajouteront ici.
+Réglages
+Titre de la conversation
+Supprimer
+Commencer à noter
+Moi
+Amis
+Idées
+Conversation
+Conversations
+Trier les idées
+Prompt pour Claude Code
+Lancez des idées, repars avec un prompt.
+Parlote écoute votre appel Discord, range les idées par thème et en fait des prompts pour Claude Code.
+En plein jeu, {0} signale que la dernière minute est importante.
+Revenir à la conversation en cours
+Je suis seul
+Une dernière chose à installer
+Pour écrire vos paroles sans envoyer le son sur Internet, Parlote a besoin d’un modèle de reconnaissance vocale : Whisper, d’OpenAI, téléchargé une seule fois depuis Hugging Face.
+Télécharger ({0} Mo)
+{0} Mo sur {1} Mo
+Mettre en pause
+Relancer le téléchargement
+Aujourd’hui à {0}
+Hier à {0}
+{0} à {1}
+En cours
+1 phrase
+{0} phrases
+Parlote écoute
+
+Arrêter
+Je termine d’écrire…
+La reconnaissance se prépare, vous pouvez déjà parler.
+Parle, le texte arrive à la fin de chaque phrase.
+Vous parlez en même temps…
+Je t’écoute…
+{0} parle…
+{0} parlent…
+Un ami parle…
+Corriger
+Effacer
+Discord n’est pas ouvert. Lance-le, Parlote le trouvera tout seul.
+Windows ne permet pas d’isoler Discord : Parlote écoute tout le son du PC. Coupe la musique et les vidéos.
+Impossible d’écouter le son du PC. Vérifie qu’un casque ou des haut-parleurs sont branchés.
+Ton micro ne répond pas. Vérifie-le dans les réglages, ou autorise-le dans Windows : Confidentialité, puis Microphone.
+La reconnaissance vocale n’a pas démarré. Arrête, puis recommence. Si ça continue, redémarre Parlote.
+La carte graphique ne répond pas : le texte arrivera avec du retard.
+
+Tes amis sont au courant ?
+En France, capter les paroles privées de quelqu’un sans son accord est interdit. Demande-leur avant, avec ce message par exemple :
+J’ai une appli qui écrit ce qu’on dit pour trier nos idées. Le son reste sur mon PC et n’est pas gardé, mais le texte est envoyé à Claude, une IA. Vous êtes d’accord ?
+Copier le message
+Message copié
+Séparer chaque voix avec un bot
+Ils sont d’accord, commencer
+Annuler
+Supprimer cette conversation ?
+Le texte et le fichier de notes seront effacés pour de bon.
+
+Claude trie vos idées
+Il range vos idées par thème et laisse les blagues de côté. Ça prend en général moins d’une minute.
+Comment veux-tu trier les idées ?
+Avec un abonnement Claude
+Le tri se fait tout seul, sans rien copier. Il faut installer Claude Code : une fenêtre noire s’ouvre, et quand elle a fini, reviens ici.
+Installer Claude Code
+Réessayer
+Avec un compte Claude gratuit
+Tu copies la conversation dans claude.ai, puis tu rapportes la réponse dans Parlote. Compte une heure de conversation au maximum.
+Utiliser mon compte gratuit
+Connecte Claude Code à ton compte
+Il faut un abonnement Claude. Une fenêtre noire va s’ouvrir et te guider jusqu’à la page de connexion. Une fois connecté, ferme-la et reviens ici.
+Me connecter
+J’ai un compte gratuit
+Le tri n’a pas abouti
+Un autre tri est déjà en cours. Attends qu’il se termine.
+Claude Code a répondu :
+Rien du tout.
+Passer par claude.ai
+Claude a répondu dans un format inattendu.
+Parlote n’a pas pu parler à Claude Code.
+Trie avec ton compte Claude
+Un compte gratuit suffit. Parlote range ensuite les idées par thème.
+Cette conversation dépasse une heure de paroles. Avec un compte gratuit, Claude peut la refuser ou s’arrêter avant la fin.
+J’ai un abonnement
+Copie la conversation
+Parlote la copie avec les consignes de tri, puis ouvre claude.ai dans ton navigateur.
+Copier et ouvrir Claude
+Copier à nouveau
+Colle-la dans Claude
+Fais Ctrl + V dans la case de message, puis envoie. Si le texte se range en pièce jointe, écris « Fais le tri » à côté.
+Rapporte la réponse
+Quand Claude a fini, clique sur l’icône de copie sous sa réponse. Reviens ici et colle-la.
+Coller la réponse
+Le texte copié est encore celui de Parlote. Copie la réponse de Claude, avec l’icône de copie sous son message.
+Il manque la fin de la réponse. Attends que Claude ait fini d’écrire, puis copie-la en entier.
+Le texte copié n’est pas la réponse de Claude. Copie-la avec l’icône de copie sous son message, puis réessaie.
+
+Les idées se trieront à la fin
+Pas besoin de rester sur un seul sujet : à la fin, Claude range chaque idée dans son thème. Tu peux aussi trier maintenant ce qui a déjà été dit.
+Trier maintenant
+Les idées ne sont pas encore triées
+Aucune idée à construire dans cet appel
+Tout le texte est dans l’onglet Conversation. Surligne une phrase pour dire à Claude qu’elle compte, puis relance le tri.
+Retrier
+Retrier avec la suite
+Ranger par thème
+Nouvelle fonction
+Bug
+Interface
+Autre
+Mettre dans le prompt, ou l’enlever
+À décider : {0}
+Pas encore tranché
+Relire le passage
+Changer de thème
+Nouveau thème…
+1 idée
+{0} idées
+1 idée écartée
+{0} idées écartées
+Renommer
+Nom du thème
+Copier ce thème
+Copié
+Copie un prompt avec ce thème seulement
+Projet à préciser
+Nom du projet
+
+Thèmes à mettre dans le prompt
+Nombre de prompts
+Un seul prompt
+Un par thème
+Thème précédent
+Thème suivant
+Texte du prompt
+Copier le prompt
+Tout
+{0} sur {1}
+Coche un thème ou clique une idée pour la mettre dans le prompt.
+Le prompt s’écrit ici une fois les idées triées.
+Repartir des idées
+Modifié à la main
+Copier « {0} »
+Prompt copié, colle-le dans Claude Code
+Copié, c’était le dernier
+Copié. Ensuite : {0}
+
+Mon micro
+Celui de Windows par défaut
+Voix de mes amis
+Discord seulement
+Tout le son du PC (Discord dans le navigateur)
+Bot Discord (sépare chaque voix)
+On parle
+Ajouter une langue
+Toutes les langues
+Avec peu de langues, Parlote se trompe moins.
+Mots à bien reconnaître
+Noms de projets, d’outils, de jeux, séparés par des virgules.
+Tri des idées
+Automatique, avec un abonnement Claude
+Langue du prompt
+Langue de Parlote
+Mon nom dans les notes
+Fermer
+Ouvrir le dossier des notes
+
+Le bot Discord
+Il rejoint ton salon vocal et reçoit la voix de chacun séparément. Il ne peut pas entrer dans les appels privés.
+Installer le bot
+Mon bot : {0}
+Compte Discord : {0}
+Connecte ton compte Discord
+Ton navigateur s’ouvre et Discord te demande ton accord. Parlote voit seulement ton nom, jamais ton mot de passe ni tes messages.
+Se connecter avec Discord
+J’ouvre Discord…
+Recommencer
+Termine dans ton navigateur, puis reviens ici.
+Connecté : {0}
+Ajoute le bot à ton serveur
+À faire une fois par serveur, par quelqu’un qui le gère. Choisis le serveur, puis clique sur « Autoriser ».
+Ajouter à un serveur
+Terminer
+Se déconnecter
+Utiliser mon propre bot
+Utiliser le bot de Parlote
+Oublier ce bot
+Crée le bot
+Discord s’ouvre dans ton navigateur. Donne un nom au bot, puis clique sur « Create ».
+Ouvrir le site de Discord
+Colle sa clé
+À gauche, clique sur « Bot », puis sur « Reset Token », et copie la clé. Ne la donne à personne : elle permet de contrôler le bot.
+Clé du bot
+Vérifier la clé
+Je vérifie…
+Elle est enregistrée sur ce PC, protégée par Windows.
+Il est sur : {0}
+C’est fait
+Ce n’est pas une clé de bot. Copie celle qui apparaît après « Reset Token ».
+Discord refuse cette clé. Refais « Reset Token », puis copie la nouvelle. Tu peux aussi utiliser le bot de Parlote.
+Pas de réponse. Vérifie ta connexion Internet, puis réessaie.
+Windows n’a pas pu protéger la clé. Redémarre le PC, puis réessaie.
+Le bot n’a pas pu démarrer. Ton antivirus l’a peut-être bloqué.
+Le bot de Parlote n’est pas encore ouvert à tous. En attendant, tu peux utiliser ton propre bot.
+
+Le bot se connecte à Discord…
+Le bot rejoint le salon « {0} »…
+Le bot n’a pas pu entrer dans le salon. Donne-lui le droit de s’y connecter, puis sors du salon et reviens.
+Entre dans un salon vocal : le bot t’y rejoindra tout seul.
+S’il ne vient pas, il n’est pas encore sur ce serveur.
+Ajouter le bot
+Le bot écoute déjà sur ce serveur, pour {0}. Il te rejoindra ensuite.
+Le bot n’est sur aucun serveur. Ajoute-le depuis les réglages.
+Quelqu’un a sorti le bot du salon. Pour qu’il revienne, sors du salon et reviens.
+La liaison avec Discord est coupée. Le bot réessaie tout seul.
+Discord refuse la clé du bot. Remets-la depuis les réglages.
+Ton compte Discord n’est plus connecté à Parlote. Arrête, puis reconnecte-le depuis les réglages.
+Parlote prend déjà des notes sur un autre PC avec ton compte Discord.
+Trop de personnes utilisent le bot en ce moment. Réessaie un peu plus tard.
+Le bot de Parlote ne répond pas. Réessaie plus tard, ou choisis « Discord seulement » dans les réglages.
+Le bot s’est arrêté. Arrête, puis recommence à noter.
+Le bot n’a pas le droit d’écrire dans la discussion du salon : tes amis ne peuvent pas donner leur accord. Donne-lui ce droit dans Discord.
+{0} n’a pas encore cliqué sur « J’accepte » dans la discussion du salon « {1} ». Sa voix n’est pas notée.
+{0} n’ont pas encore cliqué sur « J’accepte » dans la discussion du salon « {1} ». Leurs voix ne sont pas notées.
+
+J’accepte
+Ne pas me noter
+Parlote prend des notes de cet appel pour {0}.
+Ta voix devient du texte sur son PC. Le son n’est jamais enregistré. Le texte est ensuite trié par Claude, une IA.
+Seuls ceux qui cliquent sur « J’accepte » sont notés. Tu peux changer d’avis quand tu veux.
+Notés : {0}
+Pas notés : {0}
+Parlote a arrêté de prendre des notes.
+Parlote n’a pas pu entrer dans ce salon.
+
+Conversation du {0}
+Idées triées
+à décider
+écartée
+Impossible d’écrire le modèle sur le disque.
+La connexion a été coupée. Relance : le téléchargement reprendra où il en était.
+Le disque est plein : il faut environ 600 Mo libres.
+Hugging Face a répondu {0}. Réessaie dans quelques minutes.
+Impossible de joindre huggingface.co. Vérifie la connexion Internet.
+Le fichier reçu est abîmé et a été effacé. Relance le téléchargement.
+Windows n’a pas pu lancer Claude Code.
+Claude n’a pas répondu au bout de quatre minutes.
+C’est bon, tu es connecté
+Tu peux fermer cet onglet et retourner dans Parlote.
+La connexion n’a pas marché
+Retourne dans Parlote et clique à nouveau sur « Se connecter avec Discord ».
+Parlote n’a pas pu démarrer : Windows refuse d’ouvrir un port local.
+
+Je veux faire évoluer mon projet {0}.
+Je veux créer un nouveau projet {0}.
+Je veux travailler sur le thème {0} de mon projet {1}.
+Voici l’idée retenue.
+Voici les idées retenues, dans l’ordre où je veux les faire.
+bug à corriger
+Avant de coder :
+Reste sur ce thème. Les autres viendront dans une autre demande : {0}.
+Regarde le code du projet et dis-moi en quelques lignes ce que tu as compris.
+Dis-moi en quelques lignes ce que tu as compris et quelles technologies tu conseilles.
+Pose-moi les questions marquées « À décider », et seulement celles qui te bloquent en plus.
+Pour un bug, trouve d’abord la cause et explique-la-moi.
+Pour ce qui se voit à l’écran, montre-moi une maquette avant.
+Propose un plan court, puis attends mon accord avant de modifier des fichiers.

@@ -1,0 +1,269 @@
+Về màn hình chính
+Các cuộc trò chuyện của bạn sẽ hiện ở đây.
+Cài đặt
+Tiêu đề cuộc trò chuyện
+Xóa
+Bắt đầu ghi chép
+Tôi
+Bạn bè
+Ý tưởng
+Cuộc trò chuyện
+Các cuộc trò chuyện
+Sắp xếp ý tưởng
+Prompt cho Claude Code
+Cứ tung ý tưởng, ra về với một prompt.
+Parlote nghe cuộc gọi Discord của các bạn, gom ý tưởng theo chủ đề và biến chúng thành prompt cho Claude Code.
+Đang chơi game, {0} đánh dấu phút vừa rồi là quan trọng.
+Về cuộc trò chuyện đang diễn ra
+Tôi ở một mình
+Còn một thứ cần cài
+Để ghi lại lời các bạn mà không gửi âm thanh lên mạng, Parlote cần một mô hình nhận dạng giọng nói: Whisper của OpenAI, chỉ tải một lần từ Hugging Face.
+Tải xuống ({0} MB)
+{0} MB trên {1} MB
+Tạm dừng
+Tải tiếp
+Hôm nay lúc {0}
+Hôm qua lúc {0}
+{0} lúc {1}
+Đang diễn ra
+1 câu
+{0} câu
+Parlote đang nghe
+
+Dừng
+Đang viết nốt…
+Đang chuẩn bị nhận dạng, các bạn cứ nói đi.
+Nói đi, văn bản hiện ra ở cuối mỗi câu.
+Các bạn đang nói cùng lúc…
+Đang nghe bạn…
+{0} đang nói…
+{0} đang nói…
+Một người bạn đang nói…
+Sửa
+Xóa
+Discord chưa mở. Hãy mở nó, Parlote sẽ tự tìm thấy.
+Windows không tách được Discord: Parlote đang nghe mọi âm thanh của máy. Hãy tắt nhạc và video.
+Không nghe được âm thanh của máy. Kiểm tra xem tai nghe hoặc loa đã cắm chưa.
+Micro của bạn không phản hồi. Kiểm tra trong cài đặt, hoặc cho phép trong Windows: Quyền riêng tư, rồi Micro.
+Nhận dạng giọng nói chưa khởi động. Hãy dừng rồi bắt đầu lại. Nếu vẫn vậy, mở lại Parlote.
+Card đồ họa không phản hồi: văn bản sẽ đến chậm.
+
+Bạn bè của bạn có biết không?
+Nhiều nước, trong đó có Pháp, cấm ghi lại lời nói riêng tư của người khác khi chưa được đồng ý. Hãy hỏi họ trước, ví dụ bằng tin nhắn này:
+Mình có một ứng dụng ghi lại những gì tụi mình nói để sắp xếp ý tưởng. Âm thanh ở lại trên máy mình và không được lưu, nhưng văn bản sẽ gửi tới Claude, một AI. Mọi người đồng ý không?
+Sao chép tin nhắn
+Đã sao chép tin nhắn
+Tách từng giọng bằng bot
+Họ đồng ý, bắt đầu
+Hủy
+Xóa cuộc trò chuyện này?
+Văn bản và tệp ghi chép sẽ bị xóa vĩnh viễn.
+
+Claude đang sắp xếp ý tưởng của các bạn
+Claude gom ý tưởng theo chủ đề và bỏ qua những câu đùa. Thường mất chưa đến một phút.
+Bạn muốn sắp xếp ý tưởng thế nào?
+Với gói thuê bao Claude
+Mọi thứ tự chạy, không cần sao chép. Phải cài Claude Code: một cửa sổ đen sẽ mở ra, khi xong hãy quay lại đây.
+Cài Claude Code
+Thử lại
+Với tài khoản Claude miễn phí
+Bạn chép cuộc trò chuyện vào claude.ai, rồi mang câu trả lời về Parlote. Chỉ nên dùng cho tối đa một giờ trò chuyện.
+Dùng tài khoản miễn phí của tôi
+Kết nối Claude Code với tài khoản của bạn
+Cần có gói thuê bao Claude. Một cửa sổ đen sẽ mở ra và đưa bạn đến trang đăng nhập. Đăng nhập xong, hãy đóng nó và quay lại đây.
+Đăng nhập
+Tôi có tài khoản miễn phí
+Sắp xếp không thành công
+Một lượt sắp xếp khác đang chạy. Hãy đợi nó xong.
+Claude Code trả lời:
+Không có gì cả.
+Dùng claude.ai
+Claude trả lời theo dạng không ngờ tới.
+Parlote không liên lạc được với Claude Code.
+Sắp xếp bằng tài khoản Claude của bạn
+Tài khoản miễn phí là đủ. Sau đó Parlote gom ý tưởng theo chủ đề.
+Cuộc trò chuyện này có hơn một giờ lời nói. Với tài khoản miễn phí, Claude có thể từ chối hoặc dừng trước khi xong.
+Tôi có gói thuê bao
+Sao chép cuộc trò chuyện
+Parlote sao chép nó kèm hướng dẫn, rồi mở claude.ai trong trình duyệt.
+Sao chép và mở Claude
+Sao chép lại
+Dán vào Claude
+Nhấn Ctrl + V trong ô tin nhắn rồi gửi. Nếu văn bản biến thành tệp đính kèm, hãy viết bên cạnh “Sắp xếp cái này”.
+Mang câu trả lời về
+Khi Claude xong, bấm biểu tượng sao chép dưới câu trả lời. Quay lại đây và dán vào.
+Dán câu trả lời
+Văn bản đã chép vẫn là của Parlote. Hãy chép câu trả lời của Claude bằng biểu tượng sao chép dưới tin nhắn.
+Thiếu phần cuối câu trả lời. Đợi Claude viết xong rồi chép toàn bộ.
+Văn bản đã chép không phải câu trả lời của Claude. Hãy chép bằng biểu tượng sao chép dưới tin nhắn rồi thử lại.
+
+Ý tưởng sẽ được sắp xếp ở cuối
+Không cần bám vào một chủ đề: ở cuối, Claude đặt mỗi ý tưởng vào chủ đề của nó. Bạn cũng có thể sắp xếp ngay những gì đã nói.
+Sắp xếp ngay
+Ý tưởng chưa được sắp xếp
+Không có ý tưởng nào để làm trong cuộc gọi này
+Toàn bộ văn bản nằm ở thẻ Cuộc trò chuyện. Tô sáng một câu để Claude biết nó quan trọng, rồi sắp xếp lại.
+Sắp xếp lại
+Sắp xếp lại với phần tiếp theo
+Gom theo chủ đề
+Tính năng mới
+Lỗi
+Giao diện
+Khác
+Đưa vào prompt hoặc bỏ ra
+Cần quyết định: {0}
+Chưa quyết định
+Xem đoạn nói
+Đổi chủ đề
+Chủ đề mới…
+1 ý tưởng
+{0} ý tưởng
+1 ý tưởng bị loại
+{0} ý tưởng bị loại
+Đổi tên
+Tên chủ đề
+Sao chép chủ đề này
+Đã sao chép
+Sao chép prompt chỉ có chủ đề này
+Dự án chưa có tên
+Tên dự án
+
+Chủ đề đưa vào prompt
+Số lượng prompt
+Một prompt
+Mỗi chủ đề một cái
+Chủ đề trước
+Chủ đề sau
+Văn bản của prompt
+Sao chép prompt
+Tất cả
+{0} trên {1}
+Đánh dấu một chủ đề hoặc bấm vào một ý tưởng để đưa vào prompt.
+Prompt sẽ hiện ở đây khi ý tưởng đã được sắp xếp.
+Bắt đầu lại từ ý tưởng
+Đã sửa bằng tay
+Sao chép “{0}”
+Đã sao chép prompt, hãy dán vào Claude Code
+Đã sao chép, đó là cái cuối cùng
+Đã sao chép. Tiếp theo: {0}
+
+Micro của tôi
+Mặc định của Windows
+Giọng của bạn bè
+Chỉ Discord
+Mọi âm thanh của máy (Discord trong trình duyệt)
+Bot Discord (tách từng giọng)
+Chúng tôi nói
+Thêm ngôn ngữ
+Tất cả ngôn ngữ
+Càng ít ngôn ngữ, Parlote càng ít nhầm.
+Các từ cần nhận đúng
+Tên dự án, công cụ hoặc trò chơi, cách nhau bằng dấu phẩy.
+Sắp xếp ý tưởng
+Tự động, với gói thuê bao Claude
+Ngôn ngữ của prompt
+Ngôn ngữ của Parlote
+Tên của tôi trong ghi chép
+Đóng
+Mở thư mục ghi chép
+
+Bot Discord
+Bot vào kênh thoại của bạn và nhận riêng giọng của từng người. Bot không vào được cuộc gọi riêng.
+Thiết lập bot
+Bot của tôi: {0}
+Tài khoản Discord: {0}
+Kết nối tài khoản Discord của bạn
+Trình duyệt mở ra và Discord xin phép bạn. Parlote chỉ thấy tên của bạn, không bao giờ thấy mật khẩu hay tin nhắn.
+Đăng nhập bằng Discord
+Đang mở Discord…
+Làm lại từ đầu
+Hoàn tất trong trình duyệt rồi quay lại đây.
+Đã kết nối: {0}
+Thêm bot vào máy chủ của bạn
+Làm một lần cho mỗi máy chủ, bởi người quản lý máy chủ. Chọn máy chủ rồi bấm “Ủy quyền”.
+Thêm vào máy chủ
+Xong
+Đăng xuất
+Dùng bot của riêng tôi
+Dùng bot của Parlote
+Quên bot này
+Tạo bot
+Discord mở trong trình duyệt. Đặt tên cho bot rồi bấm “Create”.
+Mở trang Discord
+Dán token của bot
+Bên trái, bấm “Bot”, rồi “Reset Token”, và chép token. Đừng đưa cho ai: nó cho phép điều khiển bot.
+Token của bot
+Kiểm tra token
+Đang kiểm tra…
+Token được lưu trên máy này, được Windows bảo vệ.
+Bot có mặt ở: {0}
+Đã xong
+Đây không phải token của bot. Hãy chép cái hiện ra sau “Reset Token”.
+Discord từ chối token này. Hãy làm lại “Reset Token” và chép cái mới. Bạn cũng có thể dùng bot của Parlote.
+Không có phản hồi. Kiểm tra kết nối mạng rồi thử lại.
+Windows không bảo vệ được token. Khởi động lại máy rồi thử lại.
+Bot không khởi động được. Có thể phần mềm diệt virus đã chặn nó.
+Bot của Parlote chưa mở cho mọi người. Trong lúc chờ, bạn có thể dùng bot của riêng mình.
+
+Bot đang kết nối với Discord…
+Bot đang vào kênh “{0}”…
+Bot không vào được kênh. Hãy cho bot quyền kết nối, rồi rời kênh và quay lại.
+Vào một kênh thoại: bot sẽ tự đến.
+Nếu bot không đến, nó chưa có trong máy chủ đó.
+Thêm bot
+Bot đang nghe trong máy chủ này cho {0}. Sau đó bot sẽ đến với bạn.
+Bot chưa có trong máy chủ nào. Hãy thêm trong cài đặt.
+Ai đó đã đưa bot ra khỏi kênh. Để bot quay lại, hãy rời kênh rồi vào lại.
+Mất liên lạc với Discord. Bot đang tự thử lại.
+Discord từ chối token của bot. Hãy nhập lại trong cài đặt.
+Tài khoản Discord của bạn không còn kết nối với Parlote. Hãy dừng, rồi kết nối lại trong cài đặt.
+Parlote đang ghi chép trên một máy khác bằng tài khoản Discord của bạn.
+Đang có quá nhiều người dùng bot. Hãy thử lại sau một lát.
+Bot của Parlote không phản hồi. Hãy thử lại sau, hoặc chọn “Chỉ Discord” trong cài đặt.
+Bot đã dừng. Hãy dừng, rồi bắt đầu ghi chép lại.
+Bot không được viết trong khung chat của kênh, nên bạn bè không thể đồng ý. Hãy cho bot quyền này trong Discord.
+{0} chưa bấm “Tôi đồng ý” trong khung chat của kênh “{1}”. Giọng này không được ghi.
+{0} chưa bấm “Tôi đồng ý” trong khung chat của kênh “{1}”. Những giọng này không được ghi.
+
+Tôi đồng ý
+Đừng ghi lời tôi
+Parlote đang ghi chép cuộc gọi này cho {0}.
+Giọng của bạn trở thành văn bản trên máy của người đó. Âm thanh không bao giờ được ghi lại. Sau đó văn bản được Claude, một AI, sắp xếp.
+Chỉ những ai bấm “Tôi đồng ý” mới được ghi. Bạn có thể đổi ý bất cứ lúc nào.
+Được ghi: {0}
+Không được ghi: {0}
+Parlote đã ngừng ghi chép.
+Parlote không vào được kênh này.
+
+Cuộc trò chuyện {0}
+Ý tưởng đã sắp xếp
+cần quyết định
+bị loại
+Không ghi được mô hình vào ổ đĩa.
+Kết nối bị ngắt. Hãy chạy lại: việc tải sẽ tiếp tục từ chỗ đã dừng.
+Ổ đĩa đầy: cần khoảng 600 MB trống.
+Hugging Face trả lời {0}. Hãy thử lại sau vài phút.
+Không truy cập được huggingface.co. Kiểm tra kết nối mạng.
+Tệp nhận được bị hỏng và đã bị xóa. Hãy tải lại.
+Windows không khởi động được Claude Code.
+Claude không trả lời trong bốn phút.
+Xong, bạn đã kết nối
+Bạn có thể đóng thẻ này và quay lại Parlote.
+Đăng nhập không thành công
+Quay lại Parlote và bấm lại “Đăng nhập bằng Discord”.
+Parlote không khởi động được: Windows từ chối mở một cổng cục bộ.
+
+Tôi muốn phát triển dự án {0} của tôi.
+Tôi muốn tạo một dự án mới {0}.
+Tôi muốn làm chủ đề {0} trong dự án {1} của tôi.
+Đây là ý tưởng được chọn.
+Đây là các ý tưởng được chọn, theo thứ tự tôi muốn làm.
+lỗi cần sửa
+Trước khi viết mã:
+Chỉ làm chủ đề này. Các chủ đề khác sẽ đến trong yêu cầu khác: {0}.
+Xem mã của dự án và cho tôi biết trong vài dòng bạn đã hiểu gì.
+Cho tôi biết trong vài dòng bạn đã hiểu gì và đề xuất công nghệ nào.
+Hỏi tôi các câu được đánh dấu “Cần quyết định”, và ngoài ra chỉ hỏi những gì khiến bạn không làm tiếp được.
+Với một lỗi, hãy tìm nguyên nhân trước và giải thích cho tôi.
+Với những gì nhìn thấy trên màn hình, hãy cho tôi xem bản phác trước.
+Đề xuất một kế hoạch ngắn, rồi đợi tôi đồng ý trước khi sửa tệp.

@@ -1,0 +1,269 @@
+Zurück zur Startseite
+Deine Gespräche erscheinen hier.
+Einstellungen
+Titel des Gesprächs
+Löschen
+Notizen starten
+Ich
+Freunde
+Ideen
+Gespräch
+Gespräche
+Ideen sortieren
+Prompt für Claude Code
+Ideen in die Runde werfen, mit einem Prompt rausgehen.
+Parlote hört euren Discord-Anruf mit, ordnet die Ideen nach Themen und macht daraus Prompts für Claude Code.
+Mitten im Spiel markiert {0} die letzte Minute als wichtig.
+Zurück zum laufenden Gespräch
+Ich bin allein
+Nur noch eins installieren
+Damit Parlote mitschreiben kann, ohne den Ton ins Internet zu schicken, braucht es ein Spracherkennungsmodell: Whisper von OpenAI, einmalig geladen von Hugging Face.
+Herunterladen ({0} MB)
+{0} MB von {1} MB
+Pausieren
+Download neu starten
+Heute um {0}
+Gestern um {0}
+{0} um {1}
+Läuft
+1 Satz
+{0} Sätze
+Parlote hört zu
+
+Stoppen
+Schreibe zu Ende…
+Die Spracherkennung startet noch, ihr könnt schon reden.
+Sprich einfach, der Text erscheint am Ende jedes Satzes.
+Ihr redet gleichzeitig…
+Ich höre dir zu…
+{0} spricht…
+{0} sprechen…
+Ein Freund spricht…
+Ändern
+Löschen
+Discord ist nicht offen. Starte es, Parlote findet es von allein.
+Windows kann Discord nicht trennen: Parlote hört den gesamten Ton des PCs. Mach Musik und Videos aus.
+Der Ton des PCs lässt sich nicht mithören. Prüfe, ob Kopfhörer oder Lautsprecher angeschlossen sind.
+Dein Mikrofon reagiert nicht. Prüfe es in den Einstellungen oder erlaube es in Windows: Datenschutz, dann Mikrofon.
+Die Spracherkennung ist nicht gestartet. Stoppe und starte neu. Wenn das so bleibt, starte Parlote neu.
+Die Grafikkarte reagiert nicht: Der Text kommt mit Verzögerung.
+
+Wissen deine Freunde Bescheid?
+Viele Länder, darunter Deutschland und Frankreich, verbieten es, private Worte ohne Einwilligung aufzuzeichnen. Frag sie vorher, zum Beispiel mit dieser Nachricht:
+Ich habe eine App, die mitschreibt, was wir sagen, um unsere Ideen zu sortieren. Der Ton bleibt auf meinem PC und wird nicht gespeichert, aber der Text geht an Claude, eine KI. Ist das für euch okay?
+Nachricht kopieren
+Nachricht kopiert
+Jede Stimme mit einem Bot trennen
+Sie sind einverstanden, los
+Abbrechen
+Dieses Gespräch löschen?
+Der Text und die Notizdatei werden endgültig gelöscht.
+
+Claude sortiert eure Ideen
+Claude ordnet eure Ideen nach Themen und lässt die Witze weg. Das dauert meist weniger als eine Minute.
+Wie möchtest du die Ideen sortieren?
+Mit einem Claude-Abo
+Alles läuft von allein, ohne Kopieren. Dafür muss Claude Code installiert werden: Ein schwarzes Fenster öffnet sich, danach kommst du hierher zurück.
+Claude Code installieren
+Erneut versuchen
+Mit einem kostenlosen Claude-Konto
+Du kopierst das Gespräch in claude.ai und bringst die Antwort zurück zu Parlote. Rechne mit höchstens einer Stunde Gespräch.
+Mein kostenloses Konto nutzen
+Verbinde Claude Code mit deinem Konto
+Du brauchst ein Claude-Abo. Ein schwarzes Fenster öffnet sich und führt dich zur Anmeldeseite. Schließe es nach der Anmeldung und komm hierher zurück.
+Anmelden
+Ich habe ein kostenloses Konto
+Das Sortieren hat nicht geklappt
+Es läuft schon eine andere Sortierung. Warte, bis sie fertig ist.
+Claude Code hat geantwortet:
+Gar nichts.
+Über claude.ai gehen
+Claude hat in einem unerwarteten Format geantwortet.
+Parlote konnte Claude Code nicht erreichen.
+Sortiere mit deinem Claude-Konto
+Ein kostenloses Konto reicht. Danach ordnet Parlote die Ideen nach Themen.
+Dieses Gespräch enthält mehr als eine Stunde Sprache. Mit einem kostenlosen Konto kann Claude es ablehnen oder vorher aufhören.
+Ich habe ein Abo
+Kopiere das Gespräch
+Parlote kopiert es mit den Anweisungen zum Sortieren und öffnet claude.ai in deinem Browser.
+Kopieren und Claude öffnen
+Erneut kopieren
+Füge es in Claude ein
+Drücke Ctrl + V (Strg + V) im Nachrichtenfeld und sende ab. Wird der Text zum Anhang, schreib „Sortiere das“ daneben.
+Hol die Antwort zurück
+Wenn Claude fertig ist, klicke auf das Kopiersymbol unter der Antwort. Komm hierher zurück und füge sie ein.
+Antwort einfügen
+Der kopierte Text ist noch der von Parlote. Kopiere die Antwort von Claude mit dem Kopiersymbol darunter.
+Das Ende der Antwort fehlt. Warte, bis Claude fertig geschrieben hat, und kopiere sie dann ganz.
+Der kopierte Text ist nicht die Antwort von Claude. Kopiere sie mit dem Kopiersymbol darunter und versuch es noch mal.
+
+Die Ideen werden am Ende sortiert
+Ihr müsst nicht bei einem Thema bleiben: Am Ende ordnet Claude jede Idee ihrem Thema zu. Du kannst auch jetzt schon sortieren, was gesagt wurde.
+Jetzt sortieren
+Die Ideen sind noch nicht sortiert
+Keine umsetzbare Idee in diesem Anruf
+Der ganze Text steht im Tab Gespräch. Markiere einen Satz, um Claude zu zeigen, dass er zählt, und sortiere dann neu.
+Neu sortieren
+Mit dem Rest neu sortieren
+Nach Themen ordnen
+Neue Funktion
+Fehler
+Oberfläche
+Sonstiges
+In den Prompt aufnehmen oder entfernen
+Zu klären: {0}
+Noch nicht entschieden
+Stelle ansehen
+Thema wechseln
+Neues Thema…
+1 Idee
+{0} Ideen
+1 verworfene Idee
+{0} verworfene Ideen
+Umbenennen
+Name des Themas
+Dieses Thema kopieren
+Kopiert
+Kopiert einen Prompt nur mit diesem Thema
+Projekt ohne Namen
+Name des Projekts
+
+Themen für den Prompt
+Anzahl der Prompts
+Ein Prompt
+Einer pro Thema
+Voriges Thema
+Nächstes Thema
+Text des Prompts
+Prompt kopieren
+Alles
+{0} von {1}
+Hake ein Thema an oder klicke auf eine Idee, um sie in den Prompt zu nehmen.
+Der Prompt erscheint hier, sobald die Ideen sortiert sind.
+Wieder von den Ideen ausgehen
+Von Hand geändert
+„{0}“ kopieren
+Prompt kopiert, füge ihn in Claude Code ein
+Kopiert, das war der letzte
+Kopiert. Als Nächstes: {0}
+
+Mein Mikrofon
+Windows-Standard
+Stimmen meiner Freunde
+Nur Discord
+Gesamter Ton des PCs (Discord im Browser)
+Discord-Bot (trennt jede Stimme)
+Wir sprechen
+Sprache hinzufügen
+Alle Sprachen
+Mit wenigen Sprachen macht Parlote weniger Fehler.
+Wörter, die stimmen müssen
+Namen von Projekten, Tools oder Spielen, durch Kommas getrennt.
+Ideen sortieren
+Automatisch, mit einem Claude-Abo
+Sprache des Prompts
+Sprache von Parlote
+Mein Name in den Notizen
+Schließen
+Notizordner öffnen
+
+Der Discord-Bot
+Er kommt in deinen Sprachkanal und bekommt jede Stimme einzeln. In private Anrufe kann er nicht.
+Bot einrichten
+Mein Bot: {0}
+Discord-Konto: {0}
+Verbinde dein Discord-Konto
+Dein Browser öffnet sich und Discord fragt dich um Erlaubnis. Parlote sieht nur deinen Namen, nie dein Passwort oder deine Nachrichten.
+Mit Discord anmelden
+Öffne Discord…
+Neu beginnen
+Schließe es in deinem Browser ab und komm dann hierher zurück.
+Verbunden: {0}
+Füge den Bot deinem Server hinzu
+Einmal pro Server, durch jemanden, der ihn verwaltet. Wähle den Server und klicke auf „Autorisieren“.
+Zu einem Server hinzufügen
+Fertig
+Abmelden
+Eigenen Bot verwenden
+Den Parlote-Bot verwenden
+Diesen Bot vergessen
+Erstelle den Bot
+Discord öffnet sich in deinem Browser. Gib dem Bot einen Namen und klicke auf „Create“.
+Discord-Website öffnen
+Füge sein Token ein
+Klicke links auf „Bot“, dann auf „Reset Token“, und kopiere das Token. Gib es niemandem: Damit lässt sich der Bot steuern.
+Bot-Token
+Token prüfen
+Prüfe…
+Es ist auf diesem PC gespeichert, geschützt durch Windows.
+Er ist auf: {0}
+Erledigt
+Das ist kein Bot-Token. Kopiere das, was nach „Reset Token“ erscheint.
+Discord lehnt dieses Token ab. Mach noch einmal „Reset Token“ und kopiere das neue. Du kannst auch den Parlote-Bot verwenden.
+Keine Antwort. Prüfe deine Internetverbindung und versuch es noch mal.
+Windows konnte das Token nicht schützen. Starte den PC neu und versuch es noch mal.
+Der Bot konnte nicht starten. Vielleicht hat dein Virenschutz ihn blockiert.
+Der Parlote-Bot ist noch nicht für alle offen. Bis dahin kannst du deinen eigenen Bot verwenden.
+
+Der Bot verbindet sich mit Discord…
+Der Bot kommt in den Kanal „{0}“…
+Der Bot konnte nicht in den Kanal. Erlaube ihm, sich zu verbinden, verlasse dann den Kanal und komm zurück.
+Geh in einen Sprachkanal: Der Bot kommt von allein dazu.
+Kommt er nicht, ist er noch nicht auf diesem Server.
+Bot hinzufügen
+Der Bot hört auf diesem Server schon für {0} zu. Danach kommt er zu dir.
+Der Bot ist auf keinem Server. Füge ihn in den Einstellungen hinzu.
+Jemand hat den Bot aus dem Kanal entfernt. Damit er zurückkommt, verlasse den Kanal und komm wieder.
+Die Verbindung zu Discord ist abgebrochen. Der Bot versucht es von allein wieder.
+Discord lehnt das Bot-Token ab. Gib es in den Einstellungen neu ein.
+Dein Discord-Konto ist nicht mehr mit Parlote verbunden. Stoppe und verbinde es in den Einstellungen neu.
+Parlote macht mit deinem Discord-Konto schon auf einem anderen PC Notizen.
+Gerade nutzen zu viele Leute den Bot. Versuch es etwas später noch mal.
+Der Parlote-Bot antwortet nicht. Versuch es später noch mal oder wähle „Nur Discord“ in den Einstellungen.
+Der Bot hat angehalten. Stoppe und starte die Notizen neu.
+Der Bot darf im Chat des Kanals nicht schreiben, deshalb können deine Freunde nicht zustimmen. Gib ihm in Discord dieses Recht.
+{0} hat im Chat des Kanals „{1}“ noch nicht auf „Ich stimme zu“ geklickt. Diese Stimme wird nicht notiert.
+{0} haben im Chat des Kanals „{1}“ noch nicht auf „Ich stimme zu“ geklickt. Ihre Stimmen werden nicht notiert.
+
+Ich stimme zu
+Mich nicht notieren
+Parlote macht Notizen zu diesem Anruf für {0}.
+Deine Stimme wird auf dem PC dieser Person zu Text. Der Ton wird nie aufgenommen. Den Text sortiert danach Claude, eine KI.
+Nur wer auf „Ich stimme zu“ klickt, wird notiert. Du kannst deine Meinung jederzeit ändern.
+Notiert: {0}
+Nicht notiert: {0}
+Parlote macht keine Notizen mehr.
+Parlote konnte nicht in diesen Kanal.
+
+Gespräch vom {0}
+Sortierte Ideen
+zu klären
+verworfen
+Das Modell lässt sich nicht auf die Festplatte schreiben.
+Die Verbindung wurde unterbrochen. Starte neu: Der Download macht dort weiter, wo er war.
+Die Festplatte ist voll: Es werden etwa 600 MB frei gebraucht.
+Hugging Face hat mit {0} geantwortet. Versuch es in ein paar Minuten noch mal.
+huggingface.co ist nicht erreichbar. Prüfe die Internetverbindung.
+Die geladene Datei war beschädigt und wurde gelöscht. Starte den Download neu.
+Windows konnte Claude Code nicht starten.
+Claude hat nach vier Minuten nicht geantwortet.
+Geschafft, du bist verbunden
+Du kannst diesen Tab schließen und zu Parlote zurückkehren.
+Die Anmeldung hat nicht geklappt
+Geh zurück zu Parlote und klicke noch einmal auf „Mit Discord anmelden“.
+Parlote konnte nicht starten: Windows lässt keinen lokalen Port öffnen.
+
+Ich möchte mein Projekt {0} weiterentwickeln.
+Ich möchte ein neues Projekt {0} anlegen.
+Ich möchte am Thema {0} meines Projekts {1} arbeiten.
+Hier ist die ausgewählte Idee.
+Hier sind die ausgewählten Ideen, in der Reihenfolge, in der ich sie umsetzen will.
+zu behebender Fehler
+Vor dem Programmieren:
+Bleib bei diesem Thema. Die anderen kommen in einer anderen Anfrage: {0}.
+Sieh dir den Code des Projekts an und sag mir in ein paar Zeilen, was du verstanden hast.
+Sag mir in ein paar Zeilen, was du verstanden hast und welche Technologien du empfiehlst.
+Stell mir die mit „Zu klären“ markierten Fragen und sonst nur die, ohne die du nicht weiterkommst.
+Such bei einem Fehler zuerst die Ursache und erklär sie mir.
+Zeig mir für alles, was man auf dem Bildschirm sieht, vorher einen Entwurf.
+Schlag einen kurzen Plan vor und warte auf mein Okay, bevor du Dateien änderst.

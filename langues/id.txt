@@ -1,0 +1,269 @@
+Kembali ke layar utama
+Percakapanmu akan muncul di sini.
+Pengaturan
+Judul percakapan
+Hapus
+Mulai mencatat
+Saya
+Teman
+Ide
+Percakapan
+Semua percakapan
+Kelompokkan ide
+Prompt untuk Claude Code
+Lempar ide, pulang membawa prompt.
+Parlote mendengarkan panggilan Discord kalian, mengelompokkan ide menurut tema, dan mengubahnya menjadi prompt untuk Claude Code.
+Di tengah permainan, {0} menandai menit terakhir sebagai penting.
+Kembali ke percakapan yang berlangsung
+Aku sendirian
+Satu hal terakhir untuk dipasang
+Untuk menulis ucapan kalian tanpa mengirim suara ke internet, Parlote butuh model pengenalan suara: Whisper dari OpenAI, diunduh satu kali saja dari Hugging Face.
+Unduh ({0} MB)
+{0} MB dari {1} MB
+Jeda
+Lanjutkan unduhan
+Hari ini pukul {0}
+Kemarin pukul {0}
+{0} pukul {1}
+Berlangsung
+1 kalimat
+{0} kalimat
+Parlote mendengarkan
+
+Berhenti
+Menyelesaikan tulisan…
+Pengenalan suara sedang disiapkan, kalian sudah boleh bicara.
+Bicaralah, teks muncul di akhir setiap kalimat.
+Kalian bicara bersamaan…
+Mendengarkanmu…
+{0} sedang bicara…
+{0} sedang bicara…
+Seorang teman sedang bicara…
+Perbaiki
+Hapus
+Discord belum dibuka. Jalankan saja, Parlote akan menemukannya sendiri.
+Windows tidak bisa memisahkan Discord: Parlote mendengarkan semua suara PC. Matikan musik dan video.
+Suara PC tidak bisa didengarkan. Pastikan headphone atau speaker sudah terpasang.
+Mikrofonmu tidak merespons. Periksa di pengaturan, atau izinkan di Windows: Privasi, lalu Mikrofon.
+Pengenalan suara tidak mulai. Hentikan lalu mulai lagi. Kalau terus terjadi, buka ulang Parlote.
+Kartu grafis tidak merespons: teks akan datang terlambat.
+
+Apakah temanmu tahu?
+Banyak negara, termasuk Prancis, melarang menangkap ucapan pribadi seseorang tanpa persetujuan. Tanyakan dulu, misalnya dengan pesan ini:
+Aku punya aplikasi yang menulis apa yang kita bicarakan untuk mengelompokkan ide kita. Suaranya tetap di PC-ku dan tidak disimpan, tapi teksnya dikirim ke Claude, sebuah AI. Kalian setuju?
+Salin pesan
+Pesan disalin
+Pisahkan tiap suara dengan bot
+Mereka setuju, mulai
+Batal
+Hapus percakapan ini?
+Teks dan berkas catatan akan dihapus permanen.
+
+Claude mengelompokkan ide kalian
+Ide dikelompokkan menurut tema dan candaan dilewatkan. Biasanya kurang dari satu menit.
+Bagaimana kamu mau mengelompokkan ide?
+Dengan langganan Claude
+Semuanya berjalan sendiri, tanpa menyalin apa pun. Claude Code harus dipasang: jendela hitam akan terbuka, dan setelah selesai, kembali ke sini.
+Pasang Claude Code
+Coba lagi
+Dengan akun Claude gratis
+Kamu menyalin percakapan ke claude.ai, lalu membawa jawabannya ke Parlote. Perkirakan paling lama satu jam percakapan.
+Pakai akun gratisku
+Hubungkan Claude Code ke akunmu
+Perlu langganan Claude. Jendela hitam akan terbuka dan membawamu ke halaman masuk. Setelah masuk, tutup lalu kembali ke sini.
+Masuk
+Aku punya akun gratis
+Pengelompokan gagal
+Pengelompokan lain sedang berjalan. Tunggu sampai selesai.
+Claude Code menjawab:
+Tidak ada sama sekali.
+Pakai claude.ai
+Claude menjawab dalam format yang tidak terduga.
+Parlote tidak bisa menghubungi Claude Code.
+Kelompokkan dengan akun Claude milikmu
+Akun gratis sudah cukup. Setelah itu Parlote mengelompokkan ide menurut tema.
+Percakapan ini berisi lebih dari satu jam ucapan. Dengan akun gratis, Claude bisa menolaknya atau berhenti sebelum selesai.
+Aku punya langganan
+Salin percakapan
+Parlote menyalinnya bersama petunjuk, lalu membuka claude.ai di peramban.
+Salin dan buka Claude
+Salin lagi
+Tempel di Claude
+Tekan Ctrl + V di kotak pesan, lalu kirim. Kalau teksnya berubah menjadi lampiran, tulis “Kelompokkan ini” di sampingnya.
+Bawa kembali jawabannya
+Setelah Claude selesai, klik ikon salin di bawah jawabannya. Kembali ke sini lalu tempel.
+Tempel jawaban
+Teks yang disalin masih milik Parlote. Salin jawaban Claude dengan ikon salin di bawah pesan.
+Akhir jawaban tidak ada. Tunggu Claude selesai menulis, lalu salin semuanya.
+Teks yang disalin bukan jawaban Claude. Salin dengan ikon salin di bawah pesan, lalu coba lagi.
+
+Ide akan dikelompokkan di akhir
+Tidak perlu terpaku pada satu topik: di akhir, Claude menaruh setiap ide di temanya. Kamu juga bisa mengelompokkan yang sudah dibicarakan sekarang.
+Kelompokkan sekarang
+Ide belum dikelompokkan
+Tidak ada ide untuk dibuat dalam panggilan ini
+Semua teks ada di tab Percakapan. Sorot sebuah kalimat agar Claude tahu itu penting, lalu kelompokkan lagi.
+Kelompokkan lagi
+Kelompokkan lagi dengan lanjutannya
+Kelompokkan menurut tema
+Fitur baru
+Bug
+Antarmuka
+Lainnya
+Masukkan ke prompt atau keluarkan
+Harus diputuskan: {0}
+Belum diputuskan
+Lihat bagiannya
+Ganti tema
+Tema baru…
+1 ide
+{0} ide
+1 ide ditolak
+{0} ide ditolak
+Ganti nama
+Nama tema
+Salin tema ini
+Disalin
+Menyalin prompt yang hanya berisi tema ini
+Proyek tanpa nama
+Nama proyek
+
+Tema untuk dimasukkan ke prompt
+Jumlah prompt
+Satu prompt
+Satu per tema
+Tema sebelumnya
+Tema berikutnya
+Teks prompt
+Salin prompt
+Semua
+{0} dari {1}
+Centang sebuah tema atau klik sebuah ide untuk memasukkannya ke prompt.
+Prompt muncul di sini setelah ide dikelompokkan.
+Mulai lagi dari ide
+Diubah manual
+Salin “{0}”
+Prompt disalin, tempel di Claude Code
+Disalin, itu yang terakhir
+Disalin. Berikutnya: {0}
+
+Mikrofonku
+Bawaan Windows
+Suara teman-temanku
+Hanya Discord
+Semua suara PC (Discord di peramban)
+Bot Discord (memisahkan tiap suara)
+Kami bicara
+Tambah bahasa
+Semua bahasa
+Makin sedikit bahasa, makin jarang Parlote keliru.
+Kata yang harus dikenali dengan tepat
+Nama proyek, alat, atau game, dipisahkan koma.
+Pengelompokan ide
+Otomatis, dengan langganan Claude
+Bahasa prompt
+Bahasa Parlote
+Namaku di catatan
+Tutup
+Buka folder catatan
+
+Bot Discord
+Bot masuk ke kanal suaramu dan menerima suara setiap orang secara terpisah. Bot tidak bisa masuk ke panggilan pribadi.
+Atur bot
+Botku: {0}
+Akun Discord: {0}
+Hubungkan akun Discord milikmu
+Peramban terbuka dan Discord meminta izinmu. Parlote hanya melihat namamu, tidak pernah kata sandi atau pesanmu.
+Masuk dengan Discord
+Membuka Discord…
+Mulai dari awal
+Selesaikan di peramban, lalu kembali ke sini.
+Terhubung: {0}
+Tambahkan bot ke servermu
+Sekali untuk setiap server, oleh orang yang mengelolanya. Pilih server, lalu klik “Izinkan”.
+Tambahkan ke server
+Selesai
+Keluar
+Pakai botku sendiri
+Pakai bot Parlote
+Lupakan bot ini
+Buat bot
+Discord terbuka di peramban. Beri nama bot, lalu klik “Create”.
+Buka situs Discord
+Tempel tokennya
+Di kiri, klik “Bot”, lalu “Reset Token”, dan salin tokennya. Jangan berikan ke siapa pun: token itu bisa mengendalikan bot.
+Token bot
+Periksa token
+Memeriksa…
+Token disimpan di PC ini, dilindungi Windows.
+Bot ada di: {0}
+Beres
+Ini bukan token bot. Salin yang muncul setelah “Reset Token”.
+Discord menolak token ini. Lakukan lagi “Reset Token” dan salin yang baru. Kamu juga bisa memakai bot Parlote.
+Tidak ada jawaban. Periksa koneksi internetmu lalu coba lagi.
+Windows tidak bisa melindungi token. Mulai ulang PC lalu coba lagi.
+Bot tidak bisa mulai. Mungkin antivirus memblokirnya.
+Bot Parlote belum dibuka untuk semua orang. Sementara itu, kamu bisa memakai botmu sendiri.
+
+Bot sedang terhubung ke Discord…
+Bot masuk ke kanal “{0}”…
+Bot tidak bisa masuk ke kanal. Beri izin untuk terhubung, lalu keluar dari kanal dan kembali.
+Masuk ke kanal suara: bot akan datang sendiri.
+Kalau bot tidak datang, berarti belum ada di server itu.
+Tambahkan bot
+Bot sudah mendengarkan di server ini, untuk {0}. Setelah itu bot akan datang kepadamu.
+Bot tidak ada di server mana pun. Tambahkan dari pengaturan.
+Seseorang mengeluarkan bot dari kanal. Agar bot kembali, keluar dari kanal lalu masuk lagi.
+Koneksi ke Discord terputus. Bot mencoba lagi sendiri.
+Discord menolak token bot. Masukkan lagi dari pengaturan.
+Akun Discord milikmu tidak lagi terhubung ke Parlote. Hentikan, lalu hubungkan lagi dari pengaturan.
+Parlote sudah mencatat di PC lain dengan akun Discord milikmu.
+Terlalu banyak orang memakai bot saat ini. Coba lagi sebentar lagi.
+Bot Parlote tidak merespons. Coba lagi nanti, atau pilih “Hanya Discord” di pengaturan.
+Bot berhenti. Hentikan, lalu mulai mencatat lagi.
+Bot tidak boleh menulis di obrolan kanal, jadi temanmu tidak bisa memberi persetujuan. Beri izin itu di Discord.
+{0} belum mengeklik “Setuju” di obrolan kanal “{1}”. Suara ini tidak dicatat.
+{0} belum mengeklik “Setuju” di obrolan kanal “{1}”. Suara-suara ini tidak dicatat.
+
+Setuju
+Jangan catat aku
+Parlote mencatat panggilan ini untuk {0}.
+Suaramu menjadi teks di PC orang itu. Suara tidak pernah direkam. Setelah itu teksnya dikelompokkan oleh Claude, sebuah AI.
+Hanya yang mengeklik “Setuju” yang dicatat. Kamu bisa berubah pikiran kapan saja.
+Dicatat: {0}
+Tidak dicatat: {0}
+Parlote berhenti mencatat.
+Parlote tidak bisa masuk ke kanal ini.
+
+Percakapan {0}
+Ide yang dikelompokkan
+harus diputuskan
+ditolak
+Model tidak bisa ditulis ke disk.
+Koneksi terputus. Jalankan lagi: unduhan akan berlanjut dari tempat berhentinya.
+Disk penuh: perlu sekitar 600 MB ruang kosong.
+Hugging Face menjawab {0}. Coba lagi beberapa menit lagi.
+Tidak bisa membuka huggingface.co. Periksa koneksi internetmu.
+Berkas yang diterima rusak dan sudah dihapus. Mulai lagi unduhannya.
+Windows tidak bisa menjalankan Claude Code.
+Claude tidak menjawab dalam empat menit.
+Beres, kamu sudah terhubung
+Kamu bisa menutup tab ini dan kembali ke Parlote.
+Gagal masuk
+Kembali ke Parlote dan klik lagi “Masuk dengan Discord”.
+Parlote tidak bisa mulai: Windows menolak membuka port lokal.
+
+Aku ingin mengembangkan proyekku {0}.
+Aku ingin membuat proyek baru {0}.
+Aku ingin mengerjakan tema {0} di proyekku {1}.
+Ini ide yang dipilih.
+Ini ide-ide yang dipilih, sesuai urutan yang ingin kukerjakan.
+bug yang harus diperbaiki
+Sebelum menulis kode:
+Tetap di tema ini. Yang lain akan datang di permintaan lain: {0}.
+Lihat kode proyeknya dan beri tahu aku dalam beberapa baris apa yang kamu pahami.
+Beri tahu aku dalam beberapa baris apa yang kamu pahami dan teknologi apa yang kamu sarankan.
+Ajukan pertanyaan bertanda “Harus diputuskan”, dan selain itu hanya yang membuatmu tidak bisa lanjut.
+Untuk bug, cari dulu penyebabnya dan jelaskan kepadaku.
+Untuk semua yang terlihat di layar, tunjukkan dulu rancangannya.
+Usulkan rencana singkat, lalu tunggu persetujuanku sebelum mengubah berkas.

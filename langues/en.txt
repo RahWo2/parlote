@@ -1,0 +1,269 @@
+Back to the home screen
+Your conversations will appear here.
+Settings
+Conversation title
+Delete
+Start taking notes
+Me
+Friends
+Ideas
+Conversation
+Conversations
+Sort the ideas
+Prompt for Claude Code
+Toss ideas around, leave with a prompt.
+Parlote listens to your Discord call, groups the ideas by theme and turns them into prompts for Claude Code.
+In the middle of a game, {0} marks the last minute as important.
+Back to the current conversation
+I’m alone
+One last thing to install
+To write down what you say without sending the audio over the Internet, Parlote needs a speech recognition model: Whisper, by OpenAI, downloaded once from Hugging Face.
+Download ({0} MB)
+{0} MB of {1} MB
+Pause
+Restart the download
+Today at {0}
+Yesterday at {0}
+{0} at {1}
+In progress
+1 sentence
+{0} sentences
+Parlote is listening
+
+Stop
+Finishing up…
+Speech recognition is getting ready, you can already talk.
+Talk, the text appears at the end of each sentence.
+You’re talking at the same time…
+I’m listening…
+{0} is talking…
+{0} are talking…
+A friend is talking…
+Edit
+Delete
+Discord isn’t open. Start it, and Parlote will find it on its own.
+Windows can’t isolate Discord: Parlote is listening to all the sound on this PC. Turn off music and videos.
+Can’t listen to this PC’s sound. Check that a headset or speakers are plugged in.
+Your microphone isn’t responding. Check it in the settings, or allow it in Windows: Privacy, then Microphone.
+Speech recognition didn’t start. Stop, then start again. If it keeps happening, restart Parlote.
+The graphics card isn’t responding: the text will arrive late.
+
+Do your friends know?
+Many countries, including France, forbid capturing someone’s private words without their consent. Ask them first, with this message for example:
+I have an app that writes down what we say to sort our ideas. The audio stays on my PC and isn’t kept, but the text is sent to Claude, an AI. Are you all OK with that?
+Copy the message
+Message copied
+Separate each voice with a bot
+They agree, start
+Cancel
+Delete this conversation?
+The text and the notes file will be erased for good.
+
+Claude is sorting your ideas
+It groups your ideas by theme and leaves the jokes out. This usually takes less than a minute.
+How do you want to sort the ideas?
+With a Claude subscription
+Sorting is automatic, nothing to copy. You need to install Claude Code: a black window opens, and when it’s done, come back here.
+Install Claude Code
+Try again
+With a free Claude account
+You copy the conversation into claude.ai, then bring the answer back to Parlote. Count on one hour of conversation at most.
+Use my free account
+Connect Claude Code to your account
+You need a Claude subscription. A black window will open and guide you to the sign-in page. Once you’re signed in, close it and come back here.
+Sign in
+I have a free account
+The sorting didn’t work
+Another sorting is already running. Wait for it to finish.
+Claude Code answered:
+Nothing at all.
+Use claude.ai instead
+Claude answered in an unexpected format.
+Parlote couldn’t reach Claude Code.
+Sort with your Claude account
+A free account is enough. Parlote then groups the ideas by theme.
+This conversation has more than an hour of speech. With a free account, Claude may refuse it or stop before the end.
+I have a subscription
+Copy the conversation
+Parlote copies it with the sorting instructions, then opens claude.ai in your browser.
+Copy and open Claude
+Copy again
+Paste it into Claude
+Press Ctrl + V in the message box, then send. If the text turns into an attachment, type “Sort this” next to it.
+Bring back the answer
+When Claude is done, click the copy icon under its answer. Come back here and paste it.
+Paste the answer
+The copied text is still the one from Parlote. Copy Claude’s answer with the copy icon under its message.
+The end of the answer is missing. Wait until Claude has finished writing, then copy all of it.
+The copied text isn’t Claude’s answer. Copy it with the copy icon under its message, then try again.
+
+Ideas will be sorted at the end
+No need to stay on one subject: at the end, Claude puts each idea in its theme. You can also sort what has been said so far.
+Sort now
+The ideas aren’t sorted yet
+No idea to build in this call
+All the text is in the Conversation tab. Highlight a sentence to tell Claude it matters, then sort again.
+Sort again
+Sort again with the rest
+Group by theme
+New feature
+Bug
+Interface
+Other
+Add to the prompt, or remove
+To decide: {0}
+Not settled yet
+See the passage
+Change theme
+New theme…
+1 idea
+{0} ideas
+1 rejected idea
+{0} rejected ideas
+Rename
+Theme name
+Copy this theme
+Copied
+Copies a prompt with this theme only
+Unnamed project
+Project name
+
+Themes to put in the prompt
+Number of prompts
+One prompt
+One per theme
+Previous theme
+Next theme
+Prompt text
+Copy the prompt
+Everything
+{0} of {1}
+Tick a theme or click an idea to add it to the prompt.
+The prompt appears here once the ideas are sorted.
+Start over from the ideas
+Edited by hand
+Copy “{0}”
+Prompt copied, paste it into Claude Code
+Copied, that was the last one
+Copied. Next: {0}
+
+My microphone
+Windows default
+My friends’ voices
+Discord only
+All sound on this PC (Discord in the browser)
+Discord bot (separates each voice)
+We speak
+Add a language
+All languages
+With fewer languages, Parlote makes fewer mistakes.
+Words to get right
+Names of projects, tools or games, separated by commas.
+Sorting the ideas
+Automatic, with a Claude subscription
+Prompt language
+Parlote’s language
+My name in the notes
+Close
+Open the notes folder
+
+The Discord bot
+It joins your voice channel and receives each person’s voice separately. It can’t enter private calls.
+Set up the bot
+My bot: {0}
+Discord account: {0}
+Connect your Discord account
+Your browser opens and Discord asks for your permission. Parlote only sees your name, never your password or your messages.
+Sign in with Discord
+Opening Discord…
+Start over
+Finish in your browser, then come back here.
+Connected: {0}
+Add the bot to your server
+To do once per server, by someone who manages it. Choose the server, then click “Authorize”.
+Add to a server
+Done
+Sign out
+Use my own bot
+Use the Parlote bot
+Forget this bot
+Create the bot
+Discord opens in your browser. Give the bot a name, then click “Create”.
+Open the Discord site
+Paste its token
+On the left, click “Bot”, then “Reset Token”, and copy the token. Don’t give it to anyone: it controls the bot.
+Bot token
+Check the token
+Checking…
+It’s saved on this PC, protected by Windows.
+It’s on: {0}
+Done
+That isn’t a bot token. Copy the one shown after “Reset Token”.
+Discord rejects this token. Do “Reset Token” again, then copy the new one. You can also use the Parlote bot.
+No answer. Check your Internet connection, then try again.
+Windows couldn’t protect the token. Restart the PC, then try again.
+The bot couldn’t start. Your antivirus may have blocked it.
+The Parlote bot isn’t open to everyone yet. In the meantime, you can use your own bot.
+
+The bot is connecting to Discord…
+The bot is joining the “{0}” channel…
+The bot couldn’t enter the channel. Give it permission to connect, then leave the channel and come back.
+Join a voice channel: the bot will join you on its own.
+If it doesn’t come, it isn’t on that server yet.
+Add the bot
+The bot is already listening on this server, for {0}. It will join you afterwards.
+The bot isn’t on any server. Add it from the settings.
+Someone removed the bot from the channel. To bring it back, leave the channel and come back.
+The connection to Discord dropped. The bot is trying again on its own.
+Discord rejects the bot token. Enter it again from the settings.
+Your Discord account is no longer connected to Parlote. Stop, then reconnect it from the settings.
+Parlote is already taking notes on another PC with your Discord account.
+Too many people are using the bot right now. Try again a bit later.
+The Parlote bot isn’t responding. Try again later, or choose “Discord only” in the settings.
+The bot has stopped. Stop, then start taking notes again.
+The bot isn’t allowed to write in the channel’s text chat, so your friends can’t give their consent. Give it that permission in Discord.
+{0} hasn’t clicked “I agree” yet in the text chat of the “{1}” channel. Their voice isn’t written down.
+{0} haven’t clicked “I agree” yet in the text chat of the “{1}” channel. Their voices aren’t written down.
+
+I agree
+Leave me out
+Parlote is taking notes of this call for {0}.
+Your voice becomes text on their PC. The audio is never recorded. The text is then sorted by Claude, an AI.
+Only people who click “I agree” are written down. You can change your mind at any time.
+Written down: {0}
+Not written down: {0}
+Parlote has stopped taking notes.
+Parlote couldn’t enter this channel.
+
+Conversation of {0}
+Sorted ideas
+to decide
+rejected
+Can’t write the model to the disk.
+The connection was cut. Start again: the download will pick up where it left off.
+The disk is full: about 600 MB of free space is needed.
+Hugging Face answered {0}. Try again in a few minutes.
+Can’t reach huggingface.co. Check the Internet connection.
+The downloaded file was damaged and has been deleted. Start the download again.
+Windows couldn’t start Claude Code.
+Claude didn’t answer within four minutes.
+All set, you’re connected
+You can close this tab and go back to Parlote.
+The sign-in didn’t work
+Go back to Parlote and click “Sign in with Discord” again.
+Parlote couldn’t start: Windows refuses to open a local port.
+
+I want to improve my project {0}.
+I want to create a new project {0}.
+I want to work on the {0} theme of my project {1}.
+Here is the idea I kept.
+Here are the ideas I kept, in the order I want them done.
+bug to fix
+Before coding:
+Stay on this theme. The others will come in another request: {0}.
+Look at the project’s code and tell me in a few lines what you understood.
+Tell me in a few lines what you understood and which technologies you recommend.
+Ask me the questions marked “To decide”, plus only those that block you.
+For a bug, find the cause first and explain it to me.
+For anything visible on screen, show me a mockup first.
+Suggest a short plan, then wait for my approval before changing any files.

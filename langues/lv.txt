@@ -1,0 +1,269 @@
+Atpakaļ uz sākumu
+Šeit parādīsies tavas sarunas.
+Iestatījumi
+Sarunas nosaukums
+Dzēst
+Sākt pierakstīt
+Es
+Draugi
+Idejas
+Saruna
+Sarunas
+Sakārtot idejas
+Uzvedne programmai Claude Code
+Metiet idejas, aizej ar gatavu uzvedni.
+Parlote klausās jūsu Discord sarunu, sagrupē idejas pa tēmām un pārvērš tās uzvednēs programmai Claude Code.
+Spēles vidū {0} atzīmē pēdējo minūti kā svarīgu.
+Atpakaļ uz notiekošo sarunu
+Esmu viens
+Jāinstalē vēl viena lieta
+Lai pierakstītu jūsu teikto, nesūtot skaņu internetā, Parlote vajag runas atpazīšanas modeli: OpenAI Whisper, ko vienu reizi lejupielādē no Hugging Face.
+Lejupielādēt ({0} MB)
+{0} MB no {1} MB
+Apturēt uz laiku
+Atsākt lejupielādi
+Šodien {0}
+Vakar {0}
+{0}, {1}
+Notiek
+1 teikums
+Teikumi: {0}
+Parlote klausās
+
+Apturēt
+Pabeidzu rakstīt…
+Atpazīšana gatavojas, jau varat runāt.
+Runā, teksts parādās katra teikuma beigās.
+Jūs runājat vienlaikus…
+Klausos tevī…
+Runā {0}…
+Runā {0}…
+Runā draugs…
+Labot
+Dzēst
+Discord nav atvērts. Palaid to, Parlote pats to atradīs.
+Windows nevar nodalīt Discord: Parlote klausās visu datora skaņu. Izslēdz mūziku un video.
+Nevar klausīties datora skaņu. Pārbaudi, vai ir pievienotas austiņas vai skaļruņi.
+Tavs mikrofons neatbild. Pārbaudi to iestatījumos vai atļauj to Windows: Konfidencialitāte, tad Mikrofons.
+Runas atpazīšana nesākās. Apturi un sāc no jauna. Ja tas atkārtojas, restartē Parlote.
+Videokarte neatbild: teksts kavēsies.
+
+Vai tavi draugi zina?
+Daudzas valstis, tostarp Francija, aizliedz fiksēt kāda privātus vārdus bez piekrišanas. Pajautā iepriekš, piemēram, ar šo ziņu:
+Man ir lietotne, kas pieraksta mūsu teikto, lai sakārtotu mūsu idejas. Skaņa paliek manā datorā un netiek saglabāta, bet teksts tiek nosūtīts Claude, mākslīgajam intelektam. Vai piekrītat?
+Kopēt ziņu
+Ziņa nokopēta
+Nodalīt katru balsi ar botu
+Viņi piekrīt, sākt
+Atcelt
+Vai dzēst šo sarunu?
+Teksts un piezīmju fails tiks dzēsti neatgriezeniski.
+
+Claude kārto jūsu idejas
+Sagrupē idejas pa tēmām un izlaiž jokus. Parasti tas aizņem mazāk par minūti.
+Kā gribi sakārtot idejas?
+Ar Claude abonementu
+Viss notiek pats, neko nekopējot. Jāinstalē Claude Code: atvērsies melns logs, un, kad tas beidzis, atgriezies šeit.
+Instalēt Claude Code
+Mēģināt vēlreiz
+Ar bezmaksas Claude kontu
+Tu iekopē sarunu claude.ai un atnes atbildi atpakaļ uz Parlote. Rēķinies ar ne vairāk kā stundu sarunas.
+Izmantot manu bezmaksas kontu
+Savieno Claude Code ar savu kontu
+Vajadzīgs Claude abonements. Atvērsies melns logs un aizvedīs līdz pieteikšanās lapai. Kad esi pieteicies, aizver to un atgriezies šeit.
+Pieteikties
+Man ir bezmaksas konts
+Sakārtot neizdevās
+Jau notiek cita kārtošana. Pagaidi, līdz tā beidzas.
+Claude Code atbildēja:
+Pilnīgi neko.
+Izmantot claude.ai
+Claude atbildēja negaidītā formātā.
+Parlote neizdevās sasniegt Claude Code.
+Sakārto ar savu Claude kontu
+Pietiek ar bezmaksas kontu. Pēc tam Parlote sagrupē idejas pa tēmām.
+Šajā sarunā ir vairāk nekā stunda runas. Ar bezmaksas kontu Claude var to noraidīt vai apstāties pirms beigām.
+Man ir abonements
+Nokopē sarunu
+Parlote to nokopē kopā ar norādēm un atver claude.ai pārlūkā.
+Kopēt un atvērt Claude
+Kopēt vēlreiz
+Ielīmē to Claude
+Ziņas laukā nospied Ctrl + V un nosūti. Ja teksts kļūst par pielikumu, blakus uzraksti „Sakārto šo”.
+Atnes atbildi
+Kad Claude ir beidzis, noklikšķini uz kopēšanas ikonas zem atbildes. Atgriezies šeit un ielīmē to.
+Ielīmēt atbildi
+Nokopētais teksts joprojām ir no Parlote. Nokopē Claude atbildi ar kopēšanas ikonu zem ziņas.
+Trūkst atbildes beigu. Pagaidi, līdz Claude beidz rakstīt, un tad nokopē visu.
+Nokopētais teksts nav Claude atbilde. Nokopē to ar kopēšanas ikonu zem ziņas un mēģini vēlreiz.
+
+Idejas tiks sakārtotas beigās
+Nav jāpaliek pie viena temata: beigās Claude ieliek katru ideju tās tēmā. Vari arī jau tagad sakārtot to, kas ir pateikts.
+Kārtot tagad
+Idejas vēl nav sakārtotas
+Šajā sarunā nav ideju, ko veidot
+Viss teksts ir cilnē Saruna. Izcel teikumu, lai Claude zinātu, ka tas ir svarīgs, un kārto vēlreiz.
+Kārtot vēlreiz
+Kārtot vēlreiz ar pārējo
+Grupēt pa tēmām
+Jauna funkcija
+Kļūda
+Saskarne
+Cits
+Pievienot uzvednei vai izņemt
+Jāizlemj: {0}
+Vēl nav izlemts
+Skatīt fragmentu
+Mainīt tēmu
+Jauna tēma…
+1 ideja
+Idejas: {0}
+1 noraidīta ideja
+Noraidītās idejas: {0}
+Pārdēvēt
+Tēmas nosaukums
+Kopēt šo tēmu
+Nokopēts
+Nokopē uzvedni tikai ar šo tēmu
+Projekts bez nosaukuma
+Projekta nosaukums
+
+Tēmas, ko likt uzvednē
+Uzvedņu skaits
+Viena uzvedne
+Pa vienai katrai tēmai
+Iepriekšējā tēma
+Nākamā tēma
+Uzvednes teksts
+Kopēt uzvedni
+Viss
+{0} no {1}
+Atzīmē tēmu vai noklikšķini uz idejas, lai to pievienotu uzvednei.
+Uzvedne parādīsies šeit, kad idejas būs sakārtotas.
+Sākt atkal no idejām
+Labots ar roku
+Kopēt „{0}”
+Uzvedne nokopēta, ielīmē to Claude Code
+Nokopēts, tā bija pēdējā
+Nokopēts. Nākamā: {0}
+
+Mans mikrofons
+Windows noklusējums
+Manu draugu balsis
+Tikai Discord
+Visa datora skaņa (Discord pārlūkā)
+Discord bots (nodala katru balsi)
+Mēs runājam
+Pievienot valodu
+Visas valodas
+Jo mazāk valodu, jo retāk Parlote kļūdās.
+Vārdi, kas jāatpazīst precīzi
+Projektu, rīku vai spēļu nosaukumi, atdalīti ar komatiem.
+Ideju kārtošana
+Automātiska, ar Claude abonementu
+Uzvednes valoda
+Parlote valoda
+Mans vārds piezīmēs
+Aizvērt
+Atvērt piezīmju mapi
+
+Discord bots
+Tas pievienojas tavam balss kanālam un saņem katra balsi atsevišķi. Privātās sarunās tas nevar ieiet.
+Iestatīt botu
+Mans bots: {0}
+Discord konts: {0}
+Savieno savu Discord kontu
+Atveras pārlūks, un Discord lūdz tavu atļauju. Parlote redz tikai tavu vārdu, nekad paroli vai ziņas.
+Pieteikties ar Discord
+Atveru Discord…
+Sākt no jauna
+Pabeidz pārlūkā un atgriezies šeit.
+Savienots: {0}
+Pievieno botu savam serverim
+Reizi katram serverim, to dara kāds, kas to pārvalda. Izvēlies serveri un noklikšķini uz „Autorizēt”.
+Pievienot serverim
+Gatavs
+Izrakstīties
+Izmantot savu botu
+Izmantot Parlote botu
+Aizmirst šo botu
+Izveido botu
+Discord atveras pārlūkā. Dod botam vārdu un noklikšķini uz „Create”.
+Atvērt Discord vietni
+Ielīmē tā atslēgu
+Kreisajā pusē noklikšķini uz „Bot”, tad „Reset Token”, un nokopē atslēgu. Nedod to nevienam: ar to var vadīt botu.
+Bota atslēga
+Pārbaudīt atslēgu
+Pārbaudu…
+Tā ir saglabāta šajā datorā, Windows aizsardzībā.
+Tas ir šeit: {0}
+Izdarīts
+Tā nav bota atslēga. Nokopē to, kas parādās pēc „Reset Token”.
+Discord noraida šo atslēgu. Atkārto „Reset Token” un nokopē jauno. Vari izmantot arī Parlote botu.
+Nav atbildes. Pārbaudi interneta savienojumu un mēģini vēlreiz.
+Windows nevarēja aizsargāt atslēgu. Restartē datoru un mēģini vēlreiz.
+Bots nevarēja palaisties. Iespējams, to bloķēja antivīruss.
+Parlote bots vēl nav atvērts visiem. Pagaidām vari izmantot savu botu.
+
+Bots savienojas ar Discord…
+Bots ienāk kanālā „{0}”…
+Bots nevarēja ienākt kanālā. Atļauj tam savienoties, tad izej no kanāla un atgriezies.
+Ieej balss kanālā: bots atnāks pats.
+Ja tas neatnāk, tas vēl nav tajā serverī.
+Pievienot botu
+Bots šajā serverī jau klausās, pieraksta šim cilvēkam: {0}. Pēc tam tas nāks pie tevis.
+Bots nav nevienā serverī. Pievieno to iestatījumos.
+Kāds izņēma botu no kanāla. Lai tas atgrieztos, izej no kanāla un ienāc vēlreiz.
+Savienojums ar Discord pārtrūka. Bots pats mēģina vēlreiz.
+Discord noraida bota atslēgu. Ievadi to vēlreiz iestatījumos.
+Tavs Discord konts vairs nav savienots ar Parlote. Apturi un savieno to vēlreiz iestatījumos.
+Parlote jau pieraksta citā datorā ar tavu Discord kontu.
+Pašlaik botu izmanto pārāk daudz cilvēku. Mēģini nedaudz vēlāk.
+Parlote bots neatbild. Mēģini vēlāk vai iestatījumos izvēlies „Tikai Discord”.
+Bots apstājās. Apturi un sāc pierakstīt no jauna.
+Bots nedrīkst rakstīt kanāla tērzēšanā, tāpēc draugi nevar dot piekrišanu. Dod tam šīs tiesības Discord.
+{0} vēl nav noklikšķinājis „Piekrītu” kanāla „{1}” tērzēšanā. Šī balss netiek pierakstīta.
+{0} vēl nav noklikšķinājuši „Piekrītu” kanāla „{1}” tērzēšanā. Šīs balsis netiek pierakstītas.
+
+Piekrītu
+Mani nepierakstīt
+Parlote pieraksta šo sarunu šim cilvēkam: {0}.
+Tava balss viņa datorā kļūst par tekstu. Skaņa nekad netiek ierakstīta. Pēc tam tekstu sakārto Claude, mākslīgais intelekts.
+Tiek pierakstīti tikai tie, kas noklikšķina „Piekrītu”. Vari jebkurā brīdī pārdomāt.
+Tiek pierakstīti: {0}
+Netiek pierakstīti: {0}
+Parlote vairs nepieraksta.
+Parlote nevarēja ienākt šajā kanālā.
+
+Saruna {0}
+Sakārtotās idejas
+jāizlemj
+noraidīta
+Modeli nevar ierakstīt diskā.
+Savienojums pārtrūka. Palaid vēlreiz: lejupielāde turpināsies no tās pašas vietas.
+Disks ir pilns: vajag apmēram 600 MB brīvas vietas.
+Hugging Face atbildēja {0}. Mēģini vēlreiz pēc dažām minūtēm.
+Nevar sasniegt huggingface.co. Pārbaudi interneta savienojumu.
+Saņemtais fails bija bojāts un ir izdzēsts. Sāc lejupielādi vēlreiz.
+Windows nevarēja palaist Claude Code.
+Claude neatbildēja četru minūšu laikā.
+Gatavs, savienojums izveidots
+Vari aizvērt šo cilni un atgriezties Parlote.
+Pieteikties neizdevās
+Atgriezies Parlote un vēlreiz noklikšķini uz „Pieteikties ar Discord”.
+Parlote nevarēja palaisties: Windows neļauj atvērt lokālo portu.
+
+Es gribu attīstīt savu projektu {0}.
+Es gribu izveidot jaunu projektu {0}.
+Es gribu strādāt pie tēmas {0} savā projektā {1}.
+Šī ir izvēlētā ideja.
+Šīs ir izvēlētās idejas tādā secībā, kādā gribu tās īstenot.
+labojama kļūda
+Pirms programmēšanas:
+Paliec pie šīs tēmas. Pārējās būs citā pieprasījumā: {0}.
+Apskati projekta kodu un dažās rindās pastāsti, ko saprati.
+Dažās rindās pastāsti, ko saprati un kādas tehnoloģijas iesaki.
+Uzdod man jautājumus ar atzīmi „Jāizlemj” un bez tiem tikai tos, kas tevi kavē.
+Ja tā ir kļūda, vispirms atrodi cēloni un izskaidro to man.
+Visam, kas redzams ekrānā, vispirms parādi maketu.
+Piedāvā īsu plānu un pagaidi manu piekrišanu, pirms maini failus.
