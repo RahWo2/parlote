@@ -28,6 +28,8 @@ Your friends don't have to install anything. Parlote speaks [37 languages](#lang
 
 ## Guide
 
+The short version, with screenshots, is on the website: [English](https://rahwo2.github.io/parlote/guide.html), [Français](https://rahwo2.github.io/parlote/fr/guide.html), [Español](https://rahwo2.github.io/parlote/es/guide.html), [Deutsch](https://rahwo2.github.io/parlote/de/guide.html). Here is the detailed one.
+
 1. [Install Parlote](#1-install-parlote)
 2. [Connect the Discord bot](#2-connect-the-discord-bot)
 3. [Take notes of a call](#3-take-notes-of-a-call)

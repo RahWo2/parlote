@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Politique de confidentialité | Parlote</title>
+<meta name="description" content="Politique de confidentialité, Parlote">
+<meta property="og:title" content="Politique de confidentialité | Parlote">
+<meta property="og:description" content="Lancez des idées sur Discord, repars avec un prompt pour Claude Code.">
+<meta property="og:image" content="https://rahwo2.github.io/parlote/img/fr/og.jpg">
+<link rel="canonical" href="https://rahwo2.github.io/parlote/fr/privacy.html">
+<link rel="alternate" hreflang="en" href="https://rahwo2.github.io/parlote/privacy.html">
+<link rel="alternate" hreflang="fr" href="https://rahwo2.github.io/parlote/fr/privacy.html">
+<link rel="alternate" hreflang="es" href="https://rahwo2.github.io/parlote/es/privacy.html">
+<link rel="alternate" hreflang="de" href="https://rahwo2.github.io/parlote/de/privacy.html">
+<link rel="alternate" hreflang="x-default" href="https://rahwo2.github.io/parlote/privacy.html">
+<link rel="icon" href="../icone.png">
+<link rel="stylesheet" href="../site.css">
+</head>
+<body class="juridique">
+<a class="passer" href="#contenu">Aller au contenu</a>
+<header class="large">
+  <nav class="barre"><a class="marque" href="./">Parlote</a><a href="guide.html">Guide</a><a href="https://github.com/RahWo2/parlote">Code source</a><details class="langue"><summary aria-label="Langue: Français">Français</summary><ul><li><a href="../privacy.html" lang="en" hreflang="en">English</a></li><li><a href="../fr/privacy.html" lang="fr" hreflang="fr" aria-current="true">Français</a></li><li><a href="../es/privacy.html" lang="es" hreflang="es">Español</a></li><li><a href="../de/privacy.html" lang="de" hreflang="de">Deutsch</a></li></ul></details></nav>
+  <div class="titre"><h1>Politique de confidentialité</h1><p>Dernière mise à jour : 27 décembre 2026</p></div>
+</header>
+<main id="contenu" class="papier"><div class="texte">
+<div class="court">
+<p><b>En bref</b></p>
+<ul>
+<li>Ta voix devient du texte sur le PC de la personne qui prend les notes. Le son n’est jamais enregistré et ne passe jamais par le serveur de Parlote.</li>
+<li>Avec le bot Discord, seuls ceux qui cliquent sur « J’accepte » sont notés.</li>
+<li>Le serveur de Parlote garde seulement l’identifiant Discord et le nom affiché des personnes qui se connectent.</li>
+<li>Il n’y a ni publicité ni pistage, et aucune donnée n’est vendue.</li>
+</ul>
+</div>
+
+<h2>Qui est concerné</h2>
+<p>Parlote est une appli Windows gratuite avec un bot Discord. Elle prend des notes d’appels vocaux, trie les idées et prépare des prompts pour Claude Code. Elle est faite par RahWo2, un développeur particulier basé en France, responsable des données gardées sur le serveur de Parlote.</p>
+<p>Ici, le <b>preneur de notes</b> est la personne qui lance Parlote sur son PC. Les <b>participants</b> sont les autres personnes de l’appel.</p>
+<p>L’appli permet aussi d’utiliser son propre bot Discord à la place du bot commun. Dans ce cas, le serveur de Parlote n’est pas du tout utilisé.</p>
+
+<h2>Ce que garde le serveur de Parlote</h2>
+<p>Ce serveur sert uniquement à faire marcher le bot commun.</p>
+<div class="tab"><table>
+<tr><th>Donnée</th><th>Pourquoi</th><th>Combien de temps</th></tr>
+<tr><td>L’identifiant Discord et le nom affiché du preneur de notes, la date de dernière utilisation et une empreinte de sa clé de connexion</td><td>Pour le reconnaître et amener le bot dans son propre salon vocal</td><td>Jusqu’à ce qu’il clique sur « Se déconnecter » dans Parlote. Sinon, les comptes inutilisés depuis 180 jours sont effacés à la connexion suivante de n’importe qui</td></tr>
+<tr><td>Des codes de connexion temporaires</td><td>Pour terminer la connexion avec Discord</td><td>Ils ne marchent plus après 10 minutes au maximum, et sont effacés à la connexion suivante de n’importe qui</td></tr>
+<tr><td>Les serveurs et salons vocaux où se trouve le bot, les personnes présentes dans ces salons et qui a accepté</td><td>Pour afficher le message « J’accepte » et ne noter que les personnes d’accord</td><td>En mémoire seulement, pendant que le bot est utilisé</td></tr>
+</table></div>
+<p>À la connexion, Discord donne aussi au serveur une clé d’accès temporaire. Elle sert une fois, pour lire ton identifiant et ton nom, et n’est pas gardée. Parlote ne voit jamais ton mot de passe Discord, et le bot ne lit pas tes messages.</p>
+
+<h2>Ce qui reste sur le PC du preneur de notes</h2>
+<ul>
+<li><b>Le texte des appels,</b> avec le nom des personnes qui ont accepté, les idées triées et les prompts. Le preneur de notes peut supprimer chaque conversation dans l’appli.</li>
+<li><b>La liste des personnes qui ont accepté,</b> avec leur identifiant et leur nom Discord. Elle leur évite d’accepter à chaque appel avec le même preneur de notes. Cliquer sur le bouton de refus dans le message du bot te retire de cette liste.</li>
+<li><b>Les réglages,</b> et la clé de connexion, protégée par Windows.</li>
+</ul>
+<p>RahWo2 n’a accès à rien de tout cela. La voix d’une personne qui n’a pas accepté est jetée dès son arrivée, sans être décodée ni transformée en texte.</p>
+<p>Parlote peut aussi s’utiliser sans le bot. L’appli écoute alors le son de Discord sur le PC du preneur de notes, qui doit demander l’accord de tout le monde.</p>
+
+<h2>Qui d’autre reçoit des données</h2>
+<ul>
+<li><b>Claude, d’Anthropic.</b> Pour trier les idées, le texte de l’appel et les noms sont envoyés à Claude, avec le compte du preneur de notes. Cela se fait à la fin de l’appel, ou quand il le demande. Le message du bot le dit avant que tu acceptes. La <a href="https://www.anthropic.com/legal/privacy">politique de confidentialité d’Anthropic</a> s’applique.</li>
+<li><b>Discord</b> transporte l’appel et affiche le message du bot, qui liste le nom des personnes présentes dans le salon vocal. Quand la prise de notes s’arrête, une courte phrase remplace cette liste. La <a href="https://discord.com/privacy">politique de confidentialité de Discord</a> s’applique.</li>
+<li><b>Cloudflare</b> héberge le serveur de Parlote. Il lui est demandé de garder les données en Europe de l’Ouest. Comme tout hébergeur, Cloudflare traite l’adresse IP des personnes qui se connectent. La <a href="https://www.cloudflare.com/privacypolicy/">politique de confidentialité de Cloudflare</a> s’applique.</li>
+<li><b>GitHub</b> héberge ce site et le téléchargement, et <b>Hugging Face</b> héberge le modèle de reconnaissance vocale téléchargé au premier lancement. Ils voient l’adresse IP de la personne qui télécharge.</li>
+</ul>
+<p>Certaines de ces entreprises sont aux États-Unis. Parlote ne partage les données avec personne d’autre, ne s’en sert pas pour la publicité et ne s’en sert pas pour entraîner des IA.</p>
+
+<h2>Ce qui autorise tout cela</h2>
+<p>Pour le preneur de notes, les données sont nécessaires au service qu’il a demandé. Pour les participants, la prise de notes repose sur leur accord, qu’ils peuvent retirer à tout moment. Le bot a aussi besoin de voir qui est dans le salon pour demander cet accord : cela repose sur un intérêt légitime, respecter le choix de chacun.</p>
+
+<h2>Tes choix et tes droits</h2>
+<ul>
+<li><b>Tu t’es connecté avec Discord :</b> clique sur « Se déconnecter » dans Parlote, dans les réglages du bot. Ton identifiant et ton nom sont effacés du serveur tout de suite. Si tu t’es connecté sur plusieurs PC, déconnecte-toi sur chacun.</li>
+<li><b>Tu es dans un appel :</b> clique à tout moment sur le bouton de refus dans le message du bot. Ta voix n’est plus notée, tout de suite.</li>
+<li><b>Tes paroles sont dans les notes de quelqu’un :</b> demande-lui de les supprimer. Le serveur de Parlote ne les a pas.</li>
+</ul>
+<p>Tu peux demander à voir, corriger ou effacer les données gardées sur le serveur de Parlote, ou t’opposer à leur utilisation. Écris à <a href="mailto:parlote.contact@gmail.com">parlote.contact@gmail.com</a>. Si tu vis dans l’Union européenne, tu peux aussi te plaindre à ton autorité de protection des données. En France, c’est la <a href="https://www.cnil.fr/">CNIL</a>.</p>
+
+<h2>Âge</h2>
+<p>Le bot Discord n’est pas destiné aux moins de 13 ans, ni aux personnes qui n’ont pas l’âge minimum pour utiliser Discord dans leur pays.</p>
+
+<h2>Sécurité</h2>
+<p>Les connexions sont chiffrées. Le serveur garde seulement une empreinte de la clé de connexion, jamais la clé elle-même. Si quelqu’un accédait aux données sans autorisation, les personnes concernées et Discord seraient prévenus.</p>
+
+<h2>Changements</h2>
+<p>Si cette politique change, la nouvelle version est publiée ici avec sa date. Les anciennes versions restent visibles dans l’<a href="https://github.com/RahWo2/parlote/commits/main/docs/fr/privacy.html">historique de cette page</a>. Ce texte existe en anglais, français, espagnol et allemand. Si les versions diffèrent, c’est la française qui s’applique.</p>
+
+<h2>Contact</h2>
+<p>RahWo2 : <a href="mailto:parlote.contact@gmail.com">parlote.contact@gmail.com</a>.</p>
+</div></main>
+<footer class="large">
+  <p class="liens"><a href="guide.html">Guide</a><a href="privacy.html">Politique de confidentialité</a><a href="terms.html">Conditions d’utilisation</a><a href="mailto:parlote.contact@gmail.com">Contact</a><a href="https://github.com/RahWo2/parlote/blob/main/LICENSE">Code source, sous licence GNU GPL v3</a><a href="https://github.com/RahWo2/parlote/blob/main/THIRD-PARTY-LICENSES.md">Licences des composants</a></p>
+  <p>Projet personnel, sans lien avec Discord, Anthropic ou OpenAI.</p>
+</footer>
+<script>{const d=document.querySelector(".langue");d.addEventListener("click",e=>{const a=e.target.closest("a");if(!a)return;try{localStorage.setItem("langue",a.lang)}catch{}a.hash=location.hash});addEventListener("click",e=>{if(!d.contains(e.target))d.open=false});addEventListener("keydown",e=>{if(e.key==="Escape"&&d.open){d.open=false;d.firstElementChild.focus()}})}</script>
+</body>
+</html>

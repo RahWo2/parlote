@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Cómo usar Parlote</title>
+<meta name="description" content="Cómo usar Parlote en cinco pasos: instalar la aplicación, conectar el bot de Discord, tomar notas, ordenar las ideas y copiar el prompt.">
+<meta property="og:title" content="Cómo usar Parlote">
+<meta property="og:description" content="Lanzad ideas en Discord y sal con un prompt para Claude Code.">
+<meta property="og:image" content="https://rahwo2.github.io/parlote/img/es/og.jpg">
+<link rel="canonical" href="https://rahwo2.github.io/parlote/es/guide.html">
+<link rel="alternate" hreflang="en" href="https://rahwo2.github.io/parlote/guide.html">
+<link rel="alternate" hreflang="fr" href="https://rahwo2.github.io/parlote/fr/guide.html">
+<link rel="alternate" hreflang="es" href="https://rahwo2.github.io/parlote/es/guide.html">
+<link rel="alternate" hreflang="de" href="https://rahwo2.github.io/parlote/de/guide.html">
+<link rel="alternate" hreflang="x-default" href="https://rahwo2.github.io/parlote/guide.html">
+<link rel="icon" href="../icone.png">
+<link rel="stylesheet" href="../site.css">
+</head>
+<body>
+<a class="passer" href="#contenu">Ir al contenido</a>
+<header class="large">
+  <nav class="barre"><a class="marque" href="./">Parlote</a><a href="guide.html" aria-current="page">Guía</a><a href="https://github.com/RahWo2/parlote">Código fuente</a><details class="langue"><summary aria-label="Idioma: Español">Español</summary><ul><li><a href="../guide.html" lang="en" hreflang="en">English</a></li><li><a href="../fr/guide.html" lang="fr" hreflang="fr">Français</a></li><li><a href="../es/guide.html" lang="es" hreflang="es" aria-current="true">Español</a></li><li><a href="../de/guide.html" lang="de" hreflang="de">Deutsch</a></li></ul></details></nav>
+  <div class="titre"><h1>Cómo usar Parlote</h1><p>Cinco pasos. Los dos primeros solo se hacen una vez.</p><p><b>Necesitas</b> un PC con Windows 10 u 11, una cuenta de Claude (de pago o gratuita) y un servidor de Discord con un canal de voz.</p></div>
+</header>
+<main id="contenu" class="papier"><div class="large guide">
+<nav aria-label="Guía"><ol class="sommaire"><li><a href="#install"><span><span class="mots">Instala Parlote</span></span></a></li><li><a href="#bot"><span><span class="mots">Conecta el bot de Discord</span></span></a></li><li><a href="#notes"><span><span class="mots">Toma notas</span></span></a></li><li><a href="#sort"><span><span class="mots">Ordena las ideas</span></span></a></li><li><a href="#prompt"><span><span class="mots">Copia el prompt</span></span></a></li><li><a href="#help"><span><span class="mots">¿Algo no funciona?</span></span></a></li></ol></nav>
+<div>
+<section class="etape" id="install">
+<h2><i>1</i>Instala Parlote</h2>
+<ul>
+<li><a href="https://github.com/RahWo2/parlote/raw/main/telecharger/Parlote.exe">Descarga Parlote.exe</a> y ábrelo. Es un solo archivo, no hay que instalarlo.</li>
+<li>Si Windows muestra una ventana azul, haz clic en <b>Más información</b> y luego en <b>Ejecutar de todas formas</b>. La aplicación no está firmada, así que Windows no la conoce.</li>
+<li>Haz clic en <b>Descargar (574 MB)</b>. Es el modelo que convierte las voces en texto en tu PC.</li>
+</ul>
+<figure class="petit"><img src="../img/es/install.webp" width="790" height="600" alt=""><figcaption>La primera vez, Parlote propone descargar el modelo de reconocimiento de voz.</figcaption></figure>
+</section>
+<section class="etape" id="bot">
+<h2><i>2</i>Conecta el bot de Discord</h2>
+<ul>
+<li>Abre <b>Ajustes</b>, abajo a la izquierda. En <b>Voces de mis amigos</b>, elige <b>Bot de Discord (separa cada voz)</b>.</li>
+<li>Haz clic en <b>Iniciar sesión con Discord</b> y acepta en tu navegador. Parlote solo ve tu nombre.</li>
+<li>Haz clic en <b>Añadir a un servidor</b>, elige el servidor y luego <b>Autorizar</b>. Necesitas permiso para gestionar ese servidor.</li>
+</ul>
+<figure class="petit"><img src="../img/es/bot.webp" width="552" height="472" alt="" loading="lazy"><figcaption>La ventana del bot: la cuenta está conectada, solo queda añadir el bot a un servidor.</figcaption></figure>
+</section>
+<section class="etape" id="notes">
+<h2><i>3</i>Toma notas</h2>
+<ul>
+<li>Entra en un canal de voz y haz clic en <b>Empezar a tomar notas</b>. El bot entra contigo.</li>
+<li>Cada amigo hace clic en <b>Acepto</b> en el chat del canal de voz. Hasta entonces, su voz no se anota.</li>
+<li>Hablad con normalidad. ¿Una buena idea en plena partida? <kbd>Ctrl Alt G</kbd> marca el último minuto como importante.</li>
+<li>Haz clic en <b>Detener</b> cuando terminéis.</li>
+</ul>
+<p class="plus"><b>¿Estás solo?</b> Haz clic en <b>Estoy solo</b>: Parlote solo escucha tu micrófono.</p>
+<figure><img src="../img/es/call.webp" width="1120" height="640" alt="" loading="lazy"><figcaption>Una llamada en curso, con el nombre de cada uno junto a sus frases.</figcaption></figure>
+</section>
+<section class="etape" id="sort">
+<h2><i>4</i>Ordena las ideas</h2>
+<div class="choix">
+<div><h3>Con una suscripción de pago a Claude</h3><p>El orden empieza solo al terminar la llamada. La primera vez, Parlote te ayuda a instalar Claude Code y a conectarlo a tu cuenta.</p></div>
+<div><h3>Con una cuenta gratuita de Claude</h3><p>Haz clic en <b>Usar mi cuenta gratuita</b> y luego en <b>Copiar y abrir Claude</b>. Pega en Claude con <kbd>Ctrl V</kbd> y envía. Cuando la respuesta esté lista, cópiala, vuelve a Parlote y haz clic en <b>Pegar la respuesta</b>. Calcula una hora de conversación como máximo.</p></div>
+</div>
+<figure><img src="../img/es/free.webp" width="1120" height="640" alt="" loading="lazy"><figcaption>Los tres pasos para ordenar con una cuenta gratuita.</figcaption></figure>
+</section>
+<section class="etape" id="prompt">
+<h2><i>5</i>Copia el prompt</h2>
+<ul>
+<li>Haz clic en un tema para ver sus ideas. Una idea resaltada está en el prompt: haz clic en ella para quitarla.</li>
+<li>Marca los temas que quieras y elige <b>Un solo prompt</b> o <b>Uno por tema</b>.</li>
+<li>Haz clic en <b>Copiar el prompt</b> y pégalo en Claude Code. Con una cuenta gratuita, pégalo en claude.ai.</li>
+</ul>
+<figure><img src="../img/es/ideas.webp" width="1240" height="820" alt="" loading="lazy"><figcaption>Las ideas agrupadas por tema, con el prompt a la derecha.</figcaption></figure>
+</section>
+<section class="etape" id="help">
+<h2>¿Algo no funciona?</h2>
+<dl class="soucis">
+<div><dt>El bot no entra en el canal</dt><dd>Comprueba que está en ese servidor y que tiene permiso para ver el canal y conectarse. Luego sal del canal y vuelve a entrar.</dd></div>
+<div><dt>El mensaje con los botones no aparece</dt><dd>Permite que el bot escriba en el chat del canal de voz.</dd></div>
+<div><dt>Es una llamada privada o un grupo</dt><dd>El bot no puede entrar. En <b>Ajustes</b>, elige <b>Solo Discord</b>: las voces de tus amigos salen mezcladas y te toca a ti pedirles permiso.</dd></div>
+<div><dt>El texto llega con retraso</dt><dd>A la tarjeta gráfica le cuesta seguir el ritmo. Parlote se pone al día al final de la llamada.</dd></div>
+<div><dt>Hay palabras mal escritas</dt><dd>Añádelas a <b>Palabras que debe reconocer bien</b> en <b>Ajustes</b> y deja solo los idiomas que habláis.</dd></div>
+<div><dt>Otra cosa</dt><dd><a href="https://github.com/RahWo2/parlote/issues">Avísanos en GitHub</a> o escribe a <a href="mailto:parlote.contact@gmail.com">parlote.contact@gmail.com</a>.</dd></div>
+</dl>
+<p class="fin"><a class="gros" href="https://github.com/RahWo2/parlote/raw/main/telecharger/Parlote.exe">Descargar para Windows</a></p>
+</section>
+</div>
+</div></main>
+<footer class="large">
+  <p class="liens"><a href="guide.html">Guía</a><a href="privacy.html">Política de privacidad</a><a href="terms.html">Condiciones de uso</a><a href="mailto:parlote.contact@gmail.com">Contacto</a><a href="https://github.com/RahWo2/parlote/blob/main/LICENSE">Código fuente, con licencia GNU GPL v3</a><a href="https://github.com/RahWo2/parlote/blob/main/THIRD-PARTY-LICENSES.md">Licencias de los componentes</a></p>
+  <p>Proyecto personal, sin relación con Discord, Anthropic ni OpenAI.</p>
+</footer>
+<script>{const d=document.querySelector(".langue");d.addEventListener("click",e=>{const a=e.target.closest("a");if(!a)return;try{localStorage.setItem("langue",a.lang)}catch{}a.hash=location.hash});addEventListener("click",e=>{if(!d.contains(e.target))d.open=false});addEventListener("keydown",e=>{if(e.key==="Escape"&&d.open){d.open=false;d.firstElementChild.focus()}})}</script>
+<script>{const S=[...document.querySelectorAll(".etape")],A=[...document.querySelectorAll(".sommaire a")],m=()=>{let k=0;S.forEach((s,i)=>{if(s.getBoundingClientRect().top<innerHeight*.35)k=i});if(scrollY+innerHeight>=document.documentElement.scrollHeight-4)k=S.length-1;A.forEach((a,i)=>i===k?a.setAttribute("aria-current","true"):a.removeAttribute("aria-current"))};addEventListener("scroll",m,{passive:true});addEventListener("resize",m);m()}</script>
+</body>
+</html>

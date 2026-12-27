@@ -12,6 +12,7 @@ A Windows app in C++ and Rust (a single .exe). The window is an HTML page opened
 - `outils/page.py`: builds the page, the list of texts included in the app and `gardien/src/langues.js`
 - `bot/`: the Discord bot, in Rust. It receives the audio directly from Discord. `bot/songbird` is a modified copy of songbird 0.6.1
 - `gardien/`: the small server that keeps the token of the shared bot (Cloudflare Workers). No audio goes through it
+- `site/`: the website, in four languages. `python3 site/construire.py` writes the pages into `docs/`: change `site/textes.py`, `site/legal.py` or `site/site.css`, not the pages. `python3 site/og.py` redraws the picture shown when a link is shared (Playwright)
 
 ## Building
 

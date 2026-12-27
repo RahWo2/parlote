@@ -3,113 +3,55 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
+<script>(()=>{let c;try{c=localStorage.getItem("langue")}catch{}const l=(c||navigator.language||"").slice(0,2);if(["fr","es","de"].includes(l)&&!document.referrer.startsWith(location.origin+"/parlote/"))location.replace(l+"/"+""+location.hash)})()</script>
 <title>Parlote: your Discord calls become prompts</title>
 <meta name="description" content="Parlote takes notes of your Discord calls on your PC, groups the ideas by theme and prepares the prompts for Claude Code. For Windows, with a Claude subscription or a free account.">
-<meta property="og:title" content="Parlote">
+<meta property="og:title" content="Parlote: your Discord calls become prompts">
 <meta property="og:description" content="Toss ideas around on Discord, leave with a prompt for Claude Code.">
-<meta property="og:image" content="https://rahwo2.github.io/parlote/capture.png">
+<meta property="og:image" content="https://rahwo2.github.io/parlote/img/en/og.jpg">
+<link rel="canonical" href="https://rahwo2.github.io/parlote/">
+<link rel="alternate" hreflang="en" href="https://rahwo2.github.io/parlote/">
+<link rel="alternate" hreflang="fr" href="https://rahwo2.github.io/parlote/fr/">
+<link rel="alternate" hreflang="es" href="https://rahwo2.github.io/parlote/es/">
+<link rel="alternate" hreflang="de" href="https://rahwo2.github.io/parlote/de/">
+<link rel="alternate" hreflang="x-default" href="https://rahwo2.github.io/parlote/">
 <link rel="icon" href="icone.png">
-<style>
-@font-face{font-family:Bricolage;src:url(bricolage.woff2) format("woff2");font-weight:200 800;font-display:swap}
-@font-face{font-family:Literata;src:url(literata.woff2) format("woff2");font-weight:200 900;font-display:swap}
-:root{--encre:#14213b;--nuit:#18233a;--creux:#121b2e;--feuille:#1f2c47;--clair:#e8eef7;--doux:#a9b7cf;--trait:#3a4a69;--fluo:#ffe14a;--moi:#a9b6ff;--amis:#62d6b8;--papier:#f4f7fa}
-*{box-sizing:border-box;min-width:0}
-html{scroll-behavior:smooth}
-body{margin:0;background:var(--nuit);color:var(--clair);font:17px/1.55 Bricolage,system-ui,sans-serif;overflow-x:clip}
-button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
-a{color:inherit;text-underline-offset:4px}
-:focus-visible{outline:3px solid var(--moi);outline-offset:3px;border-radius:6px}
-.large{max-width:1200px;margin-inline:auto;padding-inline:28px}
-h1,h2{margin:0;font-weight:740;letter-spacing:-.04em;line-height:1.04;text-wrap:balance}
-h2{font-size:clamp(30px,4.4vw,46px)}
-.mots{background:linear-gradient(var(--fluo),var(--fluo)) no-repeat 0 60%/0% 88%;border-radius:2px;padding:1px 4px;margin-left:-4px;transition:background-size .6s cubic-bezier(.3,.1,.2,1),color .35s}
-.on .mots{background-size:100% 88%;color:var(--encre)}
-
-/* haut */
-nav{display:flex;align-items:center;gap:26px;padding-block:20px}
-nav strong{flex:1;font-size:27px;font-weight:750;letter-spacing:-.035em}
-nav a{color:var(--doux);text-decoration-color:var(--trait)}nav a:hover{color:var(--clair)}
-.haut{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:20px 60px;align-items:end;padding-block:34px 44px}
-h1{font-size:clamp(42px,6.6vw,82px)}
-.haut p{margin:0 0 22px;font-size:19px;color:var(--doux);max-width:42ch}
-.gros{display:inline-block;padding:15px 24px;border-radius:12px;background:var(--fluo);color:var(--encre);font-weight:660;font-size:18px;text-decoration:none;transition:background .2s,transform .12s}
-.gros:hover{background:#fff}.gros:active{transform:scale(.98)}
-.haut small{display:block;margin-top:12px;font-size:15px;color:var(--doux)}
-
-.haut .besoin{margin:16px 0 0;padding:12px 16px;border-left:4px solid var(--fluo);background:var(--feuille);border-radius:0 10px 10px 0;font-size:16px;line-height:1.45;color:var(--clair)}
-
-/* démonstration */
-.demo{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.62fr) minmax(0,1.1fr);gap:0;background:var(--creux);border-radius:18px;overflow:hidden}
-.demo>div{padding:24px 26px 28px}.demo>div+div{border-left:1px solid var(--trait)}
-.demo h3{margin:0 0 14px;font-size:16px;font-weight:600;color:var(--doux)}
-.dit{display:grid;grid-template-columns:44px minmax(0,1fr);gap:12px;margin:0 0 9px;font:400 16.5px/1.6 Literata,Georgia,serif;transition:opacity .4s}
-.dit b{font:650 14px/26px Bricolage,sans-serif;text-align:right;color:var(--amis)}.dit.moi b{color:var(--moi)}
-.demo .dit:not(.on){opacity:.62}
-.themes{display:grid;gap:4px}
-.themes button{text-align:left;padding:10px 12px;border-radius:9px;font-size:18px;font-weight:600;transition:background .2s}
-.themes button:not([aria-pressed=true]):hover{background:var(--feuille)}
-.themes small{display:block;font-size:14px;font-weight:400;color:var(--doux)}
-.themes [aria-pressed=true]{background:var(--fluo);color:var(--encre)}.themes [aria-pressed=true] small{color:#4a4a2a}
-#prompt{margin:0;white-space:pre-wrap;font:400 15.5px/1.6 Literata,Georgia,serif}
-#prompt.neuf{animation:pose .4s cubic-bezier(.2,.8,.2,1)}@keyframes pose{from{opacity:0;transform:translateX(16px)}}
-.note{margin:12px 0 0;font-size:14.5px;color:var(--doux)}
-
-/* étapes */
-.jaune{background:var(--fluo);color:var(--encre);margin-top:72px;padding-block:64px 68px}
-ol{list-style:none;counter-reset:e;margin:34px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:36px}
-ol li{counter-increment:e;border-top:3px solid var(--encre);padding-top:14px}
-ol li::before{content:counter(e);display:block;font-size:44px;font-weight:740;line-height:1;letter-spacing:-.04em;margin-bottom:12px}
-ol b{display:block;font-size:21px;font-weight:680;letter-spacing:-.02em;margin-bottom:4px}
-kbd{font:600 .9em Bricolage,sans-serif;border:1.5px solid currentColor;border-radius:5px;padding:0 6px;white-space:nowrap}
-
-.vue{padding-block:76px}.vue img{display:block;width:100%;height:auto;border-radius:14px;margin-top:30px;border:1px solid var(--trait)}
-.vue p{margin:12px 0 0;max-width:62ch;color:var(--doux)}
-
-.papier{background:var(--papier);color:var(--encre);padding-block:72px}
-.deux{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:56px 72px}
-.papier p{margin:14px 0 0;max-width:58ch}.papier ul{margin:16px 0 0;padding-left:20px;max-width:58ch}.papier li{margin-bottom:9px}
-.papier .gros{background:var(--encre);color:#fff;margin-top:22px}.papier .gros:hover{background:#2a3a5e}
-footer{padding-block:30px 40px;color:var(--doux);font-size:15px}footer p{margin:0 0 6px}
-@media(max-width:940px){.haut,.demo,ol,.deux{grid-template-columns:minmax(0,1fr)}.demo>div+div{border-left:0;border-top:1px solid var(--trait)}.themes{grid-template-columns:repeat(3,minmax(0,1fr))}.themes button{font-size:16px;padding:8px 10px}.haut{padding-top:16px}.jaune{margin-top:48px}}
-@media(max-width:480px){.large{padding-inline:18px}nav{gap:16px}.demo>div{padding:20px 18px}.dit{grid-template-columns:40px minmax(0,1fr);gap:9px}}
-@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
-</style>
+<link rel="stylesheet" href="site.css">
 </head>
 <body>
+<a class="passer" href="#contenu">Skip to content</a>
 <header class="large">
-  <nav><strong>Parlote</strong><a href="https://github.com/RahWo2/parlote#guide">Guide</a><a href="#install">Install</a><a href="https://github.com/RahWo2/parlote">Source code</a></nav>
+  <nav class="barre"><a class="marque" href="./">Parlote</a><a href="guide.html">Guide</a><a href="https://github.com/RahWo2/parlote">Source code</a><details class="langue"><summary aria-label="Language: English">English</summary><ul><li><a href="./" lang="en" hreflang="en" aria-current="true">English</a></li><li><a href="fr/" lang="fr" hreflang="fr">Français</a></li><li><a href="es/" lang="es" hreflang="es">Español</a></li><li><a href="de/" lang="de" hreflang="de">Deutsch</a></li></ul></details></nav>
   <div class="haut">
     <h1>Toss ideas around, leave with a prompt.</h1>
     <div>
       <p>Parlote takes notes of your Discord calls, groups the ideas by theme and prepares the prompts for Claude Code.</p>
-      <a class="gros" href="https://github.com/RahWo2/parlote/raw/main/telecharger/Parlote.exe">Download for Windows</a>
+      <a class="gros" href="https://github.com/RahWo2/parlote/raw/main/telecharger/Parlote.exe">Download for Windows</a><a class="suite" href="guide.html">Read the guide</a>
       <small>Free app, 53 MB. Windows 10 or 11.</small>
       <p class="besoin"><b>With a paid Claude subscription</b>, sorting is automatic. <b>With a free Claude account</b>, it takes two copy-pastes, for about one hour of conversation.</p>
     </div>
   </div>
   <section class="demo" aria-label="Example">
-    <div><h3>What you say</h3><div id="dits"></div></div>
-    <div><h3>The themes</h3><div class="themes" id="themes"></div></div>
-    <div><h3>The prompt</h3><p id="prompt" aria-live="polite"></p></div>
+    <div><h2>What you say</h2><div id="dits"></div></div>
+    <div><h2>The themes</h2><div class="themes" id="themes"></div></div>
+    <div><h2>The prompt</h2><p id="prompt" aria-live="polite"></p></div>
   </section>
   <p class="note">Example conversation. Click a theme to see where its ideas come from.</p>
 </header>
-
+<main id="contenu">
 <section class="jaune"><div class="large">
   <h2>One call, three steps</h2>
-  <ol>
+  <ol class="trois">
     <li><b>Start taking notes</b>The Discord bot joins your voice channel. The text appears while you talk, with each person’s name. Parlote understands about 100 languages.</li>
     <li><b>Stop</b>Claude reads the whole call, leaves the jokes out and puts each idea in its theme, even if you come back to it an hour later.</li>
     <li><b>Copy the prompt</b>Take one theme, several, or everything at once. All that’s left is to paste it into Claude Code.</li>
   </ol>
 </div></section>
-
 <section class="vue large">
   <h2>You stay in control</h2>
   <p>A highlighted idea is in the prompt. Click to remove it, move it to another theme, edit a sentence. In the middle of a game, <kbd>Ctrl Alt G</kbd> marks the last minute as important.</p>
-  <img src="capture.png" width="1240" height="820" alt="Parlote with an example conversation: the ideas grouped into the Performance, Menu, Design and 3D models themes, and the prompt on the right.">
+  <img src="img/en/ideas.webp" width="1240" height="820" alt="Parlote with an example conversation: the ideas grouped by theme, and the prompt on the right.">
 </section>
-
 <section class="papier"><div class="large deux">
   <div>
     <h2>What leaves your PC</h2>
@@ -119,39 +61,33 @@ footer{padding-block:30px 40px;color:var(--doux);font-size:15px}footer p{margin:
       <li><b>Your notes</b> stay in your Documents folder.</li>
       <li><b>For the bot</b>, a small server keeps your Discord ID and name. No audio goes through it.</li>
     </ul>
-    <p><b>Ask your friends for their consent.</b> Many countries, including France, forbid capturing someone’s private words without it. With the bot, only people who click “I agree” in Discord are written down. Without it, Parlote gives you a message to send them. And if you’re on your own, there’s a button for that.</p>
+    <p><b>Ask your friends for their consent.</b> Many countries, including France, forbid capturing someone’s private words without it. With the bot, only people who click “I agree” in Discord are written down.</p>
   </div>
   <div id="install">
-    <h2>Install Parlote</h2>
+    <h2>Before you install</h2>
     <ul>
-      <li><b>With a paid Claude subscription</b> (Pro or Max, for example), sorting is automatic: it goes through Claude Code, which is for subscribers only.</li>
-      <li><b>With a free Claude account</b>, Parlote copies the conversation, you paste it into claude.ai, then bring the answer back. Stay under one hour per call: beyond that, you may hit the free account’s limit, which varies.</li>
-      <li>Pasting the prompt into Claude Code then requires a subscription. With a free account, paste it into claude.ai.</li>
-      <li>Download <b>Parlote.exe</b> and open it. It isn’t signed: your browser and Windows may warn you that the file isn’t well known. The code is open if you want to check.</li>
-      <li>On first launch, the app downloads the Whisper speech recognition model (574 MB).</li>
-      <li>To know who said what, connect the Discord bot in the settings. Your friends have nothing to install. The bot is brand new: tell us if something goes wrong.</li>
-      <li>A recent graphics card is recommended. Without one, the text arrives late.</li>
+      <li><b>Sorting:</b> automatic with a paid Claude subscription (Pro or Max, for example), two copy-pastes with a free account.</li>
+      <li><b>Your friends</b> have nothing to install.</li>
+      <li><b>The file isn’t signed:</b> your browser and Windows may warn you that it isn’t well known. The code is open if you want to check.</li>
+      <li><b>On first launch</b>, the app downloads the speech recognition model (574 MB).</li>
+      <li><b>A recent graphics card</b> is recommended. Without one, the text arrives late.</li>
     </ul>
-    <p><a href="https://github.com/RahWo2/parlote#guide">Read the full guide, with screenshots</a></p>
-    <a class="gros" href="https://github.com/RahWo2/parlote/raw/main/telecharger/Parlote.exe">Download for Windows</a>
+    <a class="gros" href="https://github.com/RahWo2/parlote/raw/main/telecharger/Parlote.exe">Download for Windows</a><a class="suite" href="guide.html">Read the guide</a>
   </div>
 </div></section>
-
+</main>
 <footer class="large">
-  <p><a href="privacy.html">Privacy policy</a> and <a href="terms.html">terms of service</a></p>
-  <p><a href="https://github.com/RahWo2/parlote">Source code</a>, under the <a href="https://github.com/RahWo2/parlote/blob/main/LICENSE">GNU GPL v3 license</a>, and <a href="https://github.com/RahWo2/parlote/blob/main/THIRD-PARTY-LICENSES.md">third-party licenses</a></p>
+  <p class="liens"><a href="guide.html">Guide</a><a href="privacy.html">Privacy policy</a><a href="terms.html">Terms of service</a><a href="mailto:parlote.contact@gmail.com">Contact</a><a href="https://github.com/RahWo2/parlote/blob/main/LICENSE">Source code, under the GNU GPL v3 license</a><a href="https://github.com/RahWo2/parlote/blob/main/THIRD-PARTY-LICENSES.md">Third-party licenses</a></p>
   <p>Personal project, not affiliated with Discord, Anthropic or OpenAI.</p>
 </footer>
-
+<script>{const d=document.querySelector(".langue");d.addEventListener("click",e=>{const a=e.target.closest("a");if(!a)return;try{localStorage.setItem("langue",a.lang)}catch{}a.hash=location.hash});addEventListener("click",e=>{if(!d.contains(e.target))d.open=false});addEventListener("keydown",e=>{if(e.key==="Escape"&&d.open){d.open=false;d.firstElementChild.focus()}})}</script>
 <script>
 {
-const DITS=[["Me","For the game, we need a Continue button at the top of the menu.",0],["Léa","For the design, I picture something very dark, with icy blue.",1],["Tom","The wolves are too smooth, they need more fur.",2],["Me","Watch out, behind you!",-1],["Tom","And the player needs gloves, his hands look weird.",2],["Me","Yes. And a slightly broken font for the titles.",1],["Léa","Did you see the game yesterday?",-1],["Tom","By the way, for the menu, we could use some calm music.",0]];
-const THEMES=[["Menu",[["Continue button","Add a Continue button at the top of the menu."],["Menu music","Play calm music in the menu."]]],["Design",[["Dark look","Give the game a very dark style, with icy blue."],["Titles","Use a slightly broken font for the titles."]]],["3D models",[["Wolves","Add fur to the wolves, too smooth today."],["Player’s gloves","Give the player gloves, his hands look weird."]]]];
-const $=i=>document.getElementById(i), un=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x)e.textContent=x;return e};
-$("dits").append(...DITS.map(([q,t])=>{const d=un("div","dit"+(q==="Me"?" moi":"")),p=un("span");p.append(un("span","mots",t));d.append(un("b","",q),p);return d}));
-const choisir=(n,neuf)=>{ [...$("dits").children].forEach((d,i)=>d.classList.toggle("on",DITS[i][2]===n)); [...$("themes").children].forEach((b,i)=>b.setAttribute("aria-pressed",i===n)); const [nom,l]=THEMES[n], p=$("prompt"); p.textContent=`I want to work on the "${nom}" theme of my project "Frostline".\n\n`+l.map(([t,d],i)=>`${i+1}. ${t}\n${d}`).join("\n\n")+"\n\nLook at the code, suggest a short plan, then wait for my approval."; p.classList.remove("neuf"); if(neuf){ void p.offsetWidth; p.classList.add("neuf") } };
-$("themes").append(...THEMES.map(([n,l],i)=>{const b=un("button","",n);b.append(un("small","",l.length+" ideas"));b.onclick=()=>choisir(i,true);return b}));
-[...$("themes").children].forEach((b,i)=>b.setAttribute("aria-pressed",i===0)); choisir(0); 
+const X={"moi": "Me", "idees": "ideas", "dits": [["Me", "For the game, we need a Continue button at the top of the menu.", 0], ["Léa", "For the design, I picture something very dark, with icy blue.", 1], ["Tom", "The wolves are too smooth, they need more fur.", 2], ["Me", "Watch out, behind you!", -1], ["Tom", "And the player needs gloves, his hands look weird.", 2], ["Me", "Yes. And a slightly broken font for the titles.", 1], ["Léa", "Did you see the game yesterday?", -1], ["Tom", "By the way, for the menu, we could use some calm music.", 0]], "themes": [["Menu", [["Continue button", "Add a Continue button at the top of the menu."], ["Menu music", "Play calm music in the menu."]]], ["Design", [["Dark look", "Give the game a very dark style, with icy blue."], ["Titles", "Use a slightly broken font for the titles."]]], ["3D models", [["Wolves", "Add fur to the wolves, too smooth today."], ["Player’s gloves", "Give the player gloves, his hands look weird."]]]], "debut": "I want to work on the “{t}” theme of my project “Frostline”.", "fin": "Look at the code, suggest a short plan, then wait for my approval."}, $=i=>document.getElementById(i), un=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x)e.textContent=x;return e};
+$("dits").append(...X.dits.map(([q,t])=>{const d=un("div","dit"+(q===X.moi?" moi":"")),p=un("span");p.append(un("span","mots",t));d.append(un("b","",q),p);return d}));
+const choisir=(n,neuf)=>{ [...$("dits").children].forEach((d,i)=>d.classList.toggle("on",X.dits[i][2]===n)); [...$("themes").children].forEach((b,i)=>b.setAttribute("aria-pressed",i===n)); const [nom,l]=X.themes[n], p=$("prompt"); p.textContent=X.debut.replace("{t}",nom)+"\n\n"+l.map(([t,d],i)=>`${i+1}. ${t}\n${d}`).join("\n\n")+"\n\n"+X.fin; p.classList.remove("neuf"); if(neuf){ void p.offsetWidth; p.classList.add("neuf") } };
+$("themes").append(...X.themes.map(([n,l],i)=>{const b=un("button","",n);b.append(un("small","",l.length+" "+X.idees));b.onclick=()=>choisir(i,true);return b}));
+choisir(0);
 }
 </script>
 </body>
