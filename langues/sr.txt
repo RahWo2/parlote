@@ -166,6 +166,7 @@ Jezik Parlotea
 Moje ime u beleškama
 Zatvori
 Otvori fasciklu sa beleškama
+Podrži Parlote
 
 Discord bot
 Ulazi u tvoj glasovni kanal i prima glas svake osobe posebno. Ne može da uđe u privatne pozive.

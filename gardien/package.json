@@ -2,6 +2,7 @@
   "name": "parlote-gardien",
   "version": "1.0.0",
   "private": true,
+  "license": "GPL-3.0-or-later",
   "type": "module",
   "description": "The guardian of the Parlote Discord bot: it keeps the bot token and carries no audio.",
   "scripts": { "deploy": "wrangler deploy", "dev": "wrangler dev" },

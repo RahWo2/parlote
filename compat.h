@@ -1,3 +1,4 @@
+// Parlote, Copyright (C) 2026 RahWo2. SPDX-License-Identifier: GPL-3.0-or-later
 #pragma once
 #if defined(_WIN32) && !defined(RC_INVOKED)
 #ifndef THREAD_POWER_THROTTLING_CURRENT_VERSION

@@ -1,3 +1,4 @@
+# Parlote, Copyright (C) 2026 RahWo2. SPDX-License-Identifier: GPL-3.0-or-later
 # LICENCES : THIRD-PARTY-LICENSES.md, à partir des composants réellement liés dans Parlote.exe
 import json,subprocess,os,re
 B='/home/claude/bot'; SP='/tmp/spdx/package/licenses/'

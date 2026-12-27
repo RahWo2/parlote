@@ -166,6 +166,7 @@ Taal van Parlote
 Mijn naam in de notities
 Sluiten
 Notitiemap openen
+Parlote steunen
 
 De Discord-bot
 Hij komt in je spraakkanaal en ontvangt ieders stem apart. In privégesprekken kan hij niet.

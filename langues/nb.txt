@@ -166,6 +166,7 @@ Språk i Parlote
 Navnet mitt i notatene
 Lukk
 Åpne notatmappen
+Støtt Parlote
 
 Discord-boten
 Den går inn i talekanalen din og får stemmen til hver enkelt for seg. Den kan ikke gå inn i private samtaler.

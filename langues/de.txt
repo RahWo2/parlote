@@ -166,6 +166,7 @@ Sprache von Parlote
 Mein Name in den Notizen
 Schließen
 Notizordner öffnen
+Parlote unterstützen
 
 Der Discord-Bot
 Er kommt in deinen Sprachkanal und bekommt jede Stimme einzeln. In private Anrufe kann er nicht.

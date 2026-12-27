@@ -184,6 +184,21 @@ The shared bot is brand new. If you run into a problem that isn't listed here, p
 
 ## Code
 
-The code is in C++ and Rust, with an HTML interface. Everything is explained in [BUILDING.md](BUILDING.md). The bot's small server is in [gardien](gardien). The components used and their licenses are in [THIRD-PARTY-LICENSES.md](THIRD-PARTY-LICENSES.md).
+The code is in C++ and Rust, with an HTML interface. Everything is explained in [BUILDING.md](BUILDING.md). The bot's small server is in [gardien](gardien).
+
+## Support Parlote
+
+Parlote is free. If it's useful to you, here is how to help:
+
+- Put a star on this page and show Parlote to your friends.
+- [Report a problem](https://github.com/RahWo2/parlote/issues), or fix a translation in [`langues/`](langues).
+
+## License
+
+Copyright (C) 2026 RahWo2
+
+Parlote is free software under the [GNU General Public License](LICENSE), version 3 or later. You can use it, study it, change it and share it. If you share a modified version, you must also share its source code under the same license. Parlote comes with no warranty.
+
+The components inside Parlote keep their own licenses, listed in [THIRD-PARTY-LICENSES.md](THIRD-PARTY-LICENSES.md). The modified copy of songbird in `bot/songbird` stays under the ISC license.
 
 Personal project, not affiliated with Discord, Anthropic or OpenAI.

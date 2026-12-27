@@ -1,3 +1,4 @@
+// Parlote, Copyright (C) 2026 RahWo2. SPDX-License-Identifier: GPL-3.0-or-later
 #include <winsock2.h>
 #include <ws2tcpip.h>
 #include "httplib.h"
@@ -380,6 +381,7 @@ static int appli(){
     json x=jbot(); if(!faute.empty()) x["faute"]=faute; rep(r,x); });
   S.Post("/api/presse",[&](const httplib::Request&,httplib::Response& r){ rep(r,lire_presse()); });
   S.Post("/api/trier",[&](const httplib::Request& q,httplib::Response& r){ rep(r,demander_claude(corps(q).value("demande",""))); });
+  S.Post("/api/soutien",[&](const httplib::Request&,httplib::Response& r){ ShellExecuteW(nullptr,L"open",L"https://github.com/RahWo2/parlote#support-parlote",nullptr,nullptr,SW_SHOWNORMAL); rep(r,json::object()); });
   S.Post("/api/dossier",[&](const httplib::Request&,httplib::Response& r){ ShellExecuteW(nullptr,L"open",g_docs.c_str(),nullptr,nullptr,SW_SHOWNORMAL); rep(r,json::object()); });
 
   std::string pf=env(L"PARLOTE_PORT"); if(!pf.empty()){ port=atoi(pf.c_str()); if(!S.bind_to_port("127.0.0.1",port)) port=-1; } else port=S.bind_to_any_port("127.0.0.1");

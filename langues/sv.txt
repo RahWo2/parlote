@@ -166,6 +166,7 @@ Parlotes språk
 Mitt namn i anteckningarna
 Stäng
 Öppna anteckningsmappen
+Stöd Parlote
 
 Discord-boten
 Den går in i din röstkanal och får varje persons röst för sig. Den kan inte gå in i privata samtal.

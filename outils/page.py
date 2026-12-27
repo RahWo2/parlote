@@ -1,3 +1,4 @@
+# Parlote, Copyright (C) 2026 RahWo2. SPDX-License-Identifier: GPL-3.0-or-later
 import base64,re,json,sys
 from PIL import Image, ImageDraw
 sys.path.insert(0,'/home/claude/outils'); from langues import toutes,TEXTES,FR

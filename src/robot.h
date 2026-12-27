@@ -1,3 +1,4 @@
+// Parlote, Copyright (C) 2026 RahWo2. SPDX-License-Identifier: GPL-3.0-or-later
 // ---------- bot Discord : chaque voix arrive séparément ----------
 // Le bot (écrit en Rust, dossier bot/) tourne dans un second processus de Parlote et parle par des tubes.
 extern "C" int parlote_bot();

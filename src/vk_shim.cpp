@@ -1,3 +1,4 @@
+// Parlote, Copyright (C) 2026 RahWo2. SPDX-License-Identifier: GPL-3.0-or-later
 // Charge vulkan-1.dll à la demande : l'appli démarre même sur un PC sans pilote Vulkan.
 #include <windows.h>
 #include <vulkan/vulkan_core.h>

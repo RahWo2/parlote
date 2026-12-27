@@ -166,6 +166,7 @@ Langue de Parlote
 Mon nom dans les notes
 Fermer
 Ouvrir le dossier des notes
+Soutenir Parlote
 
 Le bot Discord
 Il rejoint ton salon vocal et reçoit la voix de chacun séparément. Il ne peut pas entrer dans les appels privés.

@@ -166,6 +166,7 @@ Limba Parlote
 Numele meu în notițe
 Închide
 Deschide dosarul cu notițe
+Susține Parlote
 
 Botul Discord
 Intră în canalul tău vocal și primește separat vocea fiecăruia. Nu poate intra în apeluri private.

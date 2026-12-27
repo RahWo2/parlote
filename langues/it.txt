@@ -166,6 +166,7 @@ Lingua di Parlote
 Il mio nome negli appunti
 Chiudi
 Apri la cartella degli appunti
+Sostieni Parlote
 
 Il bot Discord
 Entra nel tuo canale vocale e riceve la voce di ognuno separatamente. Non può entrare nelle chiamate private.

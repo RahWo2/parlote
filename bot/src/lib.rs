@@ -1,3 +1,4 @@
+// Parlote, Copyright (C) 2026 RahWo2. SPDX-License-Identifier: GPL-3.0-or-later
 //! Le bot Discord de Parlote. Il rejoint le salon vocal de son propriétaire, demande l'accord de chacun,
 //! et donne à Parlote la voix de chaque personne séparément (16 kHz mono).
 //! Entrée : une ligne JSON avec la clé et les accords connus, puis des ordres. Sortie : des trames [type][longueur][contenu].

@@ -1,3 +1,4 @@
+// Parlote, Copyright (C) 2026 RahWo2. SPDX-License-Identifier: GPL-3.0-or-later
 //! Le bot commun : la clé reste chez le gardien, en ligne. Ici, on ne reçoit qu'un accès temporaire à son propre salon vocal.
 use super::*;
 use futures::{SinkExt, StreamExt};

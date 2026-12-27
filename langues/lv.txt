@@ -166,6 +166,7 @@ Parlote valoda
 Mans vārds piezīmēs
 Aizvērt
 Atvērt piezīmju mapi
+Atbalstīt Parlote
 
 Discord bots
 Tas pievienojas tavam balss kanālam un saņem katra balsi atsevišķi. Privātās sarunās tas nevar ieiet.

@@ -1,3 +1,4 @@
+// Parlote, Copyright (C) 2026 RahWo2. SPDX-License-Identifier: GPL-3.0-or-later
 // Moteur de transcription : un processus séparé, piloté par stdin/stdout.
 // Entrée  : [u32 id][u32 0][u32 nTexte][u32 nEch][texte utf-8][int16 16 kHz mono]
 //           texte : « langues possibles;dernière langue entendue », puis un retour à la ligne et le vocabulaire. Exemple : fr,en;fr. « * » : toutes

@@ -166,6 +166,7 @@ Jazyk Parlote
 Moje jméno v poznámkách
 Zavřít
 Otevřít složku s poznámkami
+Podpořit Parlote
 
 Discord bot
 Připojí se do tvého hlasového kanálu a dostává hlas každého zvlášť. Do soukromých hovorů nemůže.

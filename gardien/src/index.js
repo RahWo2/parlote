@@ -1,3 +1,4 @@
+// Parlote, Copyright (C) 2026 RahWo2. SPDX-License-Identifier: GPL-3.0-or-later
 // Le gardien du bot Discord de Parlote.
 // Il garde la clé du bot, vérifie qui se connecte et donne à chaque PC un accès temporaire à SON salon vocal.
 // Aucun son ne passe ici : le PC de la personne qui lance l'écoute se branche directement sur Discord.

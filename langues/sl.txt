@@ -166,6 +166,7 @@ Jezik Parlota
 Moje ime v zapiskih
 Zapri
 Odpri mapo z zapiski
+Podpri Parlote
 
 Discord bot
 Pridruži se tvojemu glasovnemu kanalu in prejme glas vsakega posebej. V zasebne klice ne more vstopiti.

@@ -1,3 +1,4 @@
+# Parlote, Copyright (C) 2026 RahWo2. SPDX-License-Identifier: GPL-3.0-or-later
 # Les langues de l'appli : une ligne par texte dans langues/<code>.txt, dans le même ordre que langues/fr.txt.
 import os,re,json
 D='/home/claude/langues/'; ORDRE=['fr','en']

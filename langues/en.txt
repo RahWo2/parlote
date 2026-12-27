@@ -166,6 +166,7 @@ Parlote’s language
 My name in the notes
 Close
 Open the notes folder
+Support Parlote
 
 The Discord bot
 It joins your voice channel and receives each person’s voice separately. It can’t enter private calls.
