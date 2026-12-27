@@ -1,52 +1,179 @@
+![Parlote: just talk, it's noted.](docs/guide/banner.png)
+
 # Parlote
 
-**Lancez des idées sur Discord, repars avec un prompt pour Claude Code.**
+**Toss ideas around on Discord, leave with a prompt for Claude Code.**
 
-Parlote est une appli Windows qui écoute tes appels Discord, range les idées par thème et prépare les prompts à coller dans Claude Code.
+Parlote is a Windows app that takes notes of your Discord calls, groups the ideas by theme and prepares the prompts to paste into Claude Code. A Discord bot separates each person's voice, so you always know who said what.
 
-> **Avec un abonnement Claude payant** (Pro ou Max, par exemple), le tri est automatique : il passe par Claude Code, qui est réservé aux abonnés.
+**[Download Parlote.exe](https://github.com/RahWo2/parlote/raw/main/telecharger/Parlote.exe)** (53 MB) or [see the Parlote page](https://rahwo2.github.io/parlote/)
+
+![The ideas from a call, grouped by theme, with the prompt on the right](docs/guide/ideas.png)
+
+*The screenshots show an example call, with made-up names.*
+
+## Before you start
+
+| You need | Details |
+|---|---|
+| A PC | Windows 10 or 11, 64-bit. A recent graphics card is recommended: without one, the text arrives late. |
+| Discord | A server with a voice channel. For a private call or a group, see [Without the bot](#without-the-bot). |
+| A Claude account | Paid or free, see just below. |
+
+> **With a paid Claude subscription** (Pro or Max, for example), sorting is automatic: it goes through Claude Code, which is for subscribers only.
 >
-> **Avec un compte Claude gratuit**, le tri se fait en deux copier-coller avec claude.ai, pour environ une heure de conversation.
+> **With a free Claude account**, sorting takes two copy-pastes with claude.ai, for about one hour of conversation.
 
-[Voir la page de Parlote](https://rahwo2.github.io/parlote/) ou [télécharger Parlote.exe](https://github.com/RahWo2/parlote/raw/main/telecharger/Parlote.exe) (38 Mo)
+Your friends don't have to install anything. Parlote is in English or in French, depending on your PC, and understands both languages.
 
-![Parlote avec une conversation d'exemple](docs/capture.png)
+## Guide
 
-## Ce que fait l'appli
+1. [Install Parlote](#1-install-parlote)
+2. [Connect the Discord bot](#2-connect-the-discord-bot)
+3. [Take notes of a call](#3-take-notes-of-a-call)
+4. [Sort the ideas](#4-sort-the-ideas)
+5. [Copy the prompts](#5-copy-the-prompts)
 
-- Elle écrit ce que vous dites, en français et en anglais, et sépare ta voix de celle de tes amis.
-- À la fin de l'appel, Claude range les idées par projet et par thème, et laisse les blagues de côté.
-- Tu copies un prompt pour un thème, pour plusieurs, ou pour tout.
-- Le mode « Je suis seul » n'écoute que ton micro.
-- `Ctrl + Alt + G` signale que la dernière minute est importante, même en plein jeu.
+### 1. Install Parlote
 
-## Installer
+1. Download [Parlote.exe](https://github.com/RahWo2/parlote/raw/main/telecharger/Parlote.exe) and put it wherever you like. There is no installer, it's a single file.
+2. Open it. The file isn't signed, so your browser or Windows may warn you that it isn't well known. If Windows shows a blue window, click **More info**, then **Run anyway**.
+3. Click **Download (574 MB)**. This is Whisper, the model that turns voices into text on your PC. You only download it once.
 
-1. Télécharge `Parlote.exe` et ouvre-le. Il n'est pas signé : ton navigateur et Windows peuvent t'avertir que le fichier est peu connu.
-2. Au premier lancement, l'appli télécharge le modèle vocal Whisper (574 Mo) depuis Hugging Face.
-3. Au premier tri, si Claude Code n'est pas sur ton PC, Parlote te demande si tu as un abonnement ou un compte gratuit. Tu peux changer dans les réglages.
+![On first launch, Parlote offers to download the speech model](docs/guide/first-launch.png)
 
-| | Abonnement Claude payant | Compte Claude gratuit |
-|---|---|---|
-| Tri des idées | Automatique, avec [Claude Code](https://code.claude.com/docs/en/overview) | Deux copier-coller avec [claude.ai](https://claude.ai) |
-| À installer en plus | Claude Code (Parlote le propose) | Rien |
-| Durée d'un enregistrement | Selon ton [abonnement](https://claude.com/pricing) | Environ une heure au maximum |
-| Où coller le prompt | Claude Code | claude.ai |
+When it's done, you land on the home screen.
 
-L'heure de conversation est une estimation : Anthropic ne publie pas de limite fixe pour les comptes gratuits, et elle varie.
+![The Parlote home screen](docs/guide/home.png)
 
-Il faut Windows 10 ou 11 en 64 bits. Une carte graphique récente est conseillée : sans elle, le texte arrive avec du retard.
+### 2. Connect the Discord bot
 
-## Vie privée
+You only do this once.
 
-- Le son est transcrit sur ton PC et n'est jamais enregistré.
-- Le texte de l'appel est envoyé à Claude au moment du tri, avec ton propre compte.
-- Les notes sont enregistrées dans `Documents\Parlote`.
+1. Click **Settings**, at the bottom left.
+2. Under **My friends' voices**, choose **Discord bot (separates each voice)**. The bot window opens.
+3. Click **Sign in with Discord**. Your browser opens and Discord asks for your permission. Parlote only sees your name, never your password or your messages.
 
-**Demande l'accord de tes amis avant d'écouter un appel.** En France, capter les paroles privées de quelqu'un sans son accord est interdit.
+<p><img src="docs/guide/bot-sign-in.png" width="520" alt="The bot window, with the Sign in with Discord button"></p>
+
+4. Go back to Parlote: your name appears. Click **Add to a server**, choose the server in your browser, then **Authorize**.
+
+<p><img src="docs/guide/bot-server.png" width="520" alt="The account is connected, the bot can now be added to a server"></p>
+
+To add the bot, you need permission to manage the server. If you don't have it, ask the person who does. It only has to be added once: after that, every member who has Parlote can use it.
+
+### 3. Take notes of a call
+
+1. Join a voice channel on the server.
+2. In Parlote, click **Start taking notes**. The bot joins you in the channel.
+3. The bot posts a message in the voice channel's text chat. Each friend clicks **I agree** or **Leave me out**.
+
+> **Parlote is taking notes of this call for Hugo.**<br>
+> Your voice becomes text on their PC. The audio is never recorded. The text is then sorted by Claude, an AI.<br>
+> Only people who click “I agree” are written down. You can change your mind at any time.
+
+Until a friend agrees, their voice isn't written down, and Parlote tells you so. You don't have to click anything yourself. Parlote remembers who agreed for the next calls.
+
+![Parlote shows that Léa and Tom haven't agreed yet](docs/guide/bot-consent.png)
+
+4. Talk normally. The text appears at the end of each sentence, with the name of the person speaking.
+
+![A call in progress, with each person's name next to their sentences](docs/guide/call.png)
+
+5. A good idea in the middle of a game? Press `Ctrl + Alt + G`: Parlote remembers that the last minute is important.
+6. When you're done, click **Stop**. The bot leaves the channel.
+
+**On your own?** Click **I'm alone** on the home screen: Parlote only listens to your microphone, without the bot.
+
+### 4. Sort the ideas
+
+#### With a paid Claude subscription
+
+Sorting starts on its own at the end of the call. If Claude Code isn't on your PC, Parlote offers to install it. Once Claude Code is connected to your account, there is nothing left to do.
+
+![Parlote asks whether you have a subscription or a free account](docs/guide/sort-choice.png)
+
+#### With a free Claude account
+
+Choose **Use my free account**, then follow the three steps on screen:
+
+1. Click **Copy and open Claude**. Parlote copies the conversation with the sorting instructions and opens claude.ai.
+2. In Claude, press `Ctrl + V`, then send. If the text turns into an attachment, type “Sort this” next to it.
+3. When Claude is done, click the copy icon under its answer. Go back to Parlote and click **Paste the answer**.
+
+![The three steps to sort with a free account](docs/guide/sort-free.png)
+
+Count on one hour of conversation at most. This is an estimate: Anthropic doesn't publish a fixed limit for free accounts, and it varies.
+
+You can switch methods at any time in **Settings**, **Sorting the ideas**.
+
+### 5. Copy the prompts
+
+Ideas are grouped by project, then by theme. Click a theme to open it. Jokes are left out, and rejected ideas are set aside.
+
+- **See the passage** shows the moment of the call the idea comes from.
+- **Change theme** moves an idea that is in the wrong place.
+- **Rename** changes the name of a theme.
+
+The prompt is written on the right:
+
+1. Tick the themes you want, or **Everything**.
+2. Choose **One prompt** to put everything together, or **One per theme** to move forward piece by piece. The arrows go from one theme to the next.
+3. Click the **Copy** button, then paste the prompt into Claude Code. With a free account, paste it into claude.ai.
+
+<p><img src="docs/guide/prompt.png" width="360" alt="The prompt panel, with one prompt per theme"></p>
+
+## Without the bot
+
+The bot can't enter private calls or groups. For those, keep **Discord only** in **Settings**, **My friends' voices**. Parlote then listens to Discord's sound on your PC: your voice is separate from your friends', but their voices are mixed together under the name “Friends”.
+
+If you use Discord in your browser, choose **All sound on this PC**, and turn off music and videos.
+
+In both cases, it's up to you to ask your friends for their consent. Parlote gives you a ready-made message to send them.
+
+<p><img src="docs/guide/without-bot.png" width="520" alt="The message to send your friends before starting"></p>
+
+## Settings
+
+<p><img src="docs/guide/settings.png" width="400" alt="The settings window"></p>
+
+| Setting | What it's for |
+|---|---|
+| My microphone | The microphone to listen to, if it isn't the Windows default |
+| My friends' voices | Discord bot, Discord only, or all the sound on the PC |
+| We speak | French, English, or both |
+| Words to get right | The names of your projects, tools or games, separated by commas |
+| Sorting the ideas | Automatic with a subscription, or with a free account |
+| Prompt language | French or English |
+| Parlote's language | French or English |
+| My name in the notes | What appears next to your sentences |
+
+## Something isn't working?
+
+The shared bot is brand new. If you run into a problem that isn't listed here, please [open an issue](https://github.com/RahWo2/parlote/issues).
+
+| Problem | Solution |
+|---|---|
+| The bot doesn't join the channel | Check that it's on this server, and that it's allowed to see the channel and connect to it. Then leave the channel and come back. |
+| “The bot is already listening on this server” | The bot can only take notes for one person at a time per server. It will join you when the other person is done. |
+| A friend's voice isn't written down | They need to click **I agree** in the voice channel's text chat. |
+| The message with the buttons doesn't appear | Allow the bot to write in the channel's text chat. |
+| Parlote asks for a bot token | Click **Use the Parlote bot**, at the bottom of the bot window. |
+| Your account is no longer connected | Go to **Settings** and sign in with Discord again. |
+| The text arrives late | The graphics card is struggling. Parlote catches up at the end of the call. |
+| Some words are wrong | Add them to **Words to get right**. |
+
+## Privacy
+
+- The audio is turned into text on the PC of the person taking notes. It is never recorded, and it doesn't go through Parlote's server.
+- The text of the call is sent to Claude when it's sorted, with your own account.
+- The notes are saved on your PC, in `Documents\Parlote`.
+- To make the bot work, a small server keeps your Discord ID and name. They are erased when you click **Sign out**, or otherwise after at least six months without using the bot.
+
+**Ask your friends for their consent before listening to a call.** Many countries, including France, forbid capturing someone's private words without it.
 
 ## Code
 
-Le code est en C++, avec une interface HTML. Tout est expliqué dans [COMPILER.md](COMPILER.md). Les composants utilisés et leurs licences sont dans [LICENCES-TIERS.md](LICENCES-TIERS.md).
+The code is in C++ and Rust, with an HTML interface. Everything is explained in [BUILDING.md](BUILDING.md). The bot's small server is in [gardien](gardien). The components used and their licenses are in [THIRD-PARTY-LICENSES.md](THIRD-PARTY-LICENSES.md).
 
-Projet personnel, sans lien avec Discord, Anthropic ou OpenAI.
+Personal project, not affiliated with Discord, Anthropic or OpenAI.

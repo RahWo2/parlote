@@ -5,3 +5,8 @@ vkwin/
 src/page.html
 *.o
 /Parlote.exe
+src/page.en.html
+bot/target/
+node_modules/
+.dev.vars
+.wrangler/

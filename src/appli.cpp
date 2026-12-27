@@ -6,6 +6,7 @@
 #include <shellapi.h>
 #include <winhttp.h>
 #include <bcrypt.h>
+#include <wincrypt.h>
 #include <cstdarg>
 #include <cmath>
 #include <deque>
@@ -23,7 +24,7 @@
 #include "audio.h"
 #include "util.h"
 using json=nlohmann::json; namespace fs=std::filesystem;
-extern const unsigned char g_page[]; extern const size_t g_page_n;
+extern const unsigned char g_page[], g_page_en[]; extern const size_t g_page_n, g_page_en_n;
 extern const unsigned char g_vad[]; extern const size_t g_vad_n;
 int moteur_main(const std::string&,bool);
 
@@ -54,31 +55,35 @@ static std::mutex ev_m; static std::condition_variable ev_cv; static std::deque<
 static void emettre(const json& j){ { std::lock_guard<std::mutex> l(ev_m); ev_q.emplace_back(++ev_n,js(j)); if(ev_q.size()>800) ev_q.pop_front(); } ev_cv.notify_all(); }
 
 // ---------- conversations ----------
-struct Ligne { int id=0; int64_t t=0; int ms=0; std::string qui,langue,texte; bool garde=false; };
+struct Ligne { int id=0; int64_t t=0; int ms=0; std::string qui,nom,langue,texte; bool garde=false; }; // nom : le pseudo, quand le bot sépare les voix
 struct Conv { std::string id,titre; int64_t debut=0,fin=0; std::vector<Ligne> l; json tri; };
-static json jl(const Ligne& x){ return {{"id",x.id},{"t",x.t},{"ms",x.ms},{"qui",x.qui},{"langue",x.langue},{"texte",x.texte},{"garde",x.garde}}; }
+static json jl(const Ligne& x){ json j={{"id",x.id},{"t",x.t},{"ms",x.ms},{"qui",x.qui},{"langue",x.langue},{"texte",x.texte},{"garde",x.garde}}; if(!x.nom.empty()) j["nom"]=x.nom; return j; }
 static json jc(const Conv& c,bool tout){ json r={{"id",c.id},{"titre",c.titre},{"debut",c.debut},{"fin",c.fin},{"nb",c.l.size()}}; if(tout){ r["tri"]=c.tri; r["lignes"]=json::array(); for(auto&x:c.l) r["lignes"].push_back(jl(x)); } return r; }
 static std::recursive_mutex g_m; static std::map<std::string,Conv> g_convs; static std::string g_active; static int64_t g_marque=0;
-static json g_reg={{"source","discord"},{"micro",""},{"langue","auto"},{"vocabulaire",""},{"projet",""},{"langue_prompt","fr"},{"tri","auto"},{"mon_nom","Moi"}};
+static json g_reg={{"source","discord"},{"micro",""},{"langue","auto"},{"vocabulaire",""},{"projet",""},{"langue_prompt","fr"},{"tri","auto"},{"mon_nom","Moi"},{"interface",""}};
+static bool anglais(){ std::lock_guard<std::recursive_mutex> l(g_m); auto& i=g_reg["interface"]; if(i!="fr"&&i!="en") i=PRIMARYLANGID(GetUserDefaultUILanguage())==LANG_FRENCH?"fr":"en"; return i=="en"; } // sans choix, la langue de Windows
+static std::string tr(const char* f,const char* e){ return anglais()?e:f; }
 
 static bool id_ok(const std::string& s){ if(s.empty()||s.size()>40) return false; for(char c:s) if(!isalnum((unsigned char)c)&&c!='-') return false; return true; }
 static void sauver(const Conv& c){
   ecrire(g_dir/L"conversations"/w16(c.id+".json"),js(jc(c,true)));
-  std::ostringstream m; std::string nom=g_reg.value("mon_nom","Moi"); m<<"# "<<(c.titre.empty()?"Conversation du "+date_txt(c.debut,"%04d-%02d-%02d à %02dh%02d"):c.titre)<<"\n\n";
-  try{ json tri=c.tri; if(tri.is_object()&&!tri["projets"].empty()){ m<<"## Idées triées\n\n"; for(auto&p:tri["projets"]){ std::string n=p.value("nom",""); m<<"### "<<(n.empty()?"Projet à préciser":n)<<"\n\n"; auto une=[&](json& i){ std::string st=i.value("statut",""); m<<"- **"<<i.value("titre","")<<"**"<<(st=="a_decider"?" (à décider)":st=="ecartee"?" (écartée)":"")<<" : "<<i.value("detail","")<<"\n"; for(auto&k:i["points"]) if(k.is_string()) m<<"  - "<<k.get<std::string>()<<"\n"; for(auto&k:i["questions"]) if(k.is_string()) m<<"  - À décider : "<<k.get<std::string>()<<"\n"; }; if(p.contains("themes")) for(auto&t:p["themes"]){ std::string h=t.value("nom",""); if(!h.empty()) m<<"#### "<<h<<"\n\n"; for(auto&i:t["idees"]) une(i); m<<"\n"; } else for(auto&i:p["idees"]) une(i); m<<"\n"; } m<<"## Conversation\n\n"; } }catch(...){}
-  std::string q; for(auto&x:c.l){ if(x.qui!=q){ m<<(q.empty()?"":"\n")<<"**"<<(x.qui=="moi"?nom:"Amis")<<"**\n\n"; q=x.qui; } SYSTEMTIME t=locale(x.t); char h[16]; snprintf(h,16,"%02d:%02d",t.wHour,t.wMinute); m<<"- "<<h<<"  "<<(x.garde?"==":"")<<x.texte<<(x.garde?"==":"")<<"\n"; }
+  std::ostringstream m; std::string nom=g_reg.value("mon_nom","Moi"); if(nom=="Moi"||nom=="Me") nom=tr("Moi","Me"); m<<"# "<<(c.titre.empty()?tr("Conversation du ","Conversation of ")+date_txt(c.debut,anglais()?"%04d-%02d-%02d at %02d:%02d":"%04d-%02d-%02d à %02dh%02d"):c.titre)<<"\n\n";
+  try{ json tri=c.tri; if(tri.is_object()&&!tri["projets"].empty()){ m<<tr("## Idées triées\n\n","## Sorted ideas\n\n"); for(auto&p:tri["projets"]){ std::string n=p.value("nom",""); m<<"### "<<(n.empty()?tr("Projet à préciser","Unnamed project"):n)<<"\n\n"; auto une=[&](json& i){ std::string st=i.value("statut",""); m<<"- **"<<i.value("titre","")<<"**"<<(st=="a_decider"?tr(" (à décider)"," (to decide)"):st=="ecartee"?tr(" (écartée)"," (rejected)"):"")<<tr(" : ",": ")<<i.value("detail","")<<"\n"; for(auto&k:i["points"]) if(k.is_string()) m<<"  - "<<k.get<std::string>()<<"\n"; for(auto&k:i["questions"]) if(k.is_string()) m<<tr("  - À décider : ","  - To decide: ")<<k.get<std::string>()<<"\n"; }; if(p.contains("themes")) for(auto&t:p["themes"]){ std::string h=t.value("nom",""); if(!h.empty()) m<<"#### "<<h<<"\n\n"; for(auto&i:t["idees"]) une(i); m<<"\n"; } else for(auto&i:p["idees"]) une(i); m<<"\n"; } m<<"## Conversation\n\n"; } }catch(...){}
+  std::string q; for(auto&x:c.l){ std::string k=x.qui+x.nom; if(k!=q){ m<<(q.empty()?"":"\n")<<"**"<<(x.qui=="moi"?nom:x.nom.empty()?tr("Amis","Friends"):x.nom)<<"**\n\n"; q=k; } SYSTEMTIME t=locale(x.t); char h[16]; snprintf(h,16,"%02d:%02d",t.wHour,t.wMinute); m<<"- "<<h<<"  "<<(x.garde?"==":"")<<x.texte<<(x.garde?"==":"")<<"\n"; }
   if(!c.l.empty()) ecrire(g_docs/w16("Conversation "+date_txt(c.debut,"%04d-%02d-%02d %02dh%02d")+".md"),m.str());
 }
 static void charger(){
   std::error_code e; for(auto& f:fs::directory_iterator(g_dir/L"conversations",e)){ if(f.path().extension()!=L".json") continue;
     try{ json j=json::parse(lire_f(f.path())); Conv c; c.id=j["id"]; if(!id_ok(c.id)) continue; c.titre=j.value("titre",""); c.debut=j["debut"]; c.fin=j.value("fin",(int64_t)0);
-      for(auto&x:j["lignes"]){ Ligne l; l.id=x["id"]; l.t=x["t"]; l.ms=x.value("ms",0); l.qui=x["qui"]; l.langue=x.value("langue","fr"); l.texte=x["texte"]; l.garde=x.value("garde",false); c.l.push_back(l); }
+      for(auto&x:j["lignes"]){ Ligne l; l.id=x["id"]; l.t=x["t"]; l.ms=x.value("ms",0); l.qui=x["qui"]; l.nom=x.value("nom",""); l.langue=x.value("langue","fr"); l.texte=x["texte"]; l.garde=x.value("garde",false); c.l.push_back(l); }
       if(j.contains("tri")&&j["tri"].is_object()) c.tri=j["tri"];
       if(!c.fin) c.fin=c.l.empty()?c.debut:c.l.back().t+c.l.back().ms; g_convs[c.id]=c;
     }catch(...){ journal("conversation illisible ignoree"); } }
   try{ json r=json::parse(lire_f(g_dir/L"reglages.json")); for(auto& k:g_reg.items()) if(r.contains(k.key())&&r[k.key()].type()==k.value().type()) g_reg[k.key()]=r[k.key()];
     if(g_reg["vocabulaire"]=="Claude Code, prompt, GitHub, Supabase, Ambumaps, interface, bug, API, front-end, back-end, commit") g_reg["vocabulaire"]=""; // liste d’exemple des premières versions : la case est vide désormais
-  }catch(...){}
+    if(!r.contains("langue_prompt")) throw 0;
+  }catch(...){ g_reg["langue_prompt"]=anglais()?"en":"fr"; } // premier lancement : le prompt suit la langue de Parlote
+  anglais();
 }
 
 // ---------- modèle ----------
@@ -106,22 +111,22 @@ static void telecharger(){
     if(code==200||code==206){
       wchar_t lb[32]; n=sizeof lb; if(WinHttpQueryHeaders(r,WINHTTP_QUERY_CONTENT_LENGTH,nullptr,lb,&n,nullptr)) g_dl_total=deja+_wtoi64(lb);
       FILE* o=_wfopen(part.c_str(),deja?L"ab":L"wb"); g_dl_recu=deja; std::vector<char> b(1<<18); int64_t vu=0;
-      if(!o) err="Impossible d’écrire le modèle sur le disque.";
-      while(o&&!g_dl_stop){ DWORD k=0; if(!WinHttpReadData(r,b.data(),(DWORD)b.size(),&k)){ err="La connexion a été coupée. Relance : le téléchargement reprendra où il en était."; break; } if(!k) break;
-        if(fwrite(b.data(),1,k,o)!=k){ err="Le disque est plein : il faut environ 600 Mo libres."; break; } g_dl_recu+=k;
+      if(!o) err=tr("Impossible d’écrire le modèle sur le disque.","Can’t write the model to the disk.");
+      while(o&&!g_dl_stop){ DWORD k=0; if(!WinHttpReadData(r,b.data(),(DWORD)b.size(),&k)){ err=tr("La connexion a été coupée. Relance : le téléchargement reprendra où il en était.","The connection was cut. Start again: the download will pick up where it left off."); break; } if(!k) break;
+        if(fwrite(b.data(),1,k,o)!=k){ err=tr("Le disque est plein : il faut environ 600 Mo libres.","The disk is full: about 600 MB of free space is needed."); break; } g_dl_recu+=k;
         if(g_dl_recu-vu>2000000){ vu=g_dl_recu; emettre({{"type","modele"},{"modele",jmod()}}); } }
       if(o) fclose(o);
-      if(err.empty()&&!g_dl_stop&&g_dl_recu<g_dl_total) err="La connexion a été coupée. Relance : le téléchargement reprendra où il en était.";
-    } else if(code==416){} else err="Hugging Face a répondu "+std::to_string(code)+". Réessaie dans quelques minutes.";
-  } else err="Impossible de joindre huggingface.co. Vérifie la connexion Internet.";
+      if(err.empty()&&!g_dl_stop&&g_dl_recu<g_dl_total) err=tr("La connexion a été coupée. Relance : le téléchargement reprendra où il en était.","The connection was cut. Start again: the download will pick up where it left off.");
+    } else if(code==416){} else err=tr("Hugging Face a répondu ","Hugging Face answered ")+std::to_string(code)+tr(". Réessaie dans quelques minutes.",". Try again in a few minutes.");
+  } else err=tr("Impossible de joindre huggingface.co. Vérifie la connexion Internet.","Can’t reach huggingface.co. Check the Internet connection.");
   if(r) WinHttpCloseHandle(r); if(c) WinHttpCloseHandle(c); if(s) WinHttpCloseHandle(s);
   if(g_dl_stop) return fini("");
-  if(err.empty()){ std::string attendu=local?env(L"PARLOTE_TEST_SHA"):std::string(MODELE_SHA1); if(sha1(part)==attendu) MoveFileExW(part.c_str(),fin.c_str(),MOVEFILE_REPLACE_EXISTING); else { fs::remove(part,ec); err="Le fichier reçu est abîmé et a été effacé. Relance le téléchargement."; } }
+  if(err.empty()){ std::string attendu=local?env(L"PARLOTE_TEST_SHA"):std::string(MODELE_SHA1); if(sha1(part)==attendu) MoveFileExW(part.c_str(),fin.c_str(),MOVEFILE_REPLACE_EXISTING); else { fs::remove(part,ec); err=tr("Le fichier reçu est abîmé et a été effacé. Relance le téléchargement.","The downloaded file was damaged and has been deleted. Start the download again."); } }
   fini(err);
 }
 
 // ---------- moteur (processus enfant) ----------
-struct Travail { int64_t t; int ms; bool moi; std::vector<int16_t> s; };
+struct Travail { int64_t t; int ms; bool moi; std::vector<int16_t> s; std::string nom; uint64_t uid=0; };
 static std::mutex tr_m; static std::condition_variable tr_cv; static std::deque<Travail> tr_q; static std::atomic<bool> tr_occupe{false};
 static std::string g_moteur="arret"; static bool g_gpu=false, g_force_cpu=false; static HANDLE g_job=nullptr;
 static void dire_moteur(const std::string& e){ { std::lock_guard<std::recursive_mutex> l(g_m); g_moteur=e; } emettre({{"type","moteur"},{"etat",e},{"gpu",g_gpu},{"cpu_force",g_force_cpu}}); }
@@ -166,16 +171,16 @@ static double ressemble(const std::string& a,const std::string& b){ std::multise
 
 static void ajouter_ligne(const Travail& w,const std::string& texte,const std::string& lang){
   std::lock_guard<std::recursive_mutex> l(g_m); auto it=g_convs.find(g_active); if(it==g_convs.end()) return; Conv& c=it->second;
-  Ligne x; x.t=w.t; x.ms=w.ms; x.qui=w.moi?"moi":"amis"; x.langue=lang; x.texte=texte; for(auto&y:c.l) x.id=std::max(x.id,y.id); x.id++;
+  Ligne x; x.t=w.t; x.ms=w.ms; x.qui=w.moi?"moi":"amis"; x.nom=w.nom; x.langue=lang; x.texte=texte; for(auto&y:c.l) x.id=std::max(x.id,y.id); x.id++;
   // sans casque, le micro reprend la voix des amis : on ne garde pas la phrase en double
-  for(size_t i=0;i<c.l.size();){ auto&y=c.l[i]; bool croise=y.qui!=x.qui&&y.t<x.t+x.ms+1500&&x.t<y.t+y.ms+1500;
+  if(!w.uid) for(size_t i=0;i<c.l.size();){ auto&y=c.l[i]; bool croise=y.qui!=x.qui&&y.t<x.t+x.ms+1500&&x.t<y.t+y.ms+1500;
     if(croise){ const std::string& moi=w.moi?x.texte:y.texte; const std::string& eux=w.moi?y.texte:x.texte; if(std::count(moi.begin(),moi.end(),' ')>=2&&ressemble(moi,eux)>0.65){ if(w.moi) return; emettre({{"type","sup"},{"id",y.id}}); c.l.erase(c.l.begin()+i); continue; } } i++; }
   x.garde=g_marque&&x.t+x.ms>=g_marque-60000&&x.t<=g_marque+3000;
   auto p=std::upper_bound(c.l.begin(),c.l.end(),x,[](const Ligne&a,const Ligne&b){return a.t<b.t;}); c.l.insert(p,x); sauver(c); emettre({{"type","ligne"},{"conv",c.id},{"ligne",jl(x)}});
 }
 
 static void fil_moteur(){
-  Enfant e; uint32_t num=0; std::map<bool,int> der; int echecs=0;
+  Enfant e; uint32_t num=0; std::map<uint64_t,int> der; int echecs=0;
   auto demarrer=[&]()->bool{ dire_moteur("charge"); for(int essai=0;essai<2&&!g_fin;essai++){ bool cpu=g_force_cpu; std::string l; if(e.ouvrir(cpu)&&e.ligne(l,180000)){ try{ json j=json::parse(l); if(j.value("etat","")=="pret"){ g_gpu=j.value("gpu",false); journal("moteur pret, gpu=%d",(int)g_gpu); dire_moteur("pret"); return true; } }catch(...){} } e.fermer(); if(g_fin) return false; journal("moteur : echec (cpu=%d)",(int)cpu); if(cpu) break; g_force_cpu=true; } dire_moteur("erreur"); return false; };
   while(!g_fin){
     bool actif; { std::lock_guard<std::recursive_mutex> l(g_m); actif=!g_active.empty(); }
@@ -184,10 +189,10 @@ static void fil_moteur(){
     if(!a){ if(e.p&&!actif){ std::lock_guard<std::mutex> l(tr_m); if(tr_q.empty()){ e.fermer(); g_gpu=false; echecs=0; dire_moteur("arret"); } } if(!actif) echecs=0; continue; }
     std::string voc,lg; { std::lock_guard<std::recursive_mutex> l(g_m); voc=g_reg.value("vocabulaire",""); lg=g_reg.value("langue","auto"); }
     if(voc.size()>600){ voc.resize(600); while(!voc.empty()&&(voc.back()&0xC0)==0x80) voc.pop_back(); if(!voc.empty()&&(voc.back()&0x80)) voc.pop_back(); }
-    uint32_t h[4]={++num,(uint32_t)((lg=="fr"?1:lg=="en"?2:0)|(der[w.moi]<<8)),(uint32_t)voc.size(),(uint32_t)w.s.size()}; std::string r; bool ok=false;
+    uint32_t h[4]={++num,(uint32_t)((lg=="fr"?1:lg=="en"?2:0)|(der[w.uid?w.uid:w.moi]<<8)),(uint32_t)voc.size(),(uint32_t)w.s.size()}; std::string r; bool ok=false;
     if(e.ecrire(h,sizeof h)&&e.ecrire(voc.data(),voc.size())&&e.ecrire(w.s.data(),w.s.size()*2)&&e.ligne(r,120000)){
       try{ json j=json::parse(r); ok=true; if(!j.value("echec",false)){ std::string t=j.value("texte",""); while(!t.empty()&&isspace((unsigned char)t[0])) t.erase(0,1); while(!t.empty()&&isspace((unsigned char)t.back())) t.pop_back();
-        if(!invente(t,j.value("vide",0.0),j.value("score",0.0),w.ms)){ der[w.moi]=j.value("langue","fr")=="en"?2:1; ajouter_ligne(w,t,j.value("langue","fr")); } } }catch(...){} }
+        if(!invente(t,j.value("vide",0.0),j.value("score",0.0),w.ms)){ der[w.uid?w.uid:w.moi]=j.value("langue","fr")=="en"?2:1; ajouter_ligne(w,t,j.value("langue","fr")); } } }catch(...){} }
     if(!ok&&!g_fin){ journal("moteur perdu pendant une phrase"); e.fermer(); if(g_gpu) g_force_cpu=true; std::lock_guard<std::mutex> l(tr_m); tr_q.push_front(std::move(w)); if(++echecs>=3) tr_q.clear(); }
     tr_occupe=false;
   }
@@ -196,12 +201,12 @@ static void fil_moteur(){
 
 // ---------- découpage de la parole ----------
 struct Source {
-  bool moi; std::mutex m; std::vector<int16_t> q; int64_t recu=0; // file d'attente venant de la capture
-  whisper_vad_context* vad=nullptr; std::vector<int16_t> trame, avant, seg; bool parle=false; int haut=0; int bas=0; int64_t t0=0; float niv=0; Capture cap; std::string etat="arret";
-  static const int F=512;
+  bool moi=false; std::mutex m; std::vector<int16_t> q; int64_t recu=0; // file d'attente venant de la capture
+  whisper_vad_context* vad=nullptr; std::vector<int16_t> trame, avant, seg; bool parle=false; int haut=0; int bas=0; int64_t t0=0; float niv=0; Capture cap; std::string etat="arret", nom; uint64_t uid=0; // nom et uid : personnes reçues par le bot
+  static const int F=512; Source()=default; ~Source(){ if(vad) whisper_vad_free(vad); }
   void pousser(const int16_t* p,size_t n){ std::lock_guard<std::mutex> l(m); if(q.size()<16000*30) q.insert(q.end(),p,p+n); recu=maintenant(); }
   void vider(){ std::lock_guard<std::mutex> l(m); q.clear(); recu=0; trame.clear(); avant.clear(); seg.clear(); parle=false; haut=bas=0; niv=0; if(vad) whisper_vad_reset_state(vad); }
-  void finir(){ if(parle){ int utile=(int)seg.size()-bas*F; int ms=(int)(utile/16); if(ms>=300){ size_t n=std::min(seg.size(),(size_t)std::max(0,utile)+3200); seg.resize(n); std::lock_guard<std::mutex> l(tr_m); tr_q.push_back({t0,(int)(n/16),moi,std::move(seg)}); tr_cv.notify_all(); } } seg.clear(); parle=false; haut=bas=0; }
+  void finir(){ if(parle){ int utile=(int)seg.size()-bas*F; int ms=(int)(utile/16); if(ms>=300){ size_t n=std::min(seg.size(),(size_t)std::max(0,utile)+3200); seg.resize(n); std::lock_guard<std::mutex> l(tr_m); std::string qui; if(uid&&!moi){ std::lock_guard<std::mutex> k(m); qui=nom; } tr_q.push_back({t0,(int)(n/16),moi,std::move(seg),qui,uid}); tr_cv.notify_all(); } } seg.clear(); parle=false; haut=bas=0; }
   void avancer(){
     std::vector<int16_t> d; int64_t t=maintenant(); { std::lock_guard<std::mutex> l(m); d.swap(q); if(d.empty()&&recu&&t-recu>150) d.assign(800,0); }
     trame.insert(trame.end(),d.begin(),d.end()); const int B=F*2; size_t o=0;
@@ -216,30 +221,34 @@ struct Source {
     trame.erase(trame.begin(),trame.begin()+o);
   }
 };
-static Source g_moi{true}, g_amis{false}; static std::atomic<bool> g_ecoute{false}; static std::mutex g_cap_m;
+static Source g_moi, g_amis; static std::atomic<bool> g_ecoute{false}; static std::mutex g_cap_m;
 static void dire_sources(){ emettre({{"type","sources"},{"moi",g_moi.etat},{"amis",g_amis.etat}}); }
 static whisper_vad_context* ouvrir_vad(){
-  struct Mem{ size_t o=0; }; static Mem ms[2]; static int k=0; Mem* mm=&ms[k++%2]; mm->o=0; whisper_model_loader l{}; l.context=mm;
+  struct Mem{ size_t o=0; }; Mem mm; whisper_model_loader l{}; l.context=&mm;
   l.read=[](void* c,void* o,size_t n)->size_t{ auto m=(Mem*)c; n=std::min(n,g_vad_n-m->o); memcpy(o,g_vad+m->o,n); m->o+=n; return n; }; l.eof=[](void* c)->bool{ return ((Mem*)c)->o>=g_vad_n; }; l.close=[](void*){};
-  auto p=whisper_vad_default_context_params(); p.n_threads=1; p.use_gpu=false; return whisper_vad_init_with_params(&l,p);
+  auto p=whisper_vad_default_context_params(); p.n_threads=1; p.use_gpu=false; auto v=whisper_vad_init_with_params(&l,p); if(v) whisper_vad_reset_state(v); return v; // sans remise à zéro, la mémoire du détecteur contient n’importe quoi
 }
+#include "robot.h"
 static void fil_parole(){
   g_moi.vad=ouvrir_vad(); g_amis.vad=ouvrir_vad(); if(!g_moi.vad||!g_amis.vad) journal("detection de parole indisponible"); int n=0; bool avant=false;
-  while(!g_fin){ Sleep(40); if(!g_ecoute){ if(avant){ g_moi.avancer(); g_amis.avancer(); g_moi.finir(); g_amis.finir(); avant=false; } continue; } avant=true; g_moi.avancer(); g_amis.avancer();
-    if(++n%2==0) emettre({{"type","niv"},{"m",std::round(g_moi.niv*100)/100},{"a",std::round(g_amis.niv*100)/100},{"mp",g_moi.parle},{"ap",g_amis.parle}}); }
+  while(!g_fin){ Sleep(40); std::vector<std::shared_ptr<Source>> v; { std::lock_guard<std::mutex> l(g_voix_m); for(auto&x:g_voix) v.push_back(x.second); }
+    if(!g_ecoute){ if(avant){ g_moi.avancer(); g_amis.avancer(); g_moi.finir(); g_amis.finir(); for(auto&x:v){ x->avancer(); x->finir(); } avant=false; } continue; } avant=true; g_moi.avancer(); g_amis.avancer(); for(auto&x:v) x->avancer();
+    if(++n%2==0){ float m=g_moi.niv,a=g_amis.niv; bool mp=g_moi.parle,ap=g_amis.parle; json p=json::array(); for(auto&x:v){ (x->moi?m:a)=std::max(x->moi?m:a,x->niv); if(x->parle){ (x->moi?mp:ap)=true; if(!x->moi){ std::lock_guard<std::mutex> l(x->m); p.push_back(x->nom); } } }
+      emettre({{"type","niv"},{"m",std::round(m*100)/100},{"a",std::round(a*100)/100},{"mp",mp},{"ap",ap},{"p",p}}); } }
 }
 static std::atomic<bool> g_seul{false}; // « Je suis seul » : le son du PC n'est pas écouté du tout
 static void ouvrir_captures(){
   std::lock_guard<std::mutex> l(g_cap_m); std::string src,mic; { std::lock_guard<std::recursive_mutex> k(g_m); src=g_reg.value("source","discord"); mic=g_reg.value("micro",""); }
   for(Source* s:{&g_moi,&g_amis}){ s->cap.arreter(); s->vider(); s->cap.sortie=[s](const int16_t* p,size_t n){ s->pousser(p,n); }; s->cap.etat=[s](const std::string& e){ s->etat=e; journal("source %s : %s",s->moi?"micro":"amis",e.c_str()); dire_sources(); }; }
+  if(src=="bot"&&!g_seul){ g_moi.etat=g_amis.etat="bot"; dire_sources(); return bot_lancer(); } bot_finir(); // le bot reçoit aussi ma voix : le micro n'est pas ouvert
   g_moi.cap.lancer(Capture::MICRO,mic); if(g_seul){ g_amis.etat="seul"; return dire_sources(); } std::string essai=env(L"PARLOTE_TEST_AMIS"); // remplace Discord par une entrée audio, pour les essais
   if(!essai.empty()) g_amis.cap.lancer(Capture::MICRO,essai); else g_amis.cap.lancer(src=="tout"?Capture::TOUT:Capture::DISCORD,"");
 }
 static void arreter_ecoute(int patience=600000){
   if(!g_ecoute.exchange(false)) return;
-  { std::lock_guard<std::mutex> l(g_cap_m); g_moi.cap.arreter(); g_amis.cap.arreter(); } Sleep(120); g_moi.etat=g_amis.etat="arret"; dire_sources();
+  { std::lock_guard<std::mutex> l(g_cap_m); g_moi.cap.arreter(); g_amis.cap.arreter(); } { std::lock_guard<std::mutex> l(g_bot_m); g_bot_actif=false; if(g_bot_robot) g_bot_robot->ordre({{"ordre","quitter"}}); } Sleep(120); g_moi.etat=g_amis.etat="arret"; dire_sources();
   emettre({{"type","fin_en_cours"}}); int64_t lim=maintenant()+patience; while(maintenant()<lim){ { std::lock_guard<std::mutex> l(tr_m); if(tr_q.empty()&&!tr_occupe) break; } { std::lock_guard<std::recursive_mutex> l(g_m); if(g_moteur=="erreur") break; } Sleep(50); }
-  { std::lock_guard<std::mutex> l(tr_m); tr_q.clear(); }
+  { std::lock_guard<std::mutex> l(tr_m); tr_q.clear(); } bot_finir(); { std::lock_guard<std::mutex> l(g_voix_m); g_voix.clear(); }
   std::lock_guard<std::recursive_mutex> l(g_m); auto i=g_convs.find(g_active); std::string id=g_active; g_active.clear(); g_marque=0;
   if(i!=g_convs.end()){ i->second.fin=maintenant(); if(i->second.l.empty()){ std::error_code e; fs::remove(g_dir/L"conversations"/w16(id+".json"),e); g_convs.erase(i); emettre({{"type","arrete"},{"id",id},{"vide",true}}); } else { sauver(i->second); emettre({{"type","arrete"},{"id",id},{"vide",false}}); } }
 }
@@ -280,13 +289,13 @@ static json demander_claude(const std::string& demande){
   HANDLE lg=CreateFileW((g_dir/L"tri.txt").c_str(),GENERIC_WRITE,FILE_SHARE_READ|FILE_SHARE_WRITE,&sa,CREATE_ALWAYS,0,nullptr);
   STARTUPINFOW si{}; si.cb=sizeof si; si.dwFlags=STARTF_USESTDHANDLES; si.hStdInput=ir; si.hStdOutput=ow; si.hStdError=lg; PROCESS_INFORMATION pi{};
   BOOL ok=CreateProcessW(nullptr,&cl[0],nullptr,nullptr,TRUE,CREATE_NO_WINDOW|CREATE_SUSPENDED,nullptr,ici.c_str(),&si,&pi); CloseHandle(ir); CloseHandle(ow); if(lg!=INVALID_HANDLE_VALUE) CloseHandle(lg);
-  if(!ok){ CloseHandle(iw); CloseHandle(orr); return {{"etat","erreur"},{"texte","Windows n’a pas pu lancer Claude Code."}}; }
+  if(!ok){ CloseHandle(iw); CloseHandle(orr); return {{"etat","erreur"},{"texte",tr("Windows n’a pas pu lancer Claude Code.","Windows couldn’t start Claude Code.")}}; }
   HANDLE jb=CreateJobObjectW(nullptr,nullptr); JOBOBJECT_EXTENDED_LIMIT_INFORMATION ji{}; ji.BasicLimitInformation.LimitFlags=JOB_OBJECT_LIMIT_KILL_ON_JOB_CLOSE; SetInformationJobObject(jb,JobObjectExtendedLimitInformation,&ji,sizeof ji); AssignProcessToJobObject(jb,pi.hProcess); ResumeThread(pi.hThread); CloseHandle(pi.hThread);
   std::thread ecr([&]{ const char* c=demande.data(); size_t n=demande.size(); while(n){ DWORD k; if(!WriteFile(iw,c,(DWORD)std::min<size_t>(n,1<<15),&k,nullptr)||!k) break; c+=k; n-=k; } CloseHandle(iw); });
   std::string out; int64_t lim=maintenant()+240000; bool long_=false;
   while(true){ DWORD d=0; if(!PeekNamedPipe(orr,nullptr,0,nullptr,&d,nullptr)) break; if(d){ char b[8192]; DWORD k; if(!ReadFile(orr,b,std::min<DWORD>(d,8192),&k,nullptr)) break; out.append(b,k); continue; } if(WaitForSingleObject(pi.hProcess,40)==WAIT_OBJECT_0){ DWORD z=0; if(!PeekNamedPipe(orr,nullptr,0,nullptr,&z,nullptr)||!z) break; } if(g_fin||maintenant()>lim){ long_=true; break; } }
   CloseHandle(jb); ecr.join(); WaitForSingleObject(pi.hProcess,2000); CloseHandle(pi.hProcess); CloseHandle(orr);
-  if(long_){ journal("tri : trop long"); return {{"etat","erreur"},{"texte","Claude n’a pas répondu au bout de quatre minutes."}}; }
+  if(long_){ journal("tri : trop long"); return {{"etat","erreur"},{"texte",tr("Claude n’a pas répondu au bout de quatre minutes.","Claude didn’t answer within four minutes.")}}; }
   std::string t; bool faute=true; try{ json j=json::parse(out); if(j.is_array()){ json f; for(auto&x:j) if(x.value("type","")=="result") f=x; j=f; } t=j.value("result",""); faute=j.value("is_error",false); }catch(...){ t=out.substr(0,300); if(t.empty()) t=lire_f(g_dir/L"tri.txt").substr(0,300); }
   if(!faute&&!t.empty()) return {{"etat","ok"},{"texte",t}};
   journal("tri : %s",t.c_str()); std::string s=simple(t); bool cx=false; for(auto m:{"login","log in","logged in","signed in","sign in","authentication","oauth","api key"}) if(s.find(m)!=std::string::npos) cx=true;
@@ -307,7 +316,7 @@ static int appli(){
   if(GetLastError()==ERROR_ALREADY_EXISTS){ std::string u=lire_f(g_dir/L"adresse.txt"); if(!u.empty()) ouvrir_fenetre(u); return 0; } (void)mx;
   SetEnvironmentVariableW(L"GGML_DISABLE_VULKAN",L"1"); _putenv("GGML_DISABLE_VULKAN=1"); whisper_log_set([](ggml_log_level,const char*,void*){},nullptr);
   g_job=CreateJobObjectW(nullptr,nullptr); if(g_job){ JOBOBJECT_EXTENDED_LIMIT_INFORMATION i{}; i.BasicLimitInformation.LimitFlags=JOB_OBJECT_LIMIT_KILL_ON_JOB_CLOSE; SetInformationJobObject(g_job,JobObjectExtendedLimitInformation,&i,sizeof i); }
-  charger();
+  g_moi.moi=true; charger(); bot_charger();
   unsigned char rnd[16]; BCryptGenRandom(nullptr,rnd,16,BCRYPT_USE_SYSTEM_PREFERRED_RNG); char cle[33]; for(int i=0;i<16;i++) snprintf(cle+2*i,3,"%02x",rnd[i]); std::string CLE=env(L"PARLOTE_CLE"); if(CLE.empty()) CLE=cle;
 
   httplib::Server S; S.new_task_queue=[]{ return new httplib::ThreadPool(24); }; int port=0; std::string hote;
@@ -319,15 +328,15 @@ static int appli(){
   S.set_payload_max_length(8<<20); S.set_keep_alive_timeout(300); S.set_read_timeout(300); S.set_write_timeout(300);
   auto rep=[](httplib::Response& r,const json& j){ r.set_header("Cache-Control","no-store"); r.set_content(js(j),"application/json; charset=utf-8"); };
   auto corps=[](const httplib::Request& q){ try{ json j=json::parse(q.body.empty()?"{}":q.body); return j.is_object()?j:json::object(); }catch(...){ return json::object(); } };
-  S.Get("/",[](const httplib::Request&,httplib::Response& r){ r.set_header("Content-Security-Policy","default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; font-src data:; img-src data:; connect-src 'self'; frame-ancestors 'none'"); r.set_header("Referrer-Policy","no-referrer"); r.set_content((const char*)g_page,g_page_n,"text/html; charset=utf-8"); });
+  S.Get("/",[](const httplib::Request&,httplib::Response& r){ r.set_header("Content-Security-Policy","default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; font-src data:; img-src data:; connect-src 'self'; frame-ancestors 'none'"); r.set_header("Referrer-Policy","no-referrer"); r.set_header("Cache-Control","no-store"); bool en=anglais(); r.set_content((const char*)(en?g_page_en:g_page),en?g_page_en_n:g_page_n,"text/html; charset=utf-8"); });
   S.Get("/api/etat",[&](const httplib::Request&,httplib::Response& r){
     json m=json::array(); for(auto&x:lister_micros()) m.push_back({{"id",x.id},{"nom",x.nom}});
     std::lock_guard<std::recursive_mutex> l(g_m); json c=json::array(); for(auto i=g_convs.rbegin();i!=g_convs.rend();++i) c.push_back(jc(i->second,false));
-    rep(r,{{"active",g_active},{"reglages",g_reg},{"modele",jmod()},{"moteur",{{"etat",g_moteur},{"gpu",g_gpu},{"cpu_force",g_force_cpu}}},{"sources",{{"moi",g_moi.etat},{"amis",g_amis.etat}}},{"micros",m},{"conversations",c},{"discord",trouver_discord()!=0},{"dossier",u8(g_docs.c_str())}}); });
+    rep(r,{{"active",g_active},{"reglages",g_reg},{"modele",jmod()},{"moteur",{{"etat",g_moteur},{"gpu",g_gpu},{"cpu_force",g_force_cpu}}},{"sources",{{"moi",g_moi.etat},{"amis",g_amis.etat}}},{"micros",m},{"conversations",c},{"bot",jbot()},{"discord",trouver_discord()!=0},{"dossier",u8(g_docs.c_str())}}); });
   S.Get("/api/flux",[&](const httplib::Request&,httplib::Response& r){ g_clients++; g_vu=true; uint64_t d; { std::lock_guard<std::mutex> l(ev_m); d=ev_n; } auto p=std::make_shared<uint64_t>(d); r.set_header("Cache-Control","no-store");
     r.set_chunked_content_provider("text/event-stream",[p](size_t,httplib::DataSink& s){ std::string b; { std::unique_lock<std::mutex> l(ev_m); ev_cv.wait_for(l,std::chrono::seconds(2),[&]{ return g_fin||ev_n>*p; }); for(auto&e:ev_q) if(e.first>*p) b+="data: "+e.second+"\n\n"; *p=ev_n; } if(g_fin) return false; if(b.empty()) b=": \n\n"; return s.write(b.data(),b.size()); },[](bool){ g_clients--; }); });
   S.Post("/api/demarrer",[&](const httplib::Request& q,httplib::Response& r){ json b=corps(q);
-    { std::lock_guard<std::recursive_mutex> l(g_m); if(!g_active.empty()||g_ecoute) return rep(r,{{"id",g_active}}); if(!modele_la()){ r.status=409; return rep(r,{{"erreur","modele"}}); }
+    { std::lock_guard<std::recursive_mutex> l(g_m); if(!g_active.empty()||g_ecoute) return rep(r,{{"id",g_active}}); if(!modele_la()){ r.status=409; return rep(r,{{"erreur","modele"}}); } if(g_reg["source"]=="bot"&&!b.value("seul",false)&&!jbot()["la"].get<bool>()){ r.status=409; return rep(r,{{"erreur","bot"}}); }
       Conv c; c.debut=maintenant(); c.id=date_txt(c.debut,"%04d%02d%02d-%02d%02d")+"-"+std::to_string(c.debut%100000); c.titre=b.value("titre",""); g_convs[c.id]=c; g_active=c.id; g_marque=0; if(g_moteur=="erreur") g_moteur="arret"; }
     g_seul=b.value("seul",false); ouvrir_captures(); g_ecoute=true; std::lock_guard<std::recursive_mutex> l(g_m); emettre({{"type","demarre"},{"conv",jc(g_convs[g_active],true)}}); rep(r,{{"id",g_active}}); });
   S.Post("/api/arreter",[&](const httplib::Request&,httplib::Response& r){ arreter_ecoute(); rep(r,json::object()); });
@@ -345,12 +354,24 @@ static int appli(){
   S.Post("/api/modele",[&](const httplib::Request& q,httplib::Response& r){ if(corps(q).value("arreter",false)){ g_dl_stop=true; return rep(r,jmod()); } if(!modele_la()&&!g_dl.exchange(true)){ g_dl_stop=false; { std::lock_guard<std::recursive_mutex> l(g_m); g_dl_err=""; } std::thread(telecharger).detach(); } rep(r,jmod()); });
   S.Get("/api/claude",[&](const httplib::Request&,httplib::Response& r){ rep(r,{{"present",!trouver_claude().empty()}}); });
   S.Post("/api/claude",[&](const httplib::Request& q,httplib::Response& r){ json b=corps(q); if(b.value("site",false)) ShellExecuteW(nullptr,L"open",L"https://claude.ai/new",nullptr,nullptr,SW_SHOWNORMAL); else console_claude(b.value("connecter",false)); rep(r,json::object()); });
+  S.Get("/connexion",[&](const httplib::Request& q,httplib::Response& r){ // le navigateur revient de Discord, avec un code qui ne sert qu'une fois
+    bool ok=bot_retour(q.get_param_value("code")); if(ok) dire_bot(); r.set_header("Content-Security-Policy","default-src 'none'; style-src 'unsafe-inline'; frame-ancestors 'none'"); r.set_header("Referrer-Policy","no-referrer"); r.set_header("Cache-Control","no-store");
+    r.set_content("<!doctype html><html lang=\""+tr("fr","en")+std::string("\"><meta charset=\"utf-8\"><title>Parlote</title><style>body{margin:0;min-height:100vh;display:grid;place-content:center;padding:24px;background:#18233a;color:#e8eef7;font:17px/1.5 'Segoe UI',system-ui,sans-serif}h1{font-size:30px;line-height:1.15;letter-spacing:-.02em;margin:0 0 10px}p{margin:0;max-width:44ch;color:#a3b2cb}</style><h1>")+(ok?tr("C’est bon, tu es connecté","All set, you’re connected"):tr("La connexion n’a pas marché","The sign-in didn’t work"))+"</h1><p>"+(ok?tr("Tu peux fermer cet onglet et retourner dans Parlote.","You can close this tab and go back to Parlote."):tr("Retourne dans Parlote et clique à nouveau sur « Se connecter avec Discord ».","Go back to Parlote and click “Sign in with Discord” again."))+"</p></html>","text/html; charset=utf-8"); });
+  S.Post("/api/bot",[&](const httplib::Request& q,httplib::Response& r){ json b=corps(q); std::string faute, o=b.value("ouvrir","");
+    if(o=="portail") ShellExecuteW(nullptr,L"open",L"https://discord.com/developers/applications?new_application=true",nullptr,nullptr,SW_SHOWNORMAL);
+    if(o=="inviter"){ std::string a; { std::lock_guard<std::recursive_mutex> l(g_m); a=g_bot[g_bot["mode"]=="perso"?"app":"app_commun"]; } if(!a.empty()&&a.find_first_not_of("0123456789")==std::string::npos) ShellExecuteW(nullptr,L"open",w16("https://discord.com/oauth2/authorize?client_id="+a+"&scope=bot&permissions=1051648").c_str(),nullptr,nullptr,SW_SHOWNORMAL); } // voir le salon, y écrire, s'y connecter
+    if(b.contains("cle")&&b["cle"].is_string()){ std::string c=b["cle"]; c.erase(std::remove_if(c.begin(),c.end(),[](unsigned char x){return x<=32||x=='"';}),c.end()); if(c.size()<30||c.size()>200||std::count(c.begin(),c.end(),'.')!=2||c.find_first_not_of("ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789._-")!=std::string::npos) faute="forme"; else faute=bot_verifier(c); if(faute.empty()){ std::lock_guard<std::recursive_mutex> l(g_m); g_bot["mode"]="perso"; bot_sauver(); } }
+    if(b.value("connexion",false)&&!g_bot_actif) faute=bot_connecter(port);
+    if(b.contains("mode")&&!g_bot_actif&&(b["mode"]=="perso"||b["mode"]=="commun")){ std::lock_guard<std::recursive_mutex> l(g_m); g_bot["mode"]=b["mode"]; bot_sauver(); }
+    if(b.value("actualiser",false)&&!g_bot_actif&&g_bot["mode"]=="perso"){ std::string c; { std::lock_guard<std::recursive_mutex> l(g_m); c=montrer_cle(g_bot["cle"]); } if(!c.empty()) faute=bot_verifier(c); }
+    if(b.value("oublier",false)&&!g_bot_actif) bot_oublier();
+    json x=jbot(); if(!faute.empty()) x["faute"]=faute; rep(r,x); });
   S.Post("/api/presse",[&](const httplib::Request&,httplib::Response& r){ rep(r,lire_presse()); });
   S.Post("/api/trier",[&](const httplib::Request& q,httplib::Response& r){ rep(r,demander_claude(corps(q).value("demande",""))); });
   S.Post("/api/dossier",[&](const httplib::Request&,httplib::Response& r){ ShellExecuteW(nullptr,L"open",g_docs.c_str(),nullptr,nullptr,SW_SHOWNORMAL); rep(r,json::object()); });
 
   std::string pf=env(L"PARLOTE_PORT"); if(!pf.empty()){ port=atoi(pf.c_str()); if(!S.bind_to_port("127.0.0.1",port)) port=-1; } else port=S.bind_to_any_port("127.0.0.1");
-  if(port<=0){ MessageBoxW(nullptr,L"Parlote n’a pas pu démarrer : Windows refuse d’ouvrir un port local.",L"Parlote",MB_ICONERROR); return 1; }
+  if(port<=0){ MessageBoxW(nullptr,w16(tr("Parlote n’a pas pu démarrer : Windows refuse d’ouvrir un port local.","Parlote couldn’t start: Windows refuses to open a local port.")).c_str(),L"Parlote",MB_ICONERROR); return 1; }
   hote="127.0.0.1:"+std::to_string(port); std::string url="http://"+hote+"/?cle="+CLE; ecrire(g_dir/L"adresse.txt",url); journal("demarrage, port %d",port);
   std::thread http([&]{ S.listen_after_bind(); }), mo(fil_moteur), pa(fil_parole);
   std::thread touche([]{ if(!RegisterHotKey(nullptr,1,MOD_CONTROL|MOD_ALT|0x4000,'G')) journal("raccourci Ctrl+Alt+G deja pris"); MSG m; while(!g_fin){ while(PeekMessageW(&m,nullptr,0,0,PM_REMOVE)) if(m.message==WM_HOTKEY) marquer(); Sleep(60); } UnregisterHotKey(nullptr,1); });
@@ -364,6 +385,7 @@ int WINAPI wWinMain(HINSTANCE,HINSTANCE,PWSTR,int){
   int n; LPWSTR* a=CommandLineToArgvW(GetCommandLineW(),&n);
   std::string d=env(L"PARLOTE_DOSSIER"); g_dir=d.empty()?fs::path(w16(dossier(FOLDERID_LocalAppData)))/L"Parlote":fs::path(w16(d)); g_docs=d.empty()?fs::path(w16(dossier(FOLDERID_Documents)))/L"Parlote":g_dir/L"documents";
   if(n>=3&&!wcscmp(a[1],L"--moteur")) { int r=moteur_main(u8(a[2]),!(n>=4&&!wcscmp(a[3],L"--cpu"))); fflush(stdout); TerminateProcess(GetCurrentProcess(),r); }
+  if(n>=2&&!wcscmp(a[1],L"--bot")){ int r=parlote_bot(); fflush(stdout); TerminateProcess(GetCurrentProcess(),r); }
   std::error_code e; fs::create_directories(g_dir/L"conversations",e); fs::create_directories(g_docs,e);
   if(fs::exists(g_dir/L"journal.txt",e)&&fs::file_size(g_dir/L"journal.txt",e)>500000) fs::remove(g_dir/L"journal.txt",e);
   int r=appli(); TerminateProcess(GetCurrentProcess(),r); return r;

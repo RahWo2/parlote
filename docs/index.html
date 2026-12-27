@@ -1,12 +1,12 @@
 <!doctype html>
-<html lang="fr">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Parlote : tes appels Discord deviennent des prompts</title>
-<meta name="description" content="Parlote écoute tes appels Discord sur ton PC, range les idées par thème et prépare les prompts pour Claude Code. Pour Windows, avec un abonnement Claude ou un compte gratuit.">
+<title>Parlote: your Discord calls become prompts</title>
+<meta name="description" content="Parlote takes notes of your Discord calls on your PC, groups the ideas by theme and prepares the prompts for Claude Code. For Windows, with a Claude subscription or a free account.">
 <meta property="og:title" content="Parlote">
-<meta property="og:description" content="Lancez des idées sur Discord, repars avec un prompt pour Claude Code.">
+<meta property="og:description" content="Toss ideas around on Discord, leave with a prompt for Claude Code.">
 <meta property="og:image" content="https://rahwo2.github.io/parlote/capture.png">
 <link rel="icon" href="icone.png">
 <style>
@@ -77,77 +77,79 @@ footer{padding-block:30px 40px;color:var(--doux);font-size:15px}footer p{margin:
 </head>
 <body>
 <header class="large">
-  <nav><strong>Parlote</strong><a href="#installer">Installer</a><a href="https://github.com/RahWo2/parlote">Code source</a></nav>
+  <nav><strong>Parlote</strong><a href="https://github.com/RahWo2/parlote#guide">Guide</a><a href="#install">Install</a><a href="https://github.com/RahWo2/parlote">Source code</a></nav>
   <div class="haut">
-    <h1>Lancez des idées, repars avec un prompt.</h1>
+    <h1>Toss ideas around, leave with a prompt.</h1>
     <div>
-      <p>Parlote écoute tes appels Discord sur ton PC, range les idées par thème et prépare les prompts pour Claude Code.</p>
-      <a class="gros" href="https://github.com/RahWo2/parlote/raw/main/telecharger/Parlote.exe">Télécharger pour Windows</a>
-      <small>Appli gratuite, 38 Mo. Windows 10 ou 11.</small>
-      <p class="besoin"><b>Avec un abonnement Claude payant</b>, le tri est automatique. <b>Avec un compte Claude gratuit</b>, il se fait en deux copier-coller, pour environ une heure de conversation.</p>
+      <p>Parlote takes notes of your Discord calls, groups the ideas by theme and prepares the prompts for Claude Code.</p>
+      <a class="gros" href="https://github.com/RahWo2/parlote/raw/main/telecharger/Parlote.exe">Download for Windows</a>
+      <small>Free app, 53 MB. Windows 10 or 11.</small>
+      <p class="besoin"><b>With a paid Claude subscription</b>, sorting is automatic. <b>With a free Claude account</b>, it takes two copy-pastes, for about one hour of conversation.</p>
     </div>
   </div>
-  <section class="demo" aria-label="Exemple">
-    <div><h3>Ce que vous dites</h3><div id="dits"></div></div>
-    <div><h3>Les thèmes</h3><div class="themes" id="themes"></div></div>
-    <div><h3>Le prompt</h3><p id="prompt" aria-live="polite"></p></div>
+  <section class="demo" aria-label="Example">
+    <div><h3>What you say</h3><div id="dits"></div></div>
+    <div><h3>The themes</h3><div class="themes" id="themes"></div></div>
+    <div><h3>The prompt</h3><p id="prompt" aria-live="polite"></p></div>
   </section>
-  <p class="note">Conversation d’exemple. Clique un thème pour voir d’où viennent ses idées.</p>
+  <p class="note">Example conversation. Click a theme to see where its ideas come from.</p>
 </header>
 
 <section class="jaune"><div class="large">
-  <h2>Un appel, trois gestes</h2>
+  <h2>One call, three steps</h2>
   <ol>
-    <li><b>Commence à noter</b>Le texte s’écrit pendant que vous parlez, en français et en anglais. Ta voix est séparée de celle de tes amis.</li>
-    <li><b>Arrête</b>Claude lit tout l’appel, laisse les blagues de côté et range chaque idée dans son thème, même si vous y revenez une heure plus tard.</li>
-    <li><b>Copie le prompt</b>Prends un thème, plusieurs, ou tout d’un coup. Il ne reste qu’à coller dans Claude Code.</li>
+    <li><b>Start taking notes</b>The Discord bot joins your voice channel. The text appears while you talk, in English and in French, with each person’s name.</li>
+    <li><b>Stop</b>Claude reads the whole call, leaves the jokes out and puts each idea in its theme, even if you come back to it an hour later.</li>
+    <li><b>Copy the prompt</b>Take one theme, several, or everything at once. All that’s left is to paste it into Claude Code.</li>
   </ol>
 </div></section>
 
 <section class="vue large">
-  <h2>Tu gardes la main</h2>
-  <p>Une idée surlignée est dans le prompt. Clique pour l’enlever, déplace-la dans un autre thème, corrige une phrase. En plein jeu, <kbd>Ctrl Alt G</kbd> signale que la dernière minute compte.</p>
-  <img src="capture.png" width="1240" height="820" alt="Parlote avec une conversation d’exemple : les idées rangées dans les thèmes Menu, Design et Modèles 3D, et le prompt du thème Menu à droite.">
+  <h2>You stay in control</h2>
+  <p>A highlighted idea is in the prompt. Click to remove it, move it to another theme, edit a sentence. In the middle of a game, <kbd>Ctrl Alt G</kbd> marks the last minute as important.</p>
+  <img src="capture.png" width="1240" height="820" alt="Parlote with an example conversation: the ideas grouped into the Performance, Menu, Design and 3D models themes, and the prompt on the right.">
 </section>
 
 <section class="papier"><div class="large deux">
   <div>
-    <h2>Ce qui sort de ton PC</h2>
+    <h2>What leaves your PC</h2>
     <ul>
-      <li><b>Le son : rien.</b> La voix est transcrite sur ton PC et n’est jamais enregistrée.</li>
-      <li><b>Le texte : envoyé à Claude</b> au moment du tri, avec ton propre compte.</li>
-      <li><b>Tes notes</b> restent dans ton dossier Documents.</li>
+      <li><b>The audio: nothing.</b> Voices are turned into text on your PC and never recorded.</li>
+      <li><b>The text: sent to Claude</b> when it’s sorted, with your own account.</li>
+      <li><b>Your notes</b> stay in your Documents folder.</li>
+      <li><b>For the bot</b>, a small server keeps your Discord ID and name. No audio goes through it.</li>
     </ul>
-    <p><b>Demande l’accord de tes amis avant l’appel.</b> En France, capter les paroles privées de quelqu’un sans son accord est interdit. Parlote te propose un message à leur envoyer. Et si tu parles seul, un bouton est prévu pour ça.</p>
+    <p><b>Ask your friends for their consent.</b> Many countries, including France, forbid capturing someone’s private words without it. With the bot, only people who click “I agree” in Discord are written down. Without it, Parlote gives you a message to send them. And if you’re on your own, there’s a button for that.</p>
   </div>
-  <div id="installer">
-    <h2>Installer Parlote</h2>
+  <div id="install">
+    <h2>Install Parlote</h2>
     <ul>
-      <li><b>Avec un abonnement Claude payant</b> (Pro ou Max par exemple), le tri est automatique : il passe par Claude Code, qui est réservé aux abonnés.</li>
-      <li><b>Avec un compte Claude gratuit</b>, Parlote copie la conversation, tu la colles sur claude.ai, puis tu rapportes la réponse. Reste sous une heure par enregistrement : au-delà, tu risques d’atteindre la limite du compte gratuit, qui varie.</li>
-      <li>Coller ensuite le prompt dans Claude Code demande un abonnement. Avec un compte gratuit, colle-le dans claude.ai.</li>
-      <li>Télécharge <b>Parlote.exe</b> et ouvre-le. Il n’est pas signé : le navigateur et Windows peuvent t’avertir que le fichier est peu connu. Le code est ouvert si tu veux vérifier.</li>
-      <li>Au premier lancement, l’appli télécharge le modèle de reconnaissance vocale Whisper (574 Mo).</li>
-      <li>Au premier tri, si Claude Code n’est pas sur ton PC, Parlote te demande si tu as un abonnement ou un compte gratuit. Tu peux changer dans les réglages.</li>
-      <li>Une carte graphique récente est conseillée. Sans elle, le texte arrive avec du retard.</li>
+      <li><b>With a paid Claude subscription</b> (Pro or Max, for example), sorting is automatic: it goes through Claude Code, which is for subscribers only.</li>
+      <li><b>With a free Claude account</b>, Parlote copies the conversation, you paste it into claude.ai, then bring the answer back. Stay under one hour per call: beyond that, you may hit the free account’s limit, which varies.</li>
+      <li>Pasting the prompt into Claude Code then requires a subscription. With a free account, paste it into claude.ai.</li>
+      <li>Download <b>Parlote.exe</b> and open it. It isn’t signed: your browser and Windows may warn you that the file isn’t well known. The code is open if you want to check.</li>
+      <li>On first launch, the app downloads the Whisper speech recognition model (574 MB).</li>
+      <li>To know who said what, connect the Discord bot in the settings. Your friends have nothing to install. The bot is brand new: tell us if something goes wrong.</li>
+      <li>A recent graphics card is recommended. Without one, the text arrives late.</li>
     </ul>
-    <a class="gros" href="https://github.com/RahWo2/parlote/raw/main/telecharger/Parlote.exe">Télécharger pour Windows</a>
+    <p><a href="https://github.com/RahWo2/parlote#guide">Read the full guide, with screenshots</a></p>
+    <a class="gros" href="https://github.com/RahWo2/parlote/raw/main/telecharger/Parlote.exe">Download for Windows</a>
   </div>
 </div></section>
 
 <footer class="large">
-  <p><a href="https://github.com/RahWo2/parlote">Code source</a> et <a href="https://github.com/RahWo2/parlote/blob/main/LICENCES-TIERS.md">licences des composants</a></p>
-  <p>Projet personnel, sans lien avec Discord, Anthropic ou OpenAI.</p>
+  <p><a href="https://github.com/RahWo2/parlote">Source code</a> and <a href="https://github.com/RahWo2/parlote/blob/main/THIRD-PARTY-LICENSES.md">third-party licenses</a></p>
+  <p>Personal project, not affiliated with Discord, Anthropic or OpenAI.</p>
 </footer>
 
 <script>
 {
-const DITS=[["Moi","Pour le jeu, il faut un bouton Continuer en haut du menu.",0],["Amis","Niveau design, je verrais du très sombre, avec du bleu glacé.",1],["Amis","Les loups sont trop lisses, il leur faut plus de poils.",2],["Moi","Attention, derrière toi !",-1],["Amis","And the player needs gloves, his hands look weird.",2],["Moi","Oui. Et une police un peu cassée pour les titres.",1],["Amis","T’as vu le match hier ?",-1],["Amis","Au fait, pour le menu, faudrait une musique calme derrière.",0]];
-const THEMES=[["Menu",[["Bouton Continuer","Ajouter un bouton Continuer en haut du menu."],["Musique du menu","Jouer une musique calme dans le menu."]]],["Design",[["Ambiance sombre","Donner au jeu un style très sombre, avec du bleu glacé."],["Titres","Utiliser une police un peu cassée pour les titres."]]],["Modèles 3D",[["Loups","Ajouter des poils aux loups, trop lisses aujourd’hui."],["Gants du joueur","Mettre des gants au joueur, ses mains ont l’air bizarres."]]]];
+const DITS=[["Me","For the game, we need a Continue button at the top of the menu.",0],["Léa","For the design, I picture something very dark, with icy blue.",1],["Tom","The wolves are too smooth, they need more fur.",2],["Me","Watch out, behind you!",-1],["Tom","And the player needs gloves, his hands look weird.",2],["Me","Yes. And a slightly broken font for the titles.",1],["Léa","Did you see the game yesterday?",-1],["Tom","By the way, for the menu, we could use some calm music.",0]];
+const THEMES=[["Menu",[["Continue button","Add a Continue button at the top of the menu."],["Menu music","Play calm music in the menu."]]],["Design",[["Dark look","Give the game a very dark style, with icy blue."],["Titles","Use a slightly broken font for the titles."]]],["3D models",[["Wolves","Add fur to the wolves, too smooth today."],["Player’s gloves","Give the player gloves, his hands look weird."]]]];
 const $=i=>document.getElementById(i), un=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x)e.textContent=x;return e};
-$("dits").append(...DITS.map(([q,t])=>{const d=un("div","dit"+(q==="Moi"?" moi":"")),p=un("span");p.append(un("span","mots",t));d.append(un("b","",q),p);return d}));
-const choisir=(n,neuf)=>{ [...$("dits").children].forEach((d,i)=>d.classList.toggle("on",DITS[i][2]===n)); [...$("themes").children].forEach((b,i)=>b.setAttribute("aria-pressed",i===n)); const [nom,l]=THEMES[n], p=$("prompt"); p.textContent=`Je veux travailler sur le thème «\u00a0${nom}\u00a0» de mon projet «\u00a0Zone Froide\u00a0».\n\n`+l.map(([t,d],i)=>`${i+1}. ${t}\n${d}`).join("\n\n")+"\n\nRegarde le code, propose un plan court, puis attends mon accord."; p.classList.remove("neuf"); if(neuf){ void p.offsetWidth; p.classList.add("neuf") } };
-$("themes").append(...THEMES.map(([n,l],i)=>{const b=un("button","",n);b.append(un("small","",l.length+" idées"));b.onclick=()=>choisir(i,true);return b}));
+$("dits").append(...DITS.map(([q,t])=>{const d=un("div","dit"+(q==="Me"?" moi":"")),p=un("span");p.append(un("span","mots",t));d.append(un("b","",q),p);return d}));
+const choisir=(n,neuf)=>{ [...$("dits").children].forEach((d,i)=>d.classList.toggle("on",DITS[i][2]===n)); [...$("themes").children].forEach((b,i)=>b.setAttribute("aria-pressed",i===n)); const [nom,l]=THEMES[n], p=$("prompt"); p.textContent=`I want to work on the "${nom}" theme of my project "Frostline".\n\n`+l.map(([t,d],i)=>`${i+1}. ${t}\n${d}`).join("\n\n")+"\n\nLook at the code, suggest a short plan, then wait for my approval."; p.classList.remove("neuf"); if(neuf){ void p.offsetWidth; p.classList.add("neuf") } };
+$("themes").append(...THEMES.map(([n,l],i)=>{const b=un("button","",n);b.append(un("small","",l.length+" ideas"));b.onclick=()=>choisir(i,true);return b}));
 [...$("themes").children].forEach((b,i)=>b.setAttribute("aria-pressed",i===0)); choisir(0); 
 }
 </script>

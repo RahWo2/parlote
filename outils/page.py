@@ -14,3 +14,10 @@ s=open('/home/claude/src/page.src.html').read()
 s=s.replace('@@ICONE@@',b('/tmp/icone.png')).replace('@@BRICOLAGE@@',b(F+'bricolage-grotesque-6.0.0/package/files/bricolage-grotesque-latin-wght-normal.woff2')).replace('@@LITERATA@@',b(F+'literata-6.0.0/package/files/literata-latin-wght-normal.woff2'))
 s=s.replace('@@TRI@@',open('/home/claude/src/tri.js').read())
 open('/home/claude/src/page.html','w').write(s); print(len(s))
+import sys; sys.path.insert(0,'/home/claude/outils'); from anglais import anglais,reste
+e=open('/home/claude/src/page.src.html').read(); e=anglais(e).replace('@@TRI@@',open('/home/claude/src/tri.en.js').read())
+for x in reste(e): print('RESTE :',x[:200])
+for k in ('ICONE','BRICOLAGE','LITERATA'):
+    pass
+e=e.replace('@@ICONE@@',b('/tmp/icone.png')).replace('@@BRICOLAGE@@',b(F+'bricolage-grotesque-6.0.0/package/files/bricolage-grotesque-latin-wght-normal.woff2')).replace('@@LITERATA@@',b(F+'literata-6.0.0/package/files/literata-latin-wght-normal.woff2'))
+open('/home/claude/src/page.en.html','w').write(e); print('en',len(e))
