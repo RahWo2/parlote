@@ -373,7 +373,7 @@ function gestes(){
 addEventListener("paste",e=>{ if(tri.etat==="site"&&conv&&tri.id===conv.id&&onglet==="idees"&&!e.target.closest?.("input,textarea")){ e.preventDefault(); coller(e.clipboardData.getData("text")) } });
 let ts; const garderTri=()=>{ clearTimeout(ts); const id=conv.id,t=conv.tri; ts=setTimeout(()=>api("conversation",{id,tri:t}),300) };
 function etape(titre,texte,...b){ const d=un("div","etape"); d.append(un("h2","",titre)); if(texte) d.append(un("p","",texte)); if(b.length){ const g=un("div","rang"); g.append(...b); d.append(g) } return d }
-const bouton=(t,f,c)=>{ const b=un("button",c===undefined?"gros":c,t); b.onclick=()=>f(b); return b };
+const bouton=(t,fait,c)=>{ const b=un("button",c===undefined?"gros":c,t); b.onclick=()=>fait(b); return b };
 const gratuit=(t,garder,c)=>bouton(t,()=>trierSite(garder),c);
 function dessinerIdees(neuf){
   const z=$("#idees"); if(!conv) return z.replaceChildren(); const ici=tri.id===conv.id?tri.etat:"";
@@ -387,9 +387,9 @@ function dessinerIdees(neuf){
   if(!conv.tri) return z.replaceChildren(conv.id===E.active?etape("Les idées se trieront à la fin","Pas besoin de rester sur un seul sujet : à la fin, Claude range chaque idée dans son thème. Tu peux aussi trier maintenant ce qui a déjà été dit.",...(conv.lignes.length?[bouton("Trier maintenant",trier)]:[])):etape("Les idées ne sont pas encore triées","",bouton("Trier les idées",trier)));
   if(!idees().length) return z.replaceChildren(etape("Aucune idée à construire dans cet appel","Tout le texte est dans l’onglet Conversation. Surligne une phrase pour dire à Claude qu’elle compte, puis relance le tri.",bouton("Retrier",trier)));
   const G={fonction:"Nouvelle fonction",bug:"Bug",interface:"Interface",autre:"Autre"}; let k=0;
-  const carte=(p,t,i,n)=>{ const dedans=t.choisi&&i.prise, a=un("article","idee"+(dedans?" prise":"")+(neuf&&t.ouvert?" arrive":"")); a.style.setProperty("--i",k++); const d=un("div"), h=un("h3"), b=un("button"), f=un("footer"); b.append(auto(un("span","mots",i.titre))); b.setAttribute("aria-pressed",dedans); b.title="Mettre dans le prompt, ou l’enlever"; h.append(b); d.append(h,auto(un("p","",i.detail)));
+  const carte=(p,t,i,n)=>{ const dedans=t.choisi&&i.prise, a=un("article","idee"+(dedans?" prise":"")+(neuf&&t.ouvert?" arrive":"")); a.style.setProperty("--i",k++); const d=un("div"), h=un("h3"), b=un("button"), bas=un("footer"); b.append(auto(un("span","mots",i.titre))); b.setAttribute("aria-pressed",dedans); b.title="Mettre dans le prompt, ou l’enlever"; h.append(b); d.append(h,auto(un("p","",i.detail)));
     if(i.points.length){ const u=un("ul"); i.points.forEach(x=>{ const l=un("li"); l.append(auto(un("span","",x))); u.append(l) }); d.append(u) } i.questions.forEach(q=>d.append(un("p","question",f("À décider : {0}",q))));
-    f.append(un("span","",G[i.genre])); if(i.statut==="a_decider") f.append(un("span","","Pas encore tranché")); if(i.phrases.length) f.append(bouton("Relire le passage",()=>relire(i.phrases),"lien")); f.append(deplacer(p,t,i)); d.append(f); a.append(un("b","",n||""),d);
+    bas.append(un("span","",G[i.genre])); if(i.statut==="a_decider") bas.append(un("span","","Pas encore tranché")); if(i.phrases.length) bas.append(bouton("Relire le passage",()=>relire(i.phrases),"lien")); bas.append(deplacer(p,t,i)); d.append(bas); a.append(un("b","",n||""),d);
     b.onclick=()=>{ if(!t.choisi){ t.idees.forEach(x=>x.prise=x===i); t.choisi=true } else i.prise=!i.prise; if(i.prise) choisi=idees().indexOf(p); touche() }; return a };
   const deplacer=(p,t,i)=>{ const s=un("select"); s.setAttribute("aria-label","Changer de thème"); s.add(new Option("Changer de thème","")); p.themes.forEach((x,n)=>{ if(x!==t) s.add(new Option(nomT(x),n)) }); s.add(new Option("Nouveau thème…","+")); s.onchange=()=>{ let v; if(s.value==="+") p.themes.push(v={nom:"",choisi:true,ouvert:true,idees:[]}); else v=p.themes[+s.value]; t.idees.splice(t.idees.indexOf(i),1); v.idees.push(i); v.ouvert=true; if(!t.idees.length) p.themes.splice(p.themes.indexOf(t),1); touche(true); const e=themeDom(v); if(s.value==="+") e.querySelector(".renomme").click(); else viser(e) }; return s };
   const theme=(p,t)=>{ const s=un("section","theme"+(t.ouvert?" ouvert":"")), h=un("header"), b=un("button","tete-t"), v=vives(t), e=t.idees.filter(i=>i.statut==="ecartee"), c=un("div","corps"), d=un("div"); s.t=t; const resume=()=>t.ouvert?nbI(v.length):v.map(i=>i.titre).join(", ")||nbE(e.length); const r=un("span","",resume()); b.append(auto(un("b","",nomT(t))),auto(r)); b.setAttribute("aria-expanded",!!t.ouvert);
@@ -423,7 +423,7 @@ function prompt(p,L){ // L : les thèmes à écrire, chacun avec ses idées
   for(const x of L){ if(L.length>1) o.push("## "+nomT(x.t),""); for(const i of x.l){ const r=l.length>1?"   ":""; o.push((l.length>1?++k+". ":"")+i.titre+(t.genre[i.genre]||""),r+i.detail,...i.points.map(y=>r+"- "+y),...i.questions.map(y=>r+f(t.q,y)),"") } }
   o.push(t.avant); if(autres.length) o.push("- "+t.reste(autres)); o.push("- "+(p.nouveau?t.rien:t.code)); if(l.some(i=>i.questions.length)) o.push("- "+t.qs); if(l.some(i=>i.genre==="bug")) o.push("- "+t.bug); if(l.some(i=>i.genre==="interface")) o.push("- "+t.maq); o.push("- "+t.plan); return o.join("\n");
 }
-function coche(nom,nb,etat,f,c){ const l=un("label",c||""), i=un("input"); i.type="checkbox"; i.checked=etat===true; i.indeterminate=etat===null; i.onchange=()=>f(i.checked); l.append(i,auto(un("span","",nom)),un("small","",nb)); return l }
+function coche(nom,nb,etat,fait,c){ const l=un("label",c||""), i=un("input"); i.type="checkbox"; i.checked=etat===true; i.indeterminate=etat===null; i.onchange=()=>fait(i.checked); l.append(i,auto(un("span","",nom)),un("small","",nb)); return l }
 function majPrompt(force,glisse){
   if(force) fige=false; const P=idees(), b=$("#base"), r=$("#b-base"), c=$("#choix"); if(!P[choisi]) choisi=0; const p=P[choisi];
   c.hidden=P.length<2; c.replaceChildren(...P.map((q,x)=>{ const k=bouton(q.nom.trim()||"Projet à préciser",()=>{ choisi=x; pas=0; copies.clear(); fige=false; majPrompt() },""); k.setAttribute("aria-pressed",x===choisi); return k }));
@@ -508,7 +508,7 @@ function avis(){
 }
 function enCours(){ const e=$("#encours"); if(!conv||conv.id!==E.active){ e.textContent=""; return } const k=E.moteur.etat;
   const dit=l=>f(l.length>1?"{0} parlent…":"{0} parle…",liste(l)), p=niv.p||[]; e.textContent=finition?"Je termine d’écrire…":k==="charge"?"La reconnaissance se prépare, vous pouvez déjà parler.":niv.mp&&niv.ap?(p.length?dit([nom(),...p]):"Vous parlez en même temps…"):niv.mp?(nom()===MOI?"Je t’écoute…":dit([nom()])):niv.ap?(p.length?dit(p):"Un ami parle…"):conv.lignes.length?"":"Parle, le texte arrive à la fin de chaque phrase." }
-function tic(){ if(!ecoute()||!E.debut) return; const s=Math.max(0,Math.floor((Date.now()-E.debut)/1000)), h=Math.floor(s/3600), f=x=>String(x).padStart(2,"0"); const b=$("#b-ecoute"); b.replaceChildren("Arrêter",un("time","",(h?h+":":"")+f(Math.floor(s/60)%60)+":"+f(s%60))) }
+function tic(){ if(!ecoute()||!E.debut) return; const s=Math.max(0,Math.floor((Date.now()-E.debut)/1000)), h=Math.floor(s/3600), dd=x=>String(x).padStart(2,"0"); const b=$("#b-ecoute"); b.replaceChildren("Arrêter",un("time","",(h?h+":":"")+dd(Math.floor(s/60)%60)+":"+dd(s%60))) }
 setInterval(tic,1000);
 
 /* ---------- ruban des voix ---------- */
@@ -586,7 +586,7 @@ function recu(e){
   if(e.type==="modele"){ E.modele=e.modele; vue(); return }
 }
 async function etat(){ const n=await api("etat"); const a=conv&&conv.id; E=n; const c=E.conversations.find(x=>x.id===E.active); E.debut=c?c.debut:0; if(!$("#d-reg").open) remplir(); const id=a&&E.conversations.some(x=>x.id===a)?a:E.active; if(id) await ouvrir(id); else { conv=null; vue(); majPrompt() } }
-function brancher(){ const f=new EventSource("/api/flux?cle="+encodeURIComponent(cle||"")); f.onopen=()=>etat().catch(()=>{}); f.onmessage=e=>{ if(E) recu(JSON.parse(e.data)) }; f.onerror=()=>{ if(f.readyState===2) setTimeout(brancher,1500) } }
+function brancher(){ const flux=new EventSource("/api/flux?cle="+encodeURIComponent(cle||"")); flux.onopen=()=>etat().catch(()=>{}); flux.onmessage=e=>{ if(E) recu(JSON.parse(e.data)) }; flux.onerror=()=>{ if(flux.readyState===2) setTimeout(brancher,1500) } }
 addEventListener("beforeunload",e=>{ if(E&&E.active&&!recharge) e.preventDefault() }); addEventListener("resize",ruban);
 brancher();
 </script>
