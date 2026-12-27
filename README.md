@@ -180,6 +180,8 @@ The shared bot is brand new. If you run into a problem that isn't listed here, p
 - The notes are saved on your PC, in `Documents\Parlote`.
 - To make the bot work, a small server keeps your Discord ID and name. They are erased when you click **Sign out**, or otherwise after at least six months without using the bot.
 
+Everything is explained in the [privacy policy](https://rahwo2.github.io/parlote/privacy.html). The shared bot also has [terms of service](https://rahwo2.github.io/parlote/terms.html).
+
 **Ask your friends for their consent before listening to a call.** Many countries, including France, forbid capturing someone's private words without it.
 
 ## Code

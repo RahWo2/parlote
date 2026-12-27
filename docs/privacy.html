@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Privacy Policy | Parlote</title>
+<link rel="icon" href="icone.png">
+<style>
+@font-face{font-family:Bricolage;src:url(bricolage.woff2) format("woff2");font-weight:200 800;font-display:swap}
+:root{--encre:#14213b;--nuit:#18233a;--clair:#e8eef7;--doux:#a9b7cf;--trait:#c3cfdb;--gris:#4a5975;--fluo:#ffe14a;--moi:#3a49c4;--papier:#f4f7fa}
+*{box-sizing:border-box}
+body{margin:0;background:var(--papier);color:var(--encre);font:17px/1.6 Bricolage,system-ui,sans-serif}
+a{color:inherit;text-underline-offset:4px}
+:focus-visible{outline:3px solid var(--moi);outline-offset:3px;border-radius:6px}
+header{background:var(--nuit);color:var(--clair);padding:20px 28px 40px}
+nav,.titre,main,footer{max-width:760px;margin-inline:auto}
+nav{display:flex;align-items:center;gap:24px;flex-wrap:wrap;margin-bottom:44px}nav strong{flex:1;font-size:27px;font-weight:750;letter-spacing:-.035em}nav strong a{text-decoration:none}
+nav a{color:var(--doux);text-decoration-color:#3a4a69}nav a:hover,nav strong a{color:var(--clair)}
+h1{margin:0;font-size:clamp(34px,5vw,52px);font-weight:740;letter-spacing:-.04em;line-height:1.05}
+.titre p{margin:14px 0 0;color:var(--doux)}
+main{padding:36px 28px 20px}
+h2{margin:38px 0 8px;font-size:24px;font-weight:700;letter-spacing:-.025em;line-height:1.2}
+p{margin:0 0 12px}ul{margin:0 0 12px;padding-left:22px}li{margin-bottom:7px}
+.court{border-left:4px solid var(--fluo);background:#fff;border-radius:0 10px 10px 0;padding:16px 20px}.court p{margin:0 0 8px}.court ul{margin:0}
+.tab{overflow-x:auto}table{border-collapse:collapse;width:100%;margin:6px 0 16px;font-size:16px}th,td{text-align:left;vertical-align:top;padding:10px 12px 10px 0;border-bottom:1px solid var(--trait)}th{font-weight:650}
+mark{background:var(--fluo);padding:0 4px}
+footer{padding:20px 28px 48px;color:var(--gris);font-size:15px}
+@media(max-width:600px){header{padding-inline:18px}main,footer{padding-inline:18px}}
+</style>
+</head>
+<body>
+<header>
+  <nav><strong><a href="./">Parlote</a></strong><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a><a href="https://github.com/RahWo2/parlote">Source code</a></nav>
+  <div class="titre"><h1>Privacy Policy</h1><p>Last updated: December 27, 2026</p></div>
+</header>
+<main>
+<div class="court">
+<p><b>In short</b></p>
+<ul>
+<li>Your voice is turned into text on the PC of the person taking notes. The audio is never recorded, and it never goes through Parlote's server.</li>
+<li>With the Discord bot, only people who click “I agree” are written down.</li>
+<li>Parlote's server only keeps the Discord ID and display name of the people who sign in.</li>
+<li>There are no ads and no tracking, and no data is sold.</li>
+</ul>
+</div>
+
+<h2>Who this policy covers</h2>
+<p>Parlote is a free Windows app with a Discord bot. It takes notes of voice calls, sorts the ideas and prepares prompts for Claude Code. It is made by RahWo2, an individual developer based in France, who is responsible for the data kept on Parlote's server.</p>
+<p>In this policy, the <b>note-taker</b> is the person who runs Parlote on their PC. The <b>participants</b> are the other people in the call.</p>
+<p>The app also lets people use their own Discord bot instead of the shared one. In that case, Parlote's server isn't used at all.</p>
+
+<h2>What Parlote's server keeps</h2>
+<p>The server only exists to run the shared Discord bot.</p>
+<div class="tab"><table>
+<tr><th>Data</th><th>Why</th><th>How long</th></tr>
+<tr><td>The note-taker's Discord ID and display name, the date of last use, and a fingerprint of their sign-in key</td><td>To recognize the note-taker and bring the bot into their own voice channel</td><td>Until they click “Sign out” in Parlote. Otherwise, accounts unused for 180 days are erased the next time someone signs in</td></tr>
+<tr><td>Temporary sign-in codes</td><td>To finish signing in with Discord</td><td>They stop working after 10 minutes at most, and are erased the next time someone signs in</td></tr>
+<tr><td>The servers and voice channels where the bot is, the people in those voice channels, and who agreed</td><td>To show the “I agree” message and only write down the people who agreed</td><td>In memory only, while the bot is in use</td></tr>
+</table></div>
+<p>When you sign in, Discord also gives the server a temporary access key. It is used once, to read your ID and name, and isn't kept. Parlote never sees your Discord password, and the bot doesn't read your messages.</p>
+
+<h2>What stays on the note-taker's PC</h2>
+<ul>
+<li><b>The text of the calls,</b> with the names of the people who agreed, the sorted ideas and the prompts. The note-taker can delete each conversation in the app.</li>
+<li><b>The list of people who agreed,</b> with their Discord ID and name. It means they don't have to agree again for every call with the same note-taker. Clicking the refusal button in the bot's message removes you from it.</li>
+<li><b>The settings,</b> and the sign-in key, protected by Windows.</li>
+</ul>
+<p>RahWo2 has no access to any of this. The voice of someone who hasn't agreed is thrown away as it arrives, without being decoded or turned into text.</p>
+<p>Parlote can also be used without the bot. It then listens to the sound of Discord on the note-taker's PC, and the note-taker has to ask everyone for their consent.</p>
+
+<h2>Who else receives data</h2>
+<ul>
+<li><b>Claude, by Anthropic.</b> To sort the ideas, the text of the call and the names are sent to Claude, with the note-taker's own account. This happens at the end of the call, or when the note-taker asks for it. The bot's message says so before you agree. <a href="https://www.anthropic.com/legal/privacy">Anthropic's privacy policy</a> applies.</li>
+<li><b>Discord</b> carries the call and shows the bot's message, which lists the names of the people in the voice channel. When the notes stop, a short sentence replaces this list. <a href="https://discord.com/privacy">Discord's privacy policy</a> applies.</li>
+<li><b>Cloudflare</b> hosts Parlote's server. It is asked to keep the data in Western Europe. Like any web host, Cloudflare processes the IP addresses of the people who connect. <a href="https://www.cloudflare.com/privacypolicy/">Cloudflare's privacy policy</a> applies.</li>
+<li><b>GitHub</b> hosts this site and the download, and <b>Hugging Face</b> hosts the speech recognition model downloaded on first launch. They see the IP address of the person downloading.</li>
+</ul>
+<p>Some of these companies are based in the United States. Parlote doesn't share data with anyone else, doesn't use it for advertising and doesn't use it to train AI models.</p>
+
+<h2>Why this is allowed</h2>
+<p>For the note-taker, the data is needed to provide the service they asked for. For participants, taking notes relies on their consent, which they can withdraw at any time. The bot also needs to see who is in the channel to ask for that consent: this relies on a legitimate interest, respecting everyone's choice.</p>
+
+<h2>Your choices and your rights</h2>
+<ul>
+<li><b>You signed in with Discord:</b> click “Sign out” in Parlote, in the bot settings. Your ID and name are erased from the server right away. If you signed in on several PCs, sign out on each of them.</li>
+<li><b>You are in a call:</b> click the refusal button in the bot's message at any time. Your voice stops being written down immediately.</li>
+<li><b>Your words are in someone's notes:</b> ask that person to delete them. Parlote's server doesn't have them.</li>
+</ul>
+<p>You can ask to see, correct or erase the data kept on Parlote's server, or object to its use. Write to <a href="mailto:parlote.contact@gmail.com">parlote.contact@gmail.com</a>. If you live in the European Union, you can also complain to your data protection authority. In France, it's the <a href="https://www.cnil.fr/">CNIL</a>.</p>
+
+<h2>Age</h2>
+<p>The Discord bot isn't meant for people under 13, or under the minimum age for using Discord in their country.</p>
+
+<h2>Security</h2>
+<p>Connections are encrypted. The server only keeps a fingerprint of the sign-in key, never the key itself. If someone gained access to the data without permission, the people concerned and Discord would be told.</p>
+
+<h2>Changes</h2>
+<p>If this policy changes, the new version is published here with its date. Earlier versions stay visible in the <a href="https://github.com/RahWo2/parlote/commits/main/docs/privacy.html">history of this page</a>.</p>
+
+<h2>Contact</h2>
+<p>RahWo2: <a href="mailto:parlote.contact@gmail.com">parlote.contact@gmail.com</a>.</p>
+</main>
+<footer><p>Personal project, not affiliated with Discord, Anthropic or OpenAI.</p></footer>
+</body>
+</html>
