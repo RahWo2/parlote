@@ -1,0 +1,14 @@
+{
+  "name": "parlote-gardien",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Le gardien du bot Discord de Parlote : il garde la clé du bot et ne transporte aucun son.",
+  "scripts": { "deploy": "wrangler deploy", "dev": "wrangler dev" },
+  "devDependencies": { "wrangler": "^4.177.0" },
+  "cloudflare": {
+    "bindings": {
+      "DISCORD_CLE": { "description": "La clé du bot. Sur [le site de Discord](https://discord.com/developers/applications), ouvre ton bot, puis **Bot**, puis **Reset Token**. Ne la donne à personne." }
+    }
+  }
+}
