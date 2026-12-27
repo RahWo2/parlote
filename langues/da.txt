@@ -145,6 +145,7 @@ Markér som klaret
 Markér som ikke klaret
 Slet denne idé
 Idé slettet
+Fortryd
 Slet dette projekt?
 Dets idéer slettes for altid. Samtalernes tekst bliver.
 Dens idéer forsvinder også fra projekterne.

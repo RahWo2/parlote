@@ -145,6 +145,7 @@ Označi kot narejeno
 Vrni med nedokončane
 Izbriši to idejo
 Ideja izbrisana
+Razveljavi
 Izbrišem ta projekt?
 Njegove ideje bodo dokončno izbrisane. Besedilo pogovorov ostane.
 Njegove ideje bodo izginile tudi iz projektov.

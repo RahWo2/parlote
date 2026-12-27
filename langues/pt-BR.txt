@@ -145,6 +145,7 @@ Marcar como feito
 Voltar para pendente
 Excluir esta ideia
 Ideia excluída
+Desfazer
 Excluir este projeto?
 As ideias dele serão apagadas de vez. O texto das conversas permanece.
 As ideias dela também sairão dos projetos.

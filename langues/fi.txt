@@ -145,6 +145,7 @@ Merkitse tehdyksi
 Palauta tekemättömäksi
 Poista tämä idea
 Idea poistettu
+Kumoa
 Poistetaanko tämä projekti?
 Sen ideat poistetaan lopullisesti. Keskustelujen teksti säilyy.
 Sen ideat katoavat myös projekteista.

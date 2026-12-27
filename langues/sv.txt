@@ -145,6 +145,7 @@ Markera som klart
 Markera som ej klart
 Ta bort den här idén
 Idén har tagits bort
+Ångra
 Ta bort det här projektet?
 Idéerna raderas för gott. Samtalens text finns kvar.
 Idéerna försvinner också från projekten.

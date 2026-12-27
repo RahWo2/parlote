@@ -145,6 +145,7 @@ Atzīmēt kā paveiktu
 Atzīmēt kā nepaveiktu
 Dzēst šo ideju
 Ideja izdzēsta
+Atjaunot
 Vai dzēst šo projektu?
 Tā idejas tiks dzēstas neatgriezeniski. Sarunu teksts paliks.
 Tās idejas pazudīs arī no projektiem.

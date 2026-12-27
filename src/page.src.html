@@ -250,7 +250,7 @@ dialog p{margin:0 0 14px}
 #d-bot .gestes li.fini>b{color:var(--amis)} #d-bot .faute{color:var(--rouge);margin:0 0 10px} #d-bot .ok{color:var(--amis);font-weight:560;margin:0 0 10px} #d-bot .gestes .rang{margin-top:0}
 .reg small{display:block;margin-top:4px;font-size:13px}
 
-@media (max-width:1120px){.appli{grid-template-columns:188px minmax(0,1fr) 330px}.appli.large{grid-template-columns:188px minmax(0,1fr)}.tete,.texte,.accueil,.idees,.pageliste{padding-inline-start:20px;padding-inline-end:20px}.onglets,.bilan{margin:0 20px}.tour{grid-template-columns:48px minmax(0,1fr);column-gap:12px}.encours{padding-inline-start:60px}}
+@media (max-width:1120px){.appli{grid-template-columns:200px minmax(0,1fr) 330px}.appli.large{grid-template-columns:200px minmax(0,1fr)}.menu button{gap:8px;padding-inline:9px;font-size:15px}.tete,.texte,.accueil,.idees,.pageliste{padding-inline-start:20px;padding-inline-end:20px}.onglets,.bilan{margin:0 20px}.tour{grid-template-columns:48px minmax(0,1fr);column-gap:12px}.encours{padding-inline-start:60px}}
 @media (max-width:860px){body{overflow:auto}.appli{display:block;height:auto}.passe{padding-bottom:16px}.menu{grid-template-columns:1fr 1fr}.direct{margin-top:2px;grid-column:1/-1}.pageliste{min-height:60vh}.ouvre{grid-template-columns:minmax(0,1fr) 110px}.centre{min-height:75vh}.prompt{min-height:80vh}}
 @media (prefers-reduced-motion:reduce){*,::before,::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 /* autres écritures */
@@ -292,7 +292,7 @@ html:lang(ar) *,html:lang(hi) *,html:lang(th) *,html:lang(ja) *,html:lang(ko) *,
     <div class="bilan" id="bilan" hidden><span></span><i aria-hidden="true"></i></div>
     <section class="idees" id="idees" role="tabpanel" aria-labelledby="o-idees" hidden></section>
     <section class="texte" id="texte" role="tabpanel" aria-labelledby="o-texte" hidden><div id="tours"></div><div class="encours" id="encours"></div></section>
-    <div class="toast" id="toast"><span role="status"></span><button class="lien" id="b-annuler">Annuler</button></div>
+    <div class="toast" id="toast"><span role="status"></span><button class="lien" id="b-annuler">Rétablir</button></div>
   </main>
 
   <aside class="prompt" aria-label="Prompt pour Claude Code">

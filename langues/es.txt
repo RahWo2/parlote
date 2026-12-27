@@ -145,6 +145,7 @@ Marcar como hecho
 Volver a pendiente
 Eliminar esta idea
 Idea eliminada
+Deshacer
 ¿Eliminar este proyecto?
 Sus ideas se borrarán para siempre. El texto de las conversaciones se conserva.
 Sus ideas también desaparecerán de los proyectos.

@@ -145,6 +145,7 @@ Markeren als klaar
 Markeren als niet klaar
 Dit idee verwijderen
 Idee verwijderd
+Ongedaan maken
 Dit project verwijderen?
 De ideeën worden voorgoed gewist. De tekst van de gesprekken blijft.
 De ideeën verdwijnen ook uit de projecten.

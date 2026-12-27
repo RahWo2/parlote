@@ -145,6 +145,7 @@ Märgi tehtuks
 Märgi tegemata
 Kustuta see idee
 Idee kustutatud
+Võta tagasi
 Kas kustutada see projekt?
 Selle ideed kustutatakse jäädavalt. Vestluste tekst jääb alles.
 Selle ideed kaovad ka projektidest.

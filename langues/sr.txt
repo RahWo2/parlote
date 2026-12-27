@@ -145,6 +145,7 @@ Označi kao gotovo
 Vrati u nedovršeno
 Obriši ovu ideju
 Ideja obrisana
+Vrati
 Obrisati ovaj projekat?
 Njegove ideje biće trajno obrisane. Tekst razgovora ostaje.
 Njegove ideje nestaće i iz projekata.

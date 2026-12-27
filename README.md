@@ -35,7 +35,7 @@ The short version, with screenshots, is on the website: [English](https://rahwo2
 3. [Take notes of a call](#3-take-notes-of-a-call)
 4. [Sort the ideas](#4-sort-the-ideas)
 5. [Copy the prompts](#5-copy-the-prompts)
-6. [Cross off what's done](#6-cross-off-whats-done)
+6. [Follow your projects](#6-follow-your-projects)
 
 ### 1. Install Parlote
 
@@ -126,13 +126,18 @@ The prompt is written on the right:
 
 <p><img src="docs/guide/prompt.png" width="360" alt="The prompt panel, with one prompt per theme"></p>
 
-### 6. Cross off what's done
+### 6. Follow your projects
 
-When an idea is built, click the circle next to it. It is crossed off and leaves the prompt. Click again to bring it back.
+The menu on the left has two pages: **Projects** and **Conversations**.
 
-On the left, **Projects** gathers the ideas from all your calls, project by project, with your progress. When everything is crossed off, the project moves to **Finished**.
+**Projects** gathers the ideas from all your calls, project by project, with your progress. Click a project to see its ideas.
 
-If the same project has two names, click its name at the top and type the other one: their ideas are merged.
+![The list of projects, with the progress of each one](docs/guide/projects-list.png)
+
+- **Cross off an idea** once it's built: click the circle on its left. It leaves the prompt. Click again to bring it back. When everything is crossed off, the project moves to **Finished**.
+- **Delete an idea** with the cross on its right. For 8 seconds, **Undo** brings it back.
+- **Delete a project** or a conversation with **Delete**, in the list or at the top of the page. Parlote asks you to confirm, because this can't be undone. Deleting a project erases its ideas and keeps the text of the conversations. Deleting a conversation erases its text, its notes file and its ideas.
+- **Merge two projects** that are the same one under two names: open one, click its name at the top and type the other name.
 
 ![A project with two ideas crossed off](docs/guide/projects.png)
 

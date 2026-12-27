@@ -145,6 +145,7 @@ Oznacz jako zrobione
 Przywróć do zrobienia
 Usuń ten pomysł
 Pomysł usunięty
+Cofnij
 Usunąć ten projekt?
 Jego pomysły zostaną trwale usunięte. Tekst rozmów pozostanie.
 Jej pomysły znikną też z projektów.

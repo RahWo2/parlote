@@ -145,6 +145,7 @@ Megjelölés késznek
 Vissza a teendőkhöz
 Ötlet törlése
 Ötlet törölve
+Visszavonás
 Törlöd ezt a projektet?
 Az ötletei végleg törlődnek. A beszélgetések szövege megmarad.
 Az ötletei a projektekből is eltűnnek.

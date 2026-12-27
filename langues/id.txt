@@ -145,6 +145,7 @@ Tandai selesai
 Tandai belum selesai
 Hapus ide ini
 Ide dihapus
+Urungkan
 Hapus proyek ini?
 Ide-idenya akan dihapus permanen. Teks percakapan tetap ada.
 Ide-idenya juga akan hilang dari proyek.

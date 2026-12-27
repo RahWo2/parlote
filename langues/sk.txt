@@ -145,6 +145,7 @@ Označiť ako hotové
 Vrátiť medzi nehotové
 Odstrániť tento nápad
 Nápad odstránený
+Vrátiť späť
 Odstrániť tento projekt?
 Jeho nápady budú navždy zmazané. Text konverzácií zostane.
 Jej nápady zmiznú aj z projektov.

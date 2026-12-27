@@ -145,6 +145,7 @@ Als erledigt markieren
 Wieder auf offen setzen
 Diese Idee löschen
 Idee gelöscht
+Rückgängig
 Dieses Projekt löschen?
 Seine Ideen werden endgültig gelöscht. Der Text der Gespräche bleibt.
 Seine Ideen verschwinden auch aus den Projekten.

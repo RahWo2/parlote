@@ -145,6 +145,7 @@ Yapıldı olarak işaretle
 Yapılmadı olarak işaretle
 Bu fikri sil
 Fikir silindi
+Geri al
 Bu proje silinsin mi?
 Fikirleri kalıcı olarak silinecek. Konuşmaların metni kalır.
 Fikirleri projelerden de kaybolacak.

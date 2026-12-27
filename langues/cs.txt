@@ -145,6 +145,7 @@ Označit jako hotové
 Vrátit mezi nehotové
 Smazat tento nápad
 Nápad smazán
+Vrátit zpět
 Smazat tento projekt?
 Jeho nápady budou nadobro smazány. Text konverzací zůstane.
 Její nápady zmizí i z projektů.
