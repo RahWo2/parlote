@@ -143,6 +143,11 @@ Lõpetatud
 Tehtud: {0} / {1}
 Märgi tehtuks
 Märgi tegemata
+Kas kustutada see projekt?
+Selle ideed kustutatakse jäädavalt. Vestluste tekst jääb alles.
+Selle ideed kaovad ka projektidest.
+Projekte veel pole
+Sinu projektid ilmuvad siia, kui vestluse ideed on sorteeritud.
 Märgi teema või klõpsa ideel, et see viipa lisada.
 Viip ilmub siia, kui ideed on sorteeritud.
 Alusta uuesti ideedest

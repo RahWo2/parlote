@@ -143,6 +143,11 @@ Afsluttede
 Klaret: {0} af {1}
 Markér som klaret
 Markér som ikke klaret
+Slet dette projekt?
+Dets idéer slettes for altid. Samtalernes tekst bliver.
+Dens idéer forsvinder også fra projekterne.
+Ingen projekter endnu
+Dine projekter vises her, når idéerne fra en samtale er sorteret.
 Sæt flueben ved et tema, eller klik på en idé for at lægge den i prompten.
 Prompten vises her, når idéerne er sorteret.
 Start igen fra idéerne

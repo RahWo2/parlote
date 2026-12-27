@@ -143,6 +143,11 @@ Avslutade
 Klart: {0} av {1}
 Markera som klart
 Markera som ej klart
+Ta bort det här projektet?
+Idéerna raderas för gott. Samtalens text finns kvar.
+Idéerna försvinner också från projekten.
+Inga projekt än
+Dina projekt visas här när idéerna från ett samtal har sorterats.
 Bocka för ett tema eller klicka på en idé för att lägga den i prompten.
 Prompten visas här när idéerna är sorterade.
 Börja om från idéerna

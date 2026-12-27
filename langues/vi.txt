@@ -143,6 +143,11 @@ Dự án
 Đã xong: {0} trên {1}
 Đánh dấu đã xong
 Đánh dấu chưa xong
+Xóa dự án này?
+Các ý tưởng của dự án sẽ bị xóa vĩnh viễn. Văn bản cuộc trò chuyện vẫn còn.
+Các ý tưởng của nó cũng sẽ biến mất khỏi dự án.
+Chưa có dự án nào
+Dự án của bạn hiện ở đây khi ý tưởng của một cuộc trò chuyện đã được sắp xếp.
 Đánh dấu một chủ đề hoặc bấm vào một ý tưởng để đưa vào prompt.
 Prompt sẽ hiện ở đây khi ý tưởng đã được sắp xếp.
 Bắt đầu lại từ ý tưởng

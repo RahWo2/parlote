@@ -143,6 +143,11 @@ Abgeschlossen
 Erledigt: {0} von {1}
 Als erledigt markieren
 Wieder auf offen setzen
+Dieses Projekt löschen?
+Seine Ideen werden endgültig gelöscht. Der Text der Gespräche bleibt.
+Seine Ideen verschwinden auch aus den Projekten.
+Noch keine Projekte
+Deine Projekte erscheinen hier, sobald die Ideen eines Gesprächs sortiert sind.
 Hake ein Thema an oder klicke auf eine Idee, um sie in den Prompt zu nehmen.
 Der Prompt erscheint hier, sobald die Ideen sortiert sind.
 Wieder von den Ideen ausgehen

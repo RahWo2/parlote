@@ -143,6 +143,11 @@ Fullførte
 Gjort: {0} av {1}
 Merk som gjort
 Merk som ikke gjort
+Slette dette prosjektet?
+Ideene slettes for godt. Teksten i samtalene blir værende.
+Ideene forsvinner også fra prosjektene.
+Ingen prosjekter ennå
+Prosjektene dine vises her når ideene fra en samtale er sortert.
 Kryss av et tema eller klikk på en idé for å legge den i prompten.
 Prompten vises her når ideene er sortert.
 Start på nytt fra ideene

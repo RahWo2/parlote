@@ -27,27 +27,19 @@ button:disabled{cursor:default;opacity:.5}
 :focus-visible{outline:2px solid var(--moi);outline-offset:2px;border-radius:4px}
 [hidden]{display:none!important}
 
-.appli{display:grid;grid-template-columns:236px minmax(0,1fr) 392px;height:100%}
+.appli{display:grid;grid-template-columns:212px minmax(0,1fr) 392px;height:100%} .appli.large{grid-template-columns:212px minmax(0,1fr)} .appli.large .prompt{display:none}
 
-/* conversations passées */
+/* menu */
 .passe{background:var(--marge);display:flex;flex-direction:column;min-height:0;padding:18px 0 12px}
-.nom{align-self:flex-start;font-weight:750;font-size:25px;letter-spacing:-.03em;line-height:1;margin:-6px 0 12px;margin-inline-start:12px;padding:6px 6px 8px;background:linear-gradient(var(--fluo),var(--fluo)) no-repeat 6px 100%/0 4px;transition:background-size .3s cubic-bezier(.2,.8,.2,1)}
+.nom{align-self:flex-start;font-weight:750;font-size:25px;letter-spacing:-.03em;line-height:1;margin:-6px 0 14px;margin-inline-start:12px;padding:6px 6px 8px;background:linear-gradient(var(--fluo),var(--fluo)) no-repeat 6px 100%/0 4px;transition:background-size .3s cubic-bezier(.2,.8,.2,1)}
 .nom:hover,.nom:focus-visible{background-size:calc(100% - 12px) 4px}
-.passe h2{font-size:13px;font-weight:600;color:var(--doux);margin:0;padding:0 18px 6px}
-.menus{overflow:auto;min-height:0;scrollbar-width:thin;scrollbar-color:var(--trait) transparent}
-.menus section{margin-bottom:18px}
-.liste{list-style:none;margin:0;padding:0 8px}
-.liste button{display:block;width:100%;text-align:start;padding:8px 10px;border-radius:7px;line-height:1.3}
-.liste button:hover{background:color-mix(in srgb,var(--fond) 60%,transparent)}
-.liste [aria-current=true]{background:var(--fond)}
-.liste b{display:block;font-weight:560;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.liste span{font-size:13px;color:var(--doux)}
-.liste .avance{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:baseline;gap:0 10px;padding-bottom:9px} .avance span{font-variant-numeric:tabular-nums;white-space:nowrap}
-.avance small{grid-column:1/-1;font-size:13px;color:var(--doux);overflow:hidden;text-overflow:ellipsis;white-space:nowrap} .avance small:empty{display:none}
-.avance i{grid-column:1/-1;height:3px;margin-top:6px;border-radius:2px;background:linear-gradient(var(--amis),var(--amis)) no-repeat 0 0/var(--p) 100%,var(--trait);transition:background-size .5s cubic-bezier(.2,.8,.2,1)} [dir=rtl] .avance i{background-position:100% 0}
-.finis{padding:2px 0 0} .finis summary{list-style:none;display:flex;align-items:center;gap:9px;padding:4px 18px;font-size:13px;color:var(--doux);cursor:pointer} .finis summary::before{content:"";width:6px;height:6px;margin-inline-start:1px;border:solid;border-width:0 1.5px 1.5px 0;transform:rotate(-45deg);transition:transform .3s cubic-bezier(.2,.8,.2,1)} .finis[open] summary::before{transform:rotate(45deg)} [dir=rtl] .finis:not([open]) summary::before{transform:rotate(135deg)} .finis summary:hover{color:var(--encre)} .finis .avance b{font-weight:450;color:var(--doux);text-decoration:line-through}
-.liste .entre{animation:pose .35s cubic-bezier(.2,.8,.2,1)}
-.passe .rien{padding:0 18px;color:var(--doux);font-size:14px}
+.menu{display:grid;gap:2px;padding:0 8px}
+.menu button{display:grid;grid-template-columns:20px minmax(0,1fr) auto;align-items:center;gap:10px;width:100%;padding:9px 10px;border-radius:8px;text-align:start;font-size:16px;font-weight:600;color:var(--doux);transition:background .2s,color .2s}
+.menu button:hover{color:var(--encre);background:color-mix(in srgb,var(--fond) 55%,transparent)} .menu [aria-current=true]{color:var(--encre);background:var(--fond)}
+.menu b{font-weight:inherit;overflow-wrap:anywhere;line-height:1.25} .menu small{font-size:13px;font-weight:450;color:var(--doux);font-variant-numeric:tabular-nums}
+.menu svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;overflow:visible}
+.menu svg .haut{transition:stroke .25s} .menu svg .bas{transition:stroke .25s} .menu [aria-current=true] .haut{stroke:var(--voix)} .menu [aria-current=true] .bas{stroke:var(--amis)}
+.direct{margin-top:14px} .direct i{width:10px;height:10px;margin-inline-start:5px;border-radius:50%;background:var(--rouge);animation:respire 1.8s ease-in-out infinite} @keyframes respire{50%{opacity:.35}}
 .passe footer{padding:10px 18px 0;margin-top:auto;display:flex;align-items:center;gap:12px;white-space:nowrap} .passe footer.court .soutien span{display:none}
 .lien{color:var(--doux);text-decoration:underline;text-underline-offset:3px;text-decoration-color:var(--trait);font-size:14px}
 .lien:hover{color:var(--encre);text-decoration-color:currentColor}
@@ -55,6 +47,23 @@ button:disabled{cursor:default;opacity:.5}
 .soutien svg{width:17px;height:17px;overflow:visible} .soutien .trait{fill:none;stroke:currentColor;stroke-width:1.8;stroke-linejoin:round} .soutien .plein{fill:var(--fluo);clip-path:inset(100% 0 0 0);transition:clip-path .45s cubic-bezier(.2,.8,.2,1)}
 .soutien:hover .plein,.soutien:focus-visible .plein{clip-path:inset(0)} .soutien:hover svg{animation:battre .7s .28s cubic-bezier(.3,.7,.3,1)} @keyframes battre{0%,100%{transform:none}25%{transform:scale(1.2)}50%{transform:scale(.97)}70%{transform:scale(1.1)}}
 .soutien span{background:linear-gradient(currentColor,currentColor) no-repeat 0 100%/0 1px;line-height:1.25;transition:background-size .35s cubic-bezier(.2,.8,.2,1)} [dir=rtl] .soutien span{background-position:100% 100%} .soutien:hover span{background-size:100% 1px}
+
+/* page du menu : tous les projets, ou toutes les conversations */
+.titre-p{flex:1;min-width:0;margin:0;font-size:32px;font-weight:720;letter-spacing:-.035em;line-height:1.1}
+.pageliste{flex:1;overflow:auto;padding:10px 28px 60px} .pageliste>*{max-width:1080px}
+.rangs{list-style:none;margin:0;padding:0;border-bottom:1px solid var(--trait)} .rangs:empty{display:none}
+.rangs>li{display:grid;grid-template-rows:1fr;border-top:1px solid var(--trait);transition:grid-template-rows .34s cubic-bezier(.2,.8,.2,1),opacity .24s} .rangs>li.part{grid-template-rows:0fr;opacity:0;border-color:transparent}
+.rangs>li>div{display:flex;align-items:center;gap:24px;overflow:hidden}
+.ouvre{flex:1;min-width:0;display:grid;grid-template-columns:minmax(0,1fr) 190px;align-items:center;gap:0 28px;padding:15px 0;text-align:start}
+.ouvre b{justify-self:start;max-width:100%;font-size:20px;font-weight:660;letter-spacing:-.018em;line-height:1.3;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ouvre:hover b{text-decoration:underline;text-decoration-color:var(--fluo);text-decoration-thickness:3px;text-underline-offset:4px}
+.ouvre .sous{grid-column:1;margin-top:2px;font-size:14.5px;color:var(--doux);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ouvre .etat{grid-column:2;grid-row:1/3;font-size:14.5px;color:var(--doux);font-variant-numeric:tabular-nums;text-align:end;overflow-wrap:anywhere}
+.ouvre .etat i{display:block;height:4px;margin-top:7px;border-radius:2px;background:linear-gradient(var(--amis),var(--amis)) no-repeat 0 0/var(--p) 100%,var(--trait);transition:background-size .5s cubic-bezier(.2,.8,.2,1)} [dir=rtl] .ouvre .etat i{background-position:100% 0}
+.fini .ouvre b{color:var(--doux);text-decoration:line-through;text-decoration-thickness:2px} .actif .etat{color:var(--rouge);font-weight:600}
+.pageliste h2{margin:34px 0 10px;font-size:17px;font-weight:640;color:var(--doux)}
+::view-transition-old(nom),::view-transition-new(nom){width:auto;height:100%} html[dir=rtl]::view-transition-old(nom),html[dir=rtl]::view-transition-new(nom){left:auto;right:0}
+::view-transition-group(nom){animation-duration:.36s;animation-timing-function:cubic-bezier(.2,.8,.2,1)} ::view-transition-old(root),::view-transition-new(root){animation-duration:.24s}
 
 /* avancement d’un projet : la ligne se remplit */
 .bilan{position:relative;margin:0 28px;padding:8px 0 10px;border-bottom:1px solid var(--trait);color:var(--doux);font-weight:560;font-variant-numeric:tabular-nums}
@@ -237,8 +246,8 @@ dialog p{margin:0 0 14px}
 #d-bot .gestes li.fini>b{color:var(--amis)} #d-bot .faute{color:var(--rouge);margin:0 0 10px} #d-bot .ok{color:var(--amis);font-weight:560;margin:0 0 10px} #d-bot .gestes .rang{margin-top:0}
 .reg small{display:block;margin-top:4px;font-size:13px}
 
-@media (max-width:1120px){.appli{grid-template-columns:188px minmax(0,1fr) 330px}.tete,.texte,.accueil,.idees{padding-inline-start:20px;padding-inline-end:20px}.onglets,.bilan{margin:0 20px}.tour{grid-template-columns:48px minmax(0,1fr);column-gap:12px}.encours{padding-inline-start:60px}}
-@media (max-width:860px){body{overflow:auto}.appli{display:block;height:auto}.passe{padding-bottom:16px}.menus{max-height:230px}.centre{min-height:75vh}.prompt{min-height:80vh}}
+@media (max-width:1120px){.appli{grid-template-columns:188px minmax(0,1fr) 330px}.appli.large{grid-template-columns:188px minmax(0,1fr)}.tete,.texte,.accueil,.idees,.pageliste{padding-inline-start:20px;padding-inline-end:20px}.onglets,.bilan{margin:0 20px}.tour{grid-template-columns:48px minmax(0,1fr);column-gap:12px}.encours{padding-inline-start:60px}}
+@media (max-width:860px){body{overflow:auto}.appli{display:block;height:auto}.passe{padding-bottom:16px}.menu{grid-template-columns:1fr 1fr}.direct{margin-top:2px;grid-column:1/-1}.pageliste{min-height:60vh}.ouvre{grid-template-columns:minmax(0,1fr) 110px}.centre{min-height:75vh}.prompt{min-height:80vh}}
 @media (prefers-reduced-motion:reduce){*,::before,::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 /* autres écritures */
 html:lang(ar),html:lang(he),html:lang(ru),html:lang(uk),html:lang(bg),html:lang(el),html:lang(ja),html:lang(ko),html:lang(zh),html:lang(th),html:lang(hi){--ui:"Segoe UI Variable Text","Segoe UI","Leelawadee UI","Nirmala UI",system-ui,sans-serif}
@@ -250,19 +259,19 @@ html:lang(ar) *,html:lang(hi) *,html:lang(th) *,html:lang(ja) *,html:lang(ko) *,
 </head>
 <body>
 <div class="appli" id="appli">
-  <nav class="passe" aria-label="Conversations">
+  <nav class="passe" aria-label="Parlote">
     <button class="nom" id="b-accueil" title="Revenir à l’accueil">Parlote</button>
-    <div class="menus">
-      <section id="s-projets" aria-labelledby="t-projets" hidden><h2 id="t-projets">Projets</h2><ul class="liste" id="projets"></ul><details class="finis" id="finis" hidden><summary id="n-finis">Terminés</summary><ul class="liste" id="projets-finis"></ul></details></section>
-      <h2>Conversations</h2>
-      <ul class="liste" id="liste"></ul>
-      <p class="rien" id="aucune" hidden>Tes conversations s’ajouteront ici.</p>
+    <div class="menu">
+      <button id="m-projets"><svg viewBox="0 0 20 20" aria-hidden="true"><path class="bas" d="M1.5 5l2 2L7 3"/><path d="M11 5h8M11 14h8"/><path class="haut" d="M1.5 14l2 2L7 12"/></svg><b>Projets</b><small id="nb-projets"></small></button>
+      <button id="m-conversations"><svg viewBox="0 0 20 20" aria-hidden="true"><path class="haut" d="M2 8V6M7 8V2M12 8V4M17 8V6"/><path class="bas" d="M2 12v3M7 12v1.500M12 12v6M17 12v2.500"/></svg><b>Conversations</b><small id="nb-conversations"></small></button>
+      <button class="direct" id="m-direct" hidden><i aria-hidden="true"></i><b>En cours</b></button>
     </div>
     <footer id="pied"><button class="lien" id="b-reglages">Réglages</button><button class="soutien" id="b-soutien" title="Soutenir Parlote" aria-label="Soutenir Parlote"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="plein" d="M12 20.5C5.6 16.2 3 12.6 3 9.1 3 6.3 5.1 4.2 7.7 4.2c1.8 0 3.4 1 4.3 2.6.9-1.6 2.5-2.6 4.3-2.6 2.6 0 4.7 2.1 4.7 4.9 0 3.5-2.6 7.1-9 11.4z"/><path class="trait" d="M12 20.5C5.6 16.2 3 12.6 3 9.1 3 6.3 5.1 4.2 7.7 4.2c1.8 0 3.4 1 4.3 2.6.9-1.6 2.5-2.6 4.3-2.6 2.6 0 4.7 2.1 4.7 4.9 0 3.5-2.6 7.1-9 11.4z"/></svg><span>Soutenir</span></button></footer>
   </nav>
 
   <main class="centre">
     <header class="tete" id="tete">
+      <h1 class="titre-p" id="titre-p" hidden></h1>
       <input class="titre" id="titre" dir="auto" aria-label="Titre de la conversation" maxlength="120" spellcheck="false">
       <button class="lien" id="b-suppr">Supprimer</button>
       <button class="gros" id="b-ecoute">Commencer à noter</button>
@@ -270,6 +279,7 @@ html:lang(ar) *,html:lang(hi) *,html:lang(th) *,html:lang(ja) *,html:lang(ko) *,
     <div class="voix" aria-hidden="true"><canvas id="ruban"></canvas><span class="vm" id="n-moi">Moi</span><span class="va">Amis</span></div>
     <div id="avis" role="status"></div>
     <section class="accueil" id="accueil" hidden></section>
+    <section class="pageliste" id="pageliste" aria-labelledby="titre-p" hidden><ul class="rangs" id="liste"></ul><h2 id="t-finis" hidden></h2><ul class="rangs" id="liste-finis"></ul><div id="vide"></div></section>
     <div class="onglets" id="onglets" role="tablist" hidden>
       <button role="tab" id="o-idees" aria-controls="idees">Idées</button>
       <button role="tab" id="o-texte" aria-controls="texte">Conversation</button>
@@ -324,8 +334,9 @@ html:lang(ar) *,html:lang(hi) *,html:lang(th) *,html:lang(ja) *,html:lang(ko) *,
 </dialog>
 
 <dialog id="d-suppr" aria-labelledby="t-suppr">
-  <h2 id="t-suppr">Supprimer cette conversation ?</h2>
-  <p>Le texte et le fichier de notes seront effacés pour de bon.</p>
+  <h2 id="t-suppr"></h2>
+  <p class="message" id="n-suppr" dir="auto"></p>
+  <p id="p-suppr"></p>
   <div class="rang"><button class="gros stop" id="b-suppr-oui">Supprimer</button><button class="lien" data-ferme>Annuler</button></div>
 </dialog>
 
@@ -377,7 +388,7 @@ function comprendre(t,c){ // la réponse de Claude, vérifiée champ par champ
 }
 function recevoir(c,t,nb){ // un tri vient d'arriver, de Claude Code ou de claude.ai
   t.nb=nb; c.tri=t; S.set(c.id,{id:c.id,titre:c.titre,debut:c.debut,seul:!c.lignes.some(x=>x.qui!=="moi"),tri:t,vu:JSON.stringify(t)}); tri={etat:"",id:""}; choisi=0; pas=0; copies.clear(); const m={id:c.id,tri:t}, s=E.conversations.find(x=>x.id===c.id); if(!c.titre&&t.titre){ m.titre=c.titre=t.titre; if(s) s.titre=c.titre }
-  api("conversation",m); if(conv&&conv.id===c.id){ conv.tri=t; conv.titre=c.titre; fige=false; vue(); dessinerIdees(true); majPrompt() } else { dessinerListe(); if(conv&&conv.projet&&!fige) ouvrirProjet(conv.projet) } vueTri();
+  api("conversation",m); if(conv&&conv.id===c.id){ conv.tri=t; conv.titre=c.titre; fige=false; vue(); dessinerIdees(true); majPrompt() } else { dessinerMenu(); if(conv&&conv.projet&&!fige) ouvrirProjet(conv.projet) } vueTri();
 }
 async function trier(){
   if(!conv||!conv.lignes.length||tri.etat==="en_cours") return; if(E.reglages.tri==="site") return trierSite(); const c=conv, nb=c.lignes.length; tri={etat:"en_cours",id:c.id}; montrer("idees"); let r;
@@ -403,7 +414,7 @@ function gestes(){
 }
 addEventListener("paste",e=>{ if(tri.etat==="site"&&conv&&tri.id===conv.id&&onglet==="idees"&&!e.target.closest?.("input,textarea")){ e.preventDefault(); coller(e.clipboardData.getData("text")) } });
 let ts; const sale=new Set(), envoyer=()=>{ clearTimeout(ts); const l=[...sale]; sale.clear(); return Promise.all(l.map(id=>{ const c=S.get(id); if(!c) return; const v=JSON.stringify(c.tri); if(v===c.vu) return; c.vu=v; return api("conversation",{id,tri:c.tri}).catch(()=>{}) })) };
-const garderTri=()=>{ if(conv.projet) reporter(); else sale.add(conv.id); clearTimeout(ts); ts=setTimeout(envoyer,300); dessinerProjets() };
+const garderTri=()=>{ if(conv.projet) reporter(); else sale.add(conv.id); clearTimeout(ts); ts=setTimeout(envoyer,300); dessinerMenu() };
 
 /* ---------- projets : les idées de toutes les conversations, réunies par nom de projet ---------- */
 let S=new Map(); // les conversations triées ; ce sont les mêmes idées, en mémoire, que celles de la conversation ouverte
@@ -414,17 +425,10 @@ function lireProjets(sauf){
     for(const r of l){ const x=norme(r.i.titre), g=x&&P.groupes.find(g=>g.x===x&&!g.some(y=>y.c===c)); if(g) g.push(r); else P.groupes.push(Object.assign([r],{x})) } }); // la même idée dans deux appels : une seule fois, avec l’état du dernier
   for(const P of M.values()){ P.nb=P.groupes.length; P.faites=P.groupes.filter(g=>g[0].i.faite).length } return [...M.values()];
 }
-const fait=(n,k)=>f("Fait : {0} sur {1}",n,k), nomP=P=>P.nom||"Projet à préciser";
-function dessinerProjets(){
-  const L=lireProjets(), vieux=new Map([...document.querySelectorAll(".passe li[data-cle]")].map(e=>[e.dataset.cle,e])), finie=P=>P.faites===P.nb, la=conv&&conv.projet, premier=!vieux.size;
-  const ligne=P=>{ let e=vieux.get(P.cle); if(!e){ e=un("li",premier?"":"entre"); e.dataset.cle=P.cle; const b=un("button","avance"); b.append(auto(un("b")),un("span"),auto(un("small")),un("i")); b.onclick=()=>ouvrirProjet(P.cle,true); e.append(b) }
-    const b=e.firstChild, [n,s,d,i]=b.children, c=P.sources[0].c; n.textContent=nomP(P); s.textContent=f("{0} sur {1}",P.faites,P.nb); s.setAttribute("aria-label",fait(P.faites,P.nb)); d.textContent=P.nom?"":c.titre||jour(c.debut); i.style.setProperty("--p",100*P.faites/P.nb+"%"); la===P.cle?b.setAttribute("aria-current","true"):b.removeAttribute("aria-current"); return e };
-  const poser=(z,l)=>{ const n=l.map(ligne); if(n.length!==z.children.length||n.some((e,i)=>e!==z.children[i])){ const foc=document.activeElement; z.replaceChildren(...n); if(foc&&z.contains(foc)) foc.focus() } }, F=L.filter(finie);
-  poser($("#projets"),L.filter(P=>!finie(P))); poser($("#projets-finis"),F); $("#s-projets").hidden=!L.length; $("#finis").hidden=!F.length; $("#n-finis").textContent="Terminés"+" ("+F.length+")"; if(F.some(P=>P.cle===la)) $("#finis").open=true;
-}
+const fait=(n,k)=>f("Fait : {0} sur {1}",n,k), nomP=P=>P.nom||"Projet à préciser", nomC=c=>c.titre||jour(c.debut);
 const plis=new Map(); // thèmes ouverts ou fermés à la main dans la page d’un projet
 function ouvrirProjet(k,arrive){
-  const P=lireProjets().find(x=>x.cle===k); if(!P) return $("#b-accueil").onclick(); const T=new Map(), refs=new Map();
+  const P=lireProjets().find(x=>x.cle===k); if(!P) return aller("projets"); const T=new Map(), refs=new Map();
   for(const {p} of P.sources) for(const t of p.themes) if(t.choisi===false){ t.idees.forEach(i=>i.prise=false); t.choisi=true }
   for(const g of P.groupes){ const {t,i,p}=g[0], n=norme(t.nom); let x=T.get(n); if(!x) T.set(n,x={nom:t.nom,choisi:true,idees:[],vrais:new Map()}); x.idees.push(i); refs.set(i,g); for(const r of g) if(norme(r.t.nom)===n) x.vrais.set(r.t,r.p) }
   for(const [n,x] of T){ x.idees=[...restes(x),...x.idees.filter(i=>i.faite)]; x.ouvert=plis.get(k+"/"+n)??restes(x).length>0; x.pli=k+"/"+n }
@@ -531,19 +535,50 @@ function dessiner(neuf){
   for(const x of conv?conv.lignes:[]){ const k=x.qui+(x.nom||""); if(k!==q){ q=k; t=un("div","tour "+x.qui); const c=un("div"), h=un("h3","",x.qui==="moi"?nom():x.nom||"Amis"); if(x.nom) h.style.setProperty("--h",[168,45,345,285,230,315][gens.indexOf(x.nom)%6]); t.append(h,c); z.append(t); t=c } t.append(domLigne(x,x.id===neuf)) }
   if(neuf&&enBas) b.scrollTop=b.scrollHeight;
 }
-function dessinerListe(){ dessinerProjets();
-  const u=$("#liste"); u.replaceChildren(); $("#aucune").hidden=E.conversations.length>0;
-  for(const c of E.conversations){ const li=un("li"), b=un("button"); b.append(auto(un("b","",c.titre||jour(c.debut))),un("span","",c.id===E.active?(finition?"Je termine d’écrire…":"En cours"):(c.titre?jour(c.debut)+", ":"")+(c.nb===1?"1 phrase":f("{0} phrases",c.nb)))); if(conv&&conv.id===c.id) b.setAttribute("aria-current","true"); b.onclick=()=>ouvrir(c.id); li.append(b); u.append(li) }
+/* ---------- menu : une page pour les projets, une pour les conversations ---------- */
+let page=""; // sans rien d’ouvert : "" pour l’accueil, "projets" ou "conversations"
+const doux=matchMedia("(prefers-reduced-motion:reduce)");
+/* D’une page à l’autre, le nom sur lequel on a cliqué glisse jusqu’au titre, et inversement. */
+async function glisser(faire,de,vers){
+  if(!document.startViewTransition||doux.matches||document.hidden) return faire(); let a; if(de) de.style.viewTransitionName="nom";
+  const v=document.startViewTransition(async()=>{ if(de) de.style.viewTransitionName=""; await faire(); a=vers&&vers(); if(a) a.style.viewTransitionName="nom" }); v.finished.finally(()=>{ if(a) a.style.viewTransitionName="" }).catch(()=>{}); v.ready.catch(()=>{}); await v.updateCallbackDone;
 }
+const rangDe=k=>[...document.querySelectorAll(".rangs>li")].find(e=>e.dataset.cle===k)?.querySelector("b");
+function aller(o){ const k=conv&&(conv.projet||conv.id), de=conv&&(o==="projets")===!!conv.projet?$("#titre"):null; $("#titre").blur(); return glisser(()=>{ conv=null; page=o; fige=false; choisi=0; pas=0; copies.clear(); $("#pageliste").scrollTop=0; vue(); majPrompt() },de,()=>k&&rangDe(k)) }
+$("#m-projets").onclick=()=>E&&aller("projets"); $("#m-conversations").onclick=()=>E&&aller("conversations"); $("#m-direct").onclick=()=>glisser(()=>ouvrir(E.active));
+function poser(z,l,ligne){ // chaque ligne garde sa place dans la page : seul ce qui change est redessiné
+  const vieux=new Map([...document.querySelectorAll(".rangs>li")].map(e=>[e.dataset.cle,e])), n=l.map(x=>{ const cle=ligne.cle(x); let e=vieux.get(cle); if(!e||e.classList.contains("part")){ e=un("li"); e.dataset.cle=cle; const d=un("div"), b=un("button","ouvre"), s=bouton("Supprimer",()=>demanderSuppr(e.x),"lien"); b.append(auto(un("b")),auto(un("span","sous")),un("span","etat")); b.onclick=()=>glisser(()=>ligne.ouvrir(e.x),b.firstChild,()=>$("#titre")); d.append(b,s); e.append(d) } e.x=x; const [nomE,sous,etatE]=e.querySelector(".ouvre").children; ligne.remplir(e,x,nomE,sous,etatE); e.querySelector(".lien").setAttribute("aria-label","Supprimer"+" : "+nomE.textContent); return e });
+  if(n.length!==z.children.length||n.some((e,i)=>e!==z.children[i])){ const foc=document.activeElement; z.replaceChildren(...n); if(foc&&z.contains(foc)) foc.focus() }
+}
+const RP={cle:P=>P.cle,ouvrir:P=>ouvrirProjet(P.cle,true),remplir(e,P,n,s,t){ const c=P.sources[0].c, th=[...new Map(P.groupes.map(g=>[norme(g[0].t.nom),g[0].t.nom.trim()])).values()].filter(Boolean); e.classList.toggle("fini",P.faites===P.nb); n.textContent=nomP(P); s.textContent=P.nom?th.join(", ")||nomC(c):nomC(c); if(!t.lastChild) t.append(un("span"),un("i")); t.firstChild.textContent=f("{0} sur {1}",P.faites,P.nb); t.lastChild.style.setProperty("--p",100*P.faites/P.nb+"%") }};
+const RC={cle:c=>c.id,ouvrir:c=>ouvrir(c.id),remplir(e,c,n,s,t){ const la=c.id===E.active, x=S.get(c.id), k=x?x.tri.projets.reduce((a,p)=>a+toutes(p).filter(i=>i.statut!=="ecartee").length,0):0; e.classList.toggle("actif",la); n.textContent=nomC(c); s.textContent=(c.titre?jour(c.debut)+", ":"")+(c.nb===1?"1 phrase":f("{0} phrases",c.nb)); t.textContent=la?(finition?"Je termine d’écrire…":"En cours"):k?nbI(k):""; e.querySelector(".lien").hidden=la }};
+function dessinerMenu(){
+  const L=lireProjets(), F=L.filter(P=>P.faites===P.nb), V=L.filter(P=>P.faites<P.nb), ici=conv?conv.projet?"projets":"conversations":page, direct=!!E.active&&!(conv&&conv.id===E.active);
+  $("#nb-projets").textContent=V.length||""; $("#nb-conversations").textContent=E.conversations.length||""; for(const o of ["projets","conversations"]){ const b=$("#m-"+o); ici===o?b.setAttribute("aria-current","true"):b.removeAttribute("aria-current") } $("#m-direct").hidden=!direct;
+  if(conv||!page){ $("#liste").replaceChildren(); $("#liste-finis").replaceChildren(); return } const P=page==="projets", rien=P?!L.length:!E.conversations.length;
+  poser($("#liste"),P?V:E.conversations,P?RP:RC); poser($("#liste-finis"),P?F:[],RP); $("#t-finis").hidden=!P||!F.length; $("#t-finis").textContent="Terminés";
+  $("#vide").replaceChildren(...(rien?[P?etape("Aucun projet pour l’instant","Tes projets arrivent ici quand les idées d’une conversation sont triées."):etape("Tes conversations s’ajouteront ici.")]:[]));
+}
+/* ---------- supprimer une conversation, ou un projet et ses idées ---------- */
+let cible=null;
+function demanderSuppr(x){ cible=x; const P=!!x.cle; $("#t-suppr").textContent=P?"Supprimer ce projet ?":"Supprimer cette conversation ?"; $("#n-suppr").textContent=P?nomP(x)+(x.nom?"":" ("+nomC(x.sources[0].c)+")")+", "+nbI(x.nb):nomC(x); $("#p-suppr").textContent=P?"Ses idées seront effacées pour de bon. Le texte des conversations reste.":"Le texte et le fichier de notes seront effacés pour de bon."+(lireProjets().some(p=>p.sources.some(s=>s.c.id===x.id))?" "+"Ses idées disparaîtront aussi des projets.":""); $("#d-suppr").showModal() }
+$("#b-suppr").onclick=()=>demanderSuppr(conv.projet?conv.P:conv);
+$("#b-suppr-oui").onclick=async()=>{
+  const x=cible, P=!!x.cle; $("#d-suppr").close(); await envoyer();
+  if(P) for(const c of [...S.values()]){ const v=c.tri.projets.filter((p,n)=>cleP(c,p,n)!==x.cle); if(v.length===c.tri.projets.length) continue; c.tri.projets=v; if(v.length) sale.add(c.id); else { S.delete(c.id); await api("conversation",{id:c.id,tri:null}) } }
+  else { await api("conversation",{id:x.id,supprimer:true}); E.conversations=E.conversations.filter(c=>c.id!==x.id); S.delete(x.id) }
+  await envoyer(); const e=!conv&&[...document.querySelectorAll(".rangs>li")].find(l=>l.dataset.cle===(P?x.cle:x.id)); if(!e) return aller(P?"projets":"conversations");
+  e.classList.add("part"); setTimeout(dessinerMenu,doux.matches?0:340);
+};
 async function ouvrir(id){ await envoyer(); const c=await api("conversation?id="+encodeURIComponent(id)); if(S.has(id)) c.tri=S.get(id).tri; else ranger(c.tri); conv=c; fige=false; choisi=0; pas=0; copies.clear(); onglet=id===E.active&&!conv.tri&&tri.id!==id?"texte":"idees"; vue(); dessiner(); $("#idees").scrollTop=0; if(id===E.active) $("#texte").scrollTop=1e9; else $("#texte").scrollTop=0; majPrompt() }
 
 /* ---------- vues ---------- */
 function vue(){
-  const m=E.modele, vide=!conv; $("#appli").classList.toggle("ecoute",ecoute()); $("#appli").classList.toggle("seul",E.sources.amis==="seul"); document.title=ecoute()?"● "+"Parlote écoute":"Parlote";
-  $("#accueil").hidden=!vide; $("#onglets").hidden=vide||!!conv.projet; majBilan(); montrer(conv&&conv.projet?"idees":onglet); $("#titre").hidden=vide; $("#b-suppr").hidden=vide||!!conv.projet||conv.id===E.active; $("#tete").hidden=vide&&!ecoute();
+  const m=E.modele, vide=!conv, liste=vide&&!!page; $("#appli").classList.toggle("large",liste); $("#pageliste").hidden=!liste; $("#titre-p").hidden=!liste; if(liste) $("#titre-p").textContent=page==="projets"?"Projets":"Conversations"; $("#appli").classList.toggle("ecoute",ecoute()); $("#appli").classList.toggle("seul",E.sources.amis==="seul"); document.title=ecoute()?"● "+"Parlote écoute":"Parlote";
+  $("#accueil").hidden=!vide||liste; $("#onglets").hidden=vide||!!conv.projet; majBilan(); montrer(conv&&conv.projet?"idees":onglet); $("#titre").hidden=vide; $("#b-suppr").hidden=vide||conv.id===E.active; $("#tete").hidden=vide&&!liste&&!ecoute();
   if(conv){ if(document.activeElement!==$("#titre")) $("#titre").value=conv.titre; $("#titre").placeholder=conv.projet?"Projet à préciser":jour(conv.debut); $("#titre").setAttribute("aria-label",conv.projet?"Nom du projet":"Titre de la conversation") }
   const b=$("#b-ecoute"); b.classList.toggle("stop",ecoute()); b.disabled=finition||!m.present; if(finition) b.textContent="Je termine d’écrire…"; else if(!ecoute()) b.textContent="Commencer à noter"; else tic();
-  $("#n-moi").textContent=nom(); dessinerListe(); avis(); if(vide) accueil(); enCours();
+  $("#n-moi").textContent=nom(); dessinerMenu(); avis(); if(vide) accueil(); enCours();
 }
 function accueil(){
   const a=$("#accueil"), m=E.modele, mo=x=>Math.round(x/1e6); 
@@ -592,11 +627,9 @@ function demander(){ if(E.reglages.source==="bot"){ if(E.bot.la) return demarrer
 $("#b-msg-l").onclick=()=>{ ml=ml===UI?autreL:UI; majMsg() }; $("#b-msg").onclick=async()=>{ await copier(MSG[ml]); $("#b-msg").textContent="Message copié" };
 const demarrer=async seul=>{ $("#d-accord").close(); RB.length=0; await api("demarrer",{seul}) }; $("#b-accord").onclick=()=>demarrer(false); $("#b-seul").onclick=()=>demarrer(true);
 $("#b-ecoute").onclick=()=>{ if(ecoute()){ api("arreter",{}) } else demander() };
-$("#b-accueil").onclick=()=>{ if(!conv||!E) return; $("#titre").blur(); conv=null; fige=false; choisi=0; pas=0; copies.clear(); vue(); majPrompt() };
-$("#b-suppr").onclick=()=>$("#d-suppr").showModal();
-$("#b-suppr-oui").onclick=async()=>{ const id=conv.id; $("#d-suppr").close(); await api("conversation",{id,supprimer:true}); E.conversations=E.conversations.filter(c=>c.id!==id); S.delete(id); sale.delete(id); conv=null; fige=false; vue(); majPrompt() };
+$("#b-accueil").onclick=()=>{ if(E&&(conv||page)) aller("") };
 let tt; $("#titre").onblur=()=>{ if(!conv||!conv.projet) return; const v=$("#titre").value.trim(), P=conv.P; if(v===P.nom) return; if(!v) return $("#titre").value=P.nom; const k=norme(v), {c,p}=P.sources[0]; for(const s of P.sources){ s.p.nom=v; sale.add(s.c.id) } clearTimeout(ts); ts=setTimeout(envoyer,300); ouvrirProjet(k||cleP(c,p,c.tri.projets.indexOf(p))) }; // un nom déjà pris réunit les deux projets
-$("#titre").oninput=()=>{ if(conv.projet) return; conv.titre=$("#titre").value; const c=E.conversations.find(x=>x.id===conv.id); if(c) c.titre=conv.titre; if(S.has(conv.id)) S.get(conv.id).titre=conv.titre; dessinerListe(); clearTimeout(tt); const id=conv.id,v=conv.titre; tt=setTimeout(()=>api("conversation",{id,titre:v}),400) }; $("#titre").onkeydown=e=>{ if(e.key==="Enter") e.target.blur() };
+$("#titre").oninput=()=>{ if(conv.projet) return; conv.titre=$("#titre").value; const c=E.conversations.find(x=>x.id===conv.id); if(c) c.titre=conv.titre; if(S.has(conv.id)) S.get(conv.id).titre=conv.titre; clearTimeout(tt); const id=conv.id,v=conv.titre; tt=setTimeout(()=>api("conversation",{id,titre:v}),400) }; $("#titre").onkeydown=e=>{ if(e.key==="Enter") e.target.blur() };
 document.querySelectorAll("[data-ferme]").forEach(b=>b.onclick=()=>b.closest("dialog").close());
 document.querySelectorAll("dialog").forEach(d=>d.addEventListener("click",e=>{ if(e.target===d){ const r=d.getBoundingClientRect(); if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom) d.close() } }));
 
@@ -644,7 +677,7 @@ $("#r-nom").oninput=e=>{ regle({mon_nom:e.target.value.trim()===MOI?"":e.target.
 const resume=c=>({id:c.id,titre:c.titre,debut:c.debut,fin:c.fin,nb:c.lignes?c.lignes.length:c.nb});
 function recu(e){
   if(e.type==="niv"){ niv=e; RB.push(e); if(RB.length>1200) RB.splice(0,400); ruban(); enCours(); return }
-  if(e.type==="ligne"){ const c=E.conversations.find(x=>x.id===e.conv); if(c) c.nb++; if(conv&&conv.id===e.conv&&!conv.lignes.some(x=>x.id===e.ligne.id)){ const i=conv.lignes.findIndex(x=>x.t>e.ligne.t); i<0?conv.lignes.push(e.ligne):conv.lignes.splice(i,0,e.ligne); if(!document.querySelector("[contenteditable=true]")) dessiner(e.ligne.id); vueTri(); if(onglet==="idees"&&!conv.tri&&conv.lignes.length===1) dessinerIdees() } dessinerListe(); enCours(); return }
+  if(e.type==="ligne"){ const c=E.conversations.find(x=>x.id===e.conv); if(c) c.nb++; if(conv&&conv.id===e.conv&&!conv.lignes.some(x=>x.id===e.ligne.id)){ const i=conv.lignes.findIndex(x=>x.t>e.ligne.t); i<0?conv.lignes.push(e.ligne):conv.lignes.splice(i,0,e.ligne); if(!document.querySelector("[contenteditable=true]")) dessiner(e.ligne.id); vueTri(); if(onglet==="idees"&&!conv.tri&&conv.lignes.length===1) dessinerIdees() } if(page&&!conv) dessinerMenu(); enCours(); return }
   if(e.type==="sup"){ if(conv&&conv.id===E.active){ conv.lignes=conv.lignes.filter(x=>x.id!==e.id); dessiner() } return }
   if(e.type==="marque"){ if(conv&&conv.id===E.active){ for(const x of conv.lignes) if(e.ids.includes(x.id)){ x.garde=true; const d=document.querySelector(`.ligne[data-id="${x.id}"]`); if(d){ d.classList.add("garde"); d.setAttribute("aria-pressed","true") } } } return }
   if(e.type==="demarre"){ finition=false; E.active=e.conv.id; E.debut=e.conv.debut; if(!E.conversations.some(x=>x.id===e.conv.id)) E.conversations.unshift(resume(e.conv)); conv=e.conv; fige=false; onglet="texte"; vue(); dessiner(); majPrompt(); return }
@@ -655,7 +688,7 @@ function recu(e){
   if(e.type==="moteur"){ E.moteur=e; avis(); enCours(); return }
   if(e.type==="modele"){ E.modele=e.modele; vue(); return }
 }
-async function etat(){ await envoyer(); const [n,l]=await Promise.all([api("etat"),api("projets")]); const a=conv&&conv.id, k=conv&&conv.projet; E=n; S=new Map(l.map(c=>{ c.vu=JSON.stringify(c.tri); ranger(c.tri); return [c.id,c] })); const c=E.conversations.find(x=>x.id===E.active); E.debut=c?c.debut:0; if(!$("#d-reg").open) remplir(); if(k&&!E.active) return ouvrirProjet(k); const id=a&&E.conversations.some(x=>x.id===a)?a:E.active; if(id) await ouvrir(id); else { conv=null; vue(); majPrompt() } }
+async function etat(){ await envoyer(); const [n,l]=await Promise.all([api("etat"),api("projets")]); const a=conv&&conv.id, k=conv&&conv.projet; E=n; S=new Map(l.map(c=>{ c.vu=JSON.stringify(c.tri); ranger(c.tri); return [c.id,c] })); const c=E.conversations.find(x=>x.id===E.active); E.debut=c?c.debut:0; if(!$("#d-reg").open) remplir(); if(k&&!E.active) return ouvrirProjet(k); if(page&&!a){ vue(); return majPrompt() } const id=a&&E.conversations.some(x=>x.id===a)?a:E.active; if(id) await ouvrir(id); else { conv=null; vue(); majPrompt() } }
 function brancher(){ const flux=new EventSource("/api/flux?cle="+encodeURIComponent(cle||"")); flux.onopen=()=>etat().catch(()=>{}); flux.onmessage=e=>{ if(E) recu(JSON.parse(e.data)) }; flux.onerror=()=>{ if(flux.readyState===2) setTimeout(brancher,1500) } }
 addEventListener("beforeunload",e=>{ if(E&&E.active&&!recharge) e.preventDefault() }); addEventListener("resize",ruban);
 const pied=()=>{ const p=$("#pied"); p.classList.remove("court"); const a=p.firstElementChild.getBoundingClientRect(), z=p.lastElementChild.getBoundingClientRect(); p.classList.toggle("court",a.width+z.width+12>p.clientWidth-36) }; addEventListener("resize",pied); document.fonts.ready.then(pied); // pas la place : le cœur seul

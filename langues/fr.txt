@@ -143,6 +143,11 @@ Terminés
 Fait : {0} sur {1}
 Marquer comme fait
 Remettre à faire
+Supprimer ce projet ?
+Ses idées seront effacées pour de bon. Le texte des conversations reste.
+Ses idées disparaîtront aussi des projets.
+Aucun projet pour l’instant
+Tes projets arrivent ici quand les idées d’une conversation sont triées.
 Coche un thème ou clique une idée pour la mettre dans le prompt.
 Le prompt s’écrit ici une fois les idées triées.
 Repartir des idées

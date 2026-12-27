@@ -143,6 +143,11 @@ Befejezett
 Kész: {0} / {1}
 Megjelölés késznek
 Vissza a teendőkhöz
+Törlöd ezt a projektet?
+Az ötletei végleg törlődnek. A beszélgetések szövege megmarad.
+Az ötletei a projektekből is eltűnnek.
+Még nincs projekt
+A projektjeid itt jelennek meg, amint egy beszélgetés ötletei rendezve vannak.
 Jelölj be egy témát, vagy kattints egy ötletre, hogy a promptba kerüljön.
 A prompt itt jelenik meg, ha az ötletek rendezve vannak.
 Újrakezdés az ötletekből

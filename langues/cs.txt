@@ -143,6 +143,11 @@ Dokončené
 Hotovo: {0} z {1}
 Označit jako hotové
 Vrátit mezi nehotové
+Smazat tento projekt?
+Jeho nápady budou nadobro smazány. Text konverzací zůstane.
+Její nápady zmizí i z projektů.
+Zatím žádné projekty
+Projekty se tu objeví, jakmile se roztřídí nápady z konverzace.
 Zaškrtni téma nebo klikni na nápad a přidej ho do promptu.
 Prompt se tu objeví, až budou nápady roztříděné.
 Začít znovu od nápadů

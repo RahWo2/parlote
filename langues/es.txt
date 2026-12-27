@@ -143,6 +143,11 @@ Terminados
 Hecho: {0} de {1}
 Marcar como hecho
 Volver a pendiente
+¿Eliminar este proyecto?
+Sus ideas se borrarán para siempre. El texto de las conversaciones se conserva.
+Sus ideas también desaparecerán de los proyectos.
+Aún no hay proyectos
+Tus proyectos aparecen aquí cuando se ordenan las ideas de una conversación.
 Marca un tema o haz clic en una idea para ponerla en el prompt.
 El prompt aparece aquí cuando las ideas están ordenadas.
 Partir otra vez de las ideas

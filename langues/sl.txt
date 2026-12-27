@@ -143,6 +143,11 @@ Končani
 Narejeno: {0} od {1}
 Označi kot narejeno
 Vrni med nedokončane
+Izbrišem ta projekt?
+Njegove ideje bodo dokončno izbrisane. Besedilo pogovorov ostane.
+Njegove ideje bodo izginile tudi iz projektov.
+Ni še projektov
+Tvoji projekti se pokažejo tukaj, ko so ideje iz pogovora razvrščene.
 Označi temo ali klikni idejo, da jo dodaš v poziv.
 Poziv se pojavi tukaj, ko so ideje razvrščene.
 Začni znova iz idej

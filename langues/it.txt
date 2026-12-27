@@ -143,6 +143,11 @@ Completati
 Fatto: {0} di {1}
 Segna come fatto
 Segna come da fare
+Eliminare questo progetto?
+Le sue idee saranno cancellate per sempre. Il testo delle conversazioni resta.
+Le sue idee spariranno anche dai progetti.
+Ancora nessun progetto
+I tuoi progetti appaiono qui quando le idee di una conversazione sono ordinate.
 Spunta un tema o clicca su un’idea per metterla nel prompt.
 Il prompt appare qui quando le idee sono ordinate.
 Riparti dalle idee

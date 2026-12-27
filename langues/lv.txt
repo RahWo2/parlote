@@ -143,6 +143,11 @@ Pabeigtie
 Paveikts: {0} no {1}
 Atzīmēt kā paveiktu
 Atzīmēt kā nepaveiktu
+Vai dzēst šo projektu?
+Tā idejas tiks dzēstas neatgriezeniski. Sarunu teksts paliks.
+Tās idejas pazudīs arī no projektiem.
+Projektu vēl nav
+Tavi projekti parādīsies šeit, kad sarunas idejas būs sakārtotas.
 Atzīmē tēmu vai noklikšķini uz idejas, lai to pievienotu uzvednei.
 Uzvedne parādīsies šeit, kad idejas būs sakārtotas.
 Sākt atkal no idejām

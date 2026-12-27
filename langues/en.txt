@@ -143,6 +143,11 @@ Finished
 Done: {0} of {1}
 Mark as done
 Mark as not done
+Delete this project?
+Its ideas will be erased for good. The text of the conversations stays.
+Its ideas will also disappear from your projects.
+No projects yet
+Your projects appear here once the ideas from a conversation are sorted.
 Tick a theme or click an idea to add it to the prompt.
 The prompt appears here once the ideas are sorted.
 Start over from the ideas

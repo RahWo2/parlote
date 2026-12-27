@@ -143,6 +143,11 @@ Završeni
 Gotovo: {0} od {1}
 Označi kao gotovo
 Vrati u nedovršeno
+Obrisati ovaj projekat?
+Njegove ideje biće trajno obrisane. Tekst razgovora ostaje.
+Njegove ideje nestaće i iz projekata.
+Još nema projekata
+Tvoji projekti se pojavljuju ovde kad se razvrstaju ideje iz razgovora.
 Označi temu ili klikni na ideju da je staviš u prompt.
 Prompt se pojavljuje ovde kad su ideje razvrstane.
 Kreni ponovo od ideja

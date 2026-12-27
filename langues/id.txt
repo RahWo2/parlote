@@ -143,6 +143,11 @@ Selesai
 Selesai: {0} dari {1}
 Tandai selesai
 Tandai belum selesai
+Hapus proyek ini?
+Ide-idenya akan dihapus permanen. Teks percakapan tetap ada.
+Ide-idenya juga akan hilang dari proyek.
+Belum ada proyek
+Proyekmu muncul di sini setelah ide dari percakapan dikelompokkan.
 Centang sebuah tema atau klik sebuah ide untuk memasukkannya ke prompt.
 Prompt muncul di sini setelah ide dikelompokkan.
 Mulai lagi dari ide

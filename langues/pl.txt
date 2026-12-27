@@ -143,6 +143,11 @@ Ukończone
 Zrobione: {0} z {1}
 Oznacz jako zrobione
 Przywróć do zrobienia
+Usunąć ten projekt?
+Jego pomysły zostaną trwale usunięte. Tekst rozmów pozostanie.
+Jej pomysły znikną też z projektów.
+Nie ma jeszcze projektów
+Twoje projekty pojawią się tutaj, gdy pomysły z rozmowy zostaną uporządkowane.
 Zaznacz temat albo kliknij pomysł, żeby dodać go do promptu.
 Prompt pojawi się tutaj, gdy pomysły będą uporządkowane.
 Zacznij znowu od pomysłów

@@ -143,6 +143,11 @@ Dokončené
 Hotovo: {0} z {1}
 Označiť ako hotové
 Vrátiť medzi nehotové
+Odstrániť tento projekt?
+Jeho nápady budú navždy zmazané. Text konverzácií zostane.
+Jej nápady zmiznú aj z projektov.
+Zatiaľ žiadne projekty
+Projekty sa tu objavia, keď sa roztriedia nápady z konverzácie.
 Zaškrtni tému alebo klikni na nápad a pridaj ho do promptu.
 Prompt sa tu objaví, keď budú nápady roztriedené.
 Začať znova od nápadov

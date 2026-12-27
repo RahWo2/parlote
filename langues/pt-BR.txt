@@ -143,6 +143,11 @@ Concluídos
 Feito: {0} de {1}
 Marcar como feito
 Voltar para pendente
+Excluir este projeto?
+As ideias dele serão apagadas de vez. O texto das conversas permanece.
+As ideias dela também sairão dos projetos.
+Nenhum projeto ainda
+Seus projetos aparecem aqui quando as ideias de uma conversa são organizadas.
 Marque um tema ou clique em uma ideia para colocá-la no prompt.
 O prompt aparece aqui quando as ideias estiverem organizadas.
 Recomeçar pelas ideias
