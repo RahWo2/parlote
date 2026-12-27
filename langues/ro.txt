@@ -138,6 +138,11 @@ Textul promptului
 Copiază promptul
 Tot
 {0} din {1}
+Proiecte
+Terminate
+Făcut: {0} din {1}
+Marchează ca făcut
+Marchează ca nefăcut
 Bifează o temă sau apasă pe o idee ca să o pui în prompt.
 Promptul apare aici după ce ideile sunt sortate.
 Pornește din nou de la idei

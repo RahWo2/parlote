@@ -138,6 +138,11 @@ Besedilo poziva
 Kopiraj poziv
 Vse
 {0} od {1}
+Projekti
+Končani
+Narejeno: {0} od {1}
+Označi kot narejeno
+Vrni med nedokončane
 Označi temo ali klikni idejo, da jo dodaš v poziv.
 Poziv se pojavi tukaj, ko so ideje razvrščene.
 Začni znova iz idej

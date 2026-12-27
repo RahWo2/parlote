@@ -138,6 +138,11 @@ Uzvednes teksts
 Kopēt uzvedni
 Viss
 {0} no {1}
+Projekti
+Pabeigtie
+Paveikts: {0} no {1}
+Atzīmēt kā paveiktu
+Atzīmēt kā nepaveiktu
 Atzīmē tēmu vai noklikšķini uz idejas, lai to pievienotu uzvednei.
 Uzvedne parādīsies šeit, kad idejas būs sakārtotas.
 Sākt atkal no idejām

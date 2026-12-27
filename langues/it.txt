@@ -138,6 +138,11 @@ Testo del prompt
 Copia il prompt
 Tutto
 {0} di {1}
+Progetti
+Completati
+Fatto: {0} di {1}
+Segna come fatto
+Segna come da fare
 Spunta un tema o clicca su un’idea per metterla nel prompt.
 Il prompt appare qui quando le idee sono ordinate.
 Riparti dalle idee

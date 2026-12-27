@@ -138,6 +138,11 @@ Kehotteen teksti
 Kopioi kehote
 Kaikki
 {0} / {1}
+Projektit
+Valmiit
+Tehty: {0} / {1}
+Merkitse tehdyksi
+Palauta tekemättömäksi
 Valitse aihe tai napsauta ideaa lisätäksesi sen kehotteeseen.
 Kehote ilmestyy tähän, kun ideat on lajiteltu.
 Aloita taas ideoista

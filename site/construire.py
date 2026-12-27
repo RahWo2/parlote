@@ -1,6 +1,6 @@
 # Construit le site (docs/) dans chaque langue : accueil, guide, confidentialité, conditions.
 #   python3 site/construire.py                 réécrit les pages
-#   python3 site/construire.py <captures>      convertit aussi <captures>/<langue>/{install,bot,call,free,ideas}.png
+#   python3 site/construire.py <captures>      convertit aussi <captures>/<langue>/{install,bot,call,free,ideas,projects}.png
 # Les noms de boutons écrits {{Texte français}} viennent de langues/<code>.txt.
 import os,re,sys,json,html,shutil,subprocess
 ICI=os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0,ICI)
@@ -22,7 +22,7 @@ dossier=lambda l:'' if l=='en' else l+'/'
 def images():
     for l in T:
         os.makedirs(f'{D}/img/{l}',exist_ok=True)
-        for n in ('install','bot','call','free','ideas'):
+        for n in ('install','bot','call','free','ideas','projects'):
             i=Image.open(f'{CAP}/{l}/{n}.png').convert('RGB')
             if n=='install': i=i.crop((0,0,1580,i.height))
             i.save(f'{D}/img/{l}/{n}.webp',quality=86,method=6)
@@ -83,7 +83,7 @@ choisir(0);
 '''
 SUIVI='''<script>{const S=[...document.querySelectorAll(".etape")],A=[...document.querySelectorAll(".sommaire a")],m=()=>{let k=0;S.forEach((s,i)=>{if(s.getBoundingClientRect().top<innerHeight*.35)k=i});if(scrollY+innerHeight>=document.documentElement.scrollHeight-4)k=S.length-1;A.forEach((a,i)=>i===k?a.setAttribute("aria-current","true"):a.removeAttribute("aria-current"))};addEventListener("scroll",m,{passive:true});addEventListener("resize",m);m()}</script>
 '''
-IDS=['install','bot','notes','sort','prompt']
+IDS=['install','bot','notes','sort','prompt','projects']
 if CAP: images()
 for f in ('site.css',): shutil.copy(f'{ICI}/{f}',f'{D}/{f}')
 for l,t in T.items():

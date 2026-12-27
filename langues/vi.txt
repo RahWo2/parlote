@@ -138,6 +138,11 @@ Văn bản của prompt
 Sao chép prompt
 Tất cả
 {0} trên {1}
+Dự án
+Đã hoàn thành
+Đã xong: {0} trên {1}
+Đánh dấu đã xong
+Đánh dấu chưa xong
 Đánh dấu một chủ đề hoặc bấm vào một ý tưởng để đưa vào prompt.
 Prompt sẽ hiện ở đây khi ý tưởng đã được sắp xếp.
 Bắt đầu lại từ ý tưởng

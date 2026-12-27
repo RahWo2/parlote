@@ -138,6 +138,11 @@ Teks prompt
 Salin prompt
 Semua
 {0} dari {1}
+Proyek
+Selesai
+Selesai: {0} dari {1}
+Tandai selesai
+Tandai belum selesai
 Centang sebuah tema atau klik sebuah ide untuk memasukkannya ke prompt.
 Prompt muncul di sini setelah ide dikelompokkan.
 Mulai lagi dari ide

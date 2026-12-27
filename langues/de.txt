@@ -138,6 +138,11 @@ Text des Prompts
 Prompt kopieren
 Alles
 {0} von {1}
+Projekte
+Abgeschlossen
+Erledigt: {0} von {1}
+Als erledigt markieren
+Wieder auf offen setzen
 Hake ein Thema an oder klicke auf eine Idee, um sie in den Prompt zu nehmen.
 Der Prompt erscheint hier, sobald die Ideen sortiert sind.
 Wieder von den Ideen ausgehen

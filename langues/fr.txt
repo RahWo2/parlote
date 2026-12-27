@@ -138,6 +138,11 @@ Texte du prompt
 Copier le prompt
 Tout
 {0} sur {1}
+Projets
+Terminés
+Fait : {0} sur {1}
+Marquer comme fait
+Remettre à faire
 Coche un thème ou clique une idée pour la mettre dans le prompt.
 Le prompt s’écrit ici une fois les idées triées.
 Repartir des idées

@@ -138,6 +138,11 @@ Viiba tekst
 Kopeeri viip
 Kõik
 {0} / {1}
+Projektid
+Lõpetatud
+Tehtud: {0} / {1}
+Märgi tehtuks
+Märgi tegemata
 Märgi teema või klõpsa ideel, et see viipa lisada.
 Viip ilmub siia, kui ideed on sorteeritud.
 Alusta uuesti ideedest

@@ -138,6 +138,11 @@ Teksten i prompten
 Kopier prompten
 Alt
 {0} av {1}
+Prosjekter
+Fullførte
+Gjort: {0} av {1}
+Merk som gjort
+Merk som ikke gjort
 Kryss av et tema eller klikk på en idé for å legge den i prompten.
 Prompten vises her når ideene er sortert.
 Start på nytt fra ideene

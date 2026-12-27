@@ -138,6 +138,11 @@ Tekst van de prompt
 Prompt kopiëren
 Alles
 {0} van {1}
+Projecten
+Afgerond
+Klaar: {0} van {1}
+Markeren als klaar
+Markeren als niet klaar
 Vink een thema aan of klik op een idee om het in de prompt te zetten.
 De prompt verschijnt hier zodra de ideeën gesorteerd zijn.
 Opnieuw vanuit de ideeën

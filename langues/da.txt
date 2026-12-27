@@ -138,6 +138,11 @@ Promptens tekst
 Kopiér prompten
 Alt
 {0} af {1}
+Projekter
+Afsluttede
+Klaret: {0} af {1}
+Markér som klaret
+Markér som ikke klaret
 Sæt flueben ved et tema, eller klik på en idé for at lægge den i prompten.
 Prompten vises her, når idéerne er sorteret.
 Start igen fra idéerne

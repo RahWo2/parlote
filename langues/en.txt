@@ -138,6 +138,11 @@ Prompt text
 Copy the prompt
 Everything
 {0} of {1}
+Projects
+Finished
+Done: {0} of {1}
+Mark as done
+Mark as not done
 Tick a theme or click an idea to add it to the prompt.
 The prompt appears here once the ideas are sorted.
 Start over from the ideas

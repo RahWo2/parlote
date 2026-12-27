@@ -138,6 +138,11 @@ A prompt szövege
 Prompt másolása
 Minden
 {0} / {1}
+Projektek
+Befejezett
+Kész: {0} / {1}
+Megjelölés késznek
+Vissza a teendőkhöz
 Jelölj be egy témát, vagy kattints egy ötletre, hogy a promptba kerüljön.
 A prompt itt jelenik meg, ha az ötletek rendezve vannak.
 Újrakezdés az ötletekből

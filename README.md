@@ -35,6 +35,7 @@ The short version, with screenshots, is on the website: [English](https://rahwo2
 3. [Take notes of a call](#3-take-notes-of-a-call)
 4. [Sort the ideas](#4-sort-the-ideas)
 5. [Copy the prompts](#5-copy-the-prompts)
+6. [Cross off what's done](#6-cross-off-whats-done)
 
 ### 1. Install Parlote
 
@@ -124,6 +125,16 @@ The prompt is written on the right:
 3. Click the **Copy** button, then paste the prompt into Claude Code. With a free account, paste it into claude.ai.
 
 <p><img src="docs/guide/prompt.png" width="360" alt="The prompt panel, with one prompt per theme"></p>
+
+### 6. Cross off what's done
+
+When an idea is built, click the circle next to it. It is crossed off and leaves the prompt. Click again to bring it back.
+
+On the left, **Projects** gathers the ideas from all your calls, project by project, with your progress. When everything is crossed off, the project moves to **Finished**.
+
+If the same project has two names, click its name at the top and type the other one: their ideas are merged.
+
+![A project with two ideas crossed off](docs/guide/projects.png)
 
 ## Without the bot
 

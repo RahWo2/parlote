@@ -138,6 +138,11 @@ Užklausos tekstas
 Kopijuoti užklausą
 Viskas
 {0} iš {1}
+Projektai
+Užbaigti
+Atlikta: {0} iš {1}
+Pažymėti kaip atliktą
+Grąžinti į neatliktus
 Pažymėk temą arba spustelėk idėją, kad įtrauktum ją į užklausą.
 Užklausa atsiras čia, kai idėjos bus surūšiuotos.
 Pradėti vėl nuo idėjų

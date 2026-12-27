@@ -2,6 +2,7 @@
 // {{...}} est rempli par la page. Les clés du JSON sont les mêmes dans les deux.
 const DEMANDES={fr:{amis:"Amis",deux:" : ",aucun:"aucun",g:n=>`« ${n} »`,seuls:"« Amis » regroupe toutes les autres personnes ;",gens:l=>`Les autres personnes sont ${l} : sers-toi des noms pour savoir qui propose une idée, qui l'accepte et qui s'y oppose.`,
 site:["Réponds uniquement avec ce JSON, sans rien autour :","Réponds uniquement avec ce JSON, directement dans ta réponse, dans un seul bloc de code. N’écris rien d’autre et ne crée ni fichier ni artéfact :"],
+connu:(n,t)=>`« ${n} »${t.length?` (thèmes : ${t.join(", ")})`:""}`,connus:l=>`\nProjets déjà connus : ${l}. Si l'appel parle de l'un d'eux, même avec un nom mal reconnu, reprends exactement son nom, et ses thèmes quand ils conviennent. Sinon, n'en tiens pas compte.\n`,
 avant:"\nTri précédent, à compléter. Garde les mêmes thèmes, et les mêmes titres pour les idées qui n'ont pas changé. Ajoute les nouvelles idées dans ces thèmes quand elles y ont leur place, et crée un thème seulement pour un sujet nouveau :\n",
 demande:`Voici la transcription automatique d'un appel vocal entre amis qui se lancent des idées. Trie-les pour que je puisse ensuite les donner à Claude Code.
 
@@ -29,6 +30,7 @@ Comment trier :
 </conversation>`},
 en:{amis:"Friends",deux:": ",aucun:"none",g:n=>`"${n}"`,seuls:'"Friends" stands for everyone else;',gens:l=>`The other people are ${l}: use the names to know who suggests an idea, who accepts it and who objects.`,
 site:["Answer only with this JSON, with nothing around it:","Answer only with this JSON, directly in your reply, in a single code block. Don’t write anything else, and don’t create a file or an artifact:"],
+connu:(n,t)=>`"${n}"${t.length?` (themes: ${t.join(", ")})`:""}`,connus:l=>`\nProjects already known: ${l}. If the call is about one of them, even with a badly recognized name, reuse its exact name, and its themes when they fit. Otherwise, ignore them.\n`,
 avant:"\nPrevious sorting, to complete. Keep the same themes, and the same titles for ideas that have not changed. Add new ideas to these themes when they belong there, and create a theme only for a new subject:\n",
 demande:`This is the automatic transcript of a voice call between friends who are tossing ideas around. Sort the ideas so I can then give them to Claude Code.
 

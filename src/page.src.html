@@ -34,12 +34,19 @@ button:disabled{cursor:default;opacity:.5}
 .nom{align-self:flex-start;font-weight:750;font-size:25px;letter-spacing:-.03em;line-height:1;margin:-6px 0 12px;margin-inline-start:12px;padding:6px 6px 8px;background:linear-gradient(var(--fluo),var(--fluo)) no-repeat 6px 100%/0 4px;transition:background-size .3s cubic-bezier(.2,.8,.2,1)}
 .nom:hover,.nom:focus-visible{background-size:calc(100% - 12px) 4px}
 .passe h2{font-size:13px;font-weight:600;color:var(--doux);margin:0;padding:0 18px 6px}
-.liste{list-style:none;margin:0;padding:0 8px;overflow:auto}
+.menus{overflow:auto;min-height:0;scrollbar-width:thin;scrollbar-color:var(--trait) transparent}
+.menus section{margin-bottom:18px}
+.liste{list-style:none;margin:0;padding:0 8px}
 .liste button{display:block;width:100%;text-align:start;padding:8px 10px;border-radius:7px;line-height:1.3}
 .liste button:hover{background:color-mix(in srgb,var(--fond) 60%,transparent)}
 .liste [aria-current=true]{background:var(--fond)}
 .liste b{display:block;font-weight:560;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .liste span{font-size:13px;color:var(--doux)}
+.liste .avance{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:baseline;gap:0 10px;padding-bottom:9px} .avance span{font-variant-numeric:tabular-nums;white-space:nowrap}
+.avance small{grid-column:1/-1;font-size:13px;color:var(--doux);overflow:hidden;text-overflow:ellipsis;white-space:nowrap} .avance small:empty{display:none}
+.avance i{grid-column:1/-1;height:3px;margin-top:6px;border-radius:2px;background:linear-gradient(var(--amis),var(--amis)) no-repeat 0 0/var(--p) 100%,var(--trait);transition:background-size .5s cubic-bezier(.2,.8,.2,1)} [dir=rtl] .avance i{background-position:100% 0}
+.finis{padding:2px 0 0} .finis summary{list-style:none;display:flex;align-items:center;gap:9px;padding:4px 18px;font-size:13px;color:var(--doux);cursor:pointer} .finis summary::before{content:"";width:6px;height:6px;margin-inline-start:1px;border:solid;border-width:0 1.5px 1.5px 0;transform:rotate(-45deg);transition:transform .3s cubic-bezier(.2,.8,.2,1)} .finis[open] summary::before{transform:rotate(45deg)} [dir=rtl] .finis:not([open]) summary::before{transform:rotate(135deg)} .finis summary:hover{color:var(--encre)} .finis .avance b{font-weight:450;color:var(--doux);text-decoration:line-through}
+.liste .entre{animation:pose .35s cubic-bezier(.2,.8,.2,1)}
 .passe .rien{padding:0 18px;color:var(--doux);font-size:14px}
 .passe footer{padding:10px 18px 0;margin-top:auto;display:flex;align-items:center;gap:12px;white-space:nowrap} .passe footer.court .soutien span{display:none}
 .lien{color:var(--doux);text-decoration:underline;text-underline-offset:3px;text-decoration-color:var(--trait);font-size:14px}
@@ -48,6 +55,10 @@ button:disabled{cursor:default;opacity:.5}
 .soutien svg{width:17px;height:17px;overflow:visible} .soutien .trait{fill:none;stroke:currentColor;stroke-width:1.8;stroke-linejoin:round} .soutien .plein{fill:var(--fluo);clip-path:inset(100% 0 0 0);transition:clip-path .45s cubic-bezier(.2,.8,.2,1)}
 .soutien:hover .plein,.soutien:focus-visible .plein{clip-path:inset(0)} .soutien:hover svg{animation:battre .7s .28s cubic-bezier(.3,.7,.3,1)} @keyframes battre{0%,100%{transform:none}25%{transform:scale(1.2)}50%{transform:scale(.97)}70%{transform:scale(1.1)}}
 .soutien span{background:linear-gradient(currentColor,currentColor) no-repeat 0 100%/0 1px;line-height:1.25;transition:background-size .35s cubic-bezier(.2,.8,.2,1)} [dir=rtl] .soutien span{background-position:100% 100%} .soutien:hover span{background-size:100% 1px}
+
+/* avancement d’un projet : la ligne se remplit */
+.bilan{position:relative;margin:0 28px;padding:8px 0 10px;border-bottom:1px solid var(--trait);color:var(--doux);font-weight:560;font-variant-numeric:tabular-nums}
+.bilan i{position:absolute;inset-inline-start:0;bottom:-1px;height:3px;width:var(--p);background:var(--amis);border-radius:2px;transition:width .5s cubic-bezier(.2,.8,.2,1)}
 
 /* conversation */
 .centre{display:flex;flex-direction:column;min-width:0;min-height:0}
@@ -132,12 +143,20 @@ kbd{font:560 .92em var(--ui);border:1px solid var(--trait);border-bottom-width:2
 .projet>input{display:block;width:100%;background:none;border:0;padding:0 0 12px;font-weight:700;font-size:24px;letter-spacing:-.03em}
 .projet>input:focus{outline:0;box-shadow:0 2px 0 var(--moi)}
 .idee{display:grid;grid-template-columns:30px minmax(0,62ch);margin:0 0 22px}
-.idee>b{font-weight:560;font-size:17px;line-height:28px;color:var(--doux);font-variant-numeric:tabular-nums}
+/* la case ronde raye l’idée ; les cases carrées, à droite, choisissent ce qui va dans le prompt */
+.idee>input{appearance:none;width:20px;height:20px;margin:4px 0 0;border:2px solid var(--doux);border-radius:50%;display:grid;place-content:center;cursor:pointer;transition:background .2s,border-color .2s}
+.idee>input::before{content:"";width:4px;height:8px;margin-top:-2px;border:solid var(--feuille);border-width:0 2.5px 2.5px 0;transform:rotate(45deg) scale(0);transition:transform .25s cubic-bezier(.2,.8,.2,1.4)}
+.idee>input:hover{border-color:var(--amis)} .idee>input:checked{background:var(--amis);border-color:var(--amis)} .idee>input:checked::before{transform:rotate(45deg) scale(1)}
+.idee .detail{display:grid;grid-template-rows:1fr;transition:grid-template-rows .38s cubic-bezier(.2,.8,.2,1),opacity .3s} .idee .detail>div{overflow:hidden;transition:visibility .38s}
+.idee{transition:margin .38s cubic-bezier(.2,.8,.2,1)}
+.idee.faite{margin-bottom:8px} .idee.faite:last-child{margin-bottom:18px} .idee.faite .detail{grid-template-rows:0fr;opacity:0} .idee.faite .detail>div{visibility:hidden}
 .idee h3{margin:0;font-size:18px;font-weight:650;letter-spacing:-.012em;line-height:28px}
 .idee h3 button{text-align:start;font-weight:inherit;letter-spacing:inherit}
 .idee .mots,.ligne .mots{background:linear-gradient(var(--fluo),var(--fluo)) no-repeat 0 60%/0% 86%;border-radius:2px;padding:1px 3px;margin-inline-start:-3px;transition:background-size .5s cubic-bezier(.3,.1,.2,1),color .3s}
+.idee .mots{background:linear-gradient(currentColor,currentColor) no-repeat 0 54%/0% 2px,linear-gradient(var(--fluo),var(--fluo)) no-repeat 0 60%/0% 86%}
 .idee button:hover .mots{text-decoration:underline;text-decoration-color:var(--fluo);text-decoration-thickness:3px;text-underline-offset:4px}
-.idee.prise .mots{background-size:100% 86%;color:var(--sur-fluo);text-decoration:none}
+.idee.prise .mots{background-size:0% 2px,100% 86%;color:var(--sur-fluo);text-decoration:none}
+.idee.faite .mots{background-size:100% 2px,0% 86%;color:var(--doux);text-decoration:none!important}
 .idee p{margin:3px 0 0;font:400 16px/1.5 var(--texte)}
 .idee ul{margin:5px 0 0;padding-inline-start:18px;font:400 15px/1.5 var(--texte)}
 .idee li::marker{color:var(--doux)}
@@ -156,6 +175,7 @@ kbd{font:560 .92em var(--ui);border:1px solid var(--trait);border-bottom-width:2
 .theme .tete-t:hover b{text-decoration:underline;text-decoration-color:var(--fluo);text-decoration-thickness:3px;text-underline-offset:4px}
 .theme input.nom-t{flex:1;min-width:0;margin:8px 0;padding:4px 8px;font-size:18px;font-weight:660;background:var(--feuille);border:0;border-radius:6px}
 .theme>header .lien{white-space:nowrap}
+.theme.finie .tete-t b{color:var(--doux);text-decoration:line-through;text-decoration-thickness:2px}
 .theme .corps{display:grid;grid-template-rows:0fr;transition:grid-template-rows .38s cubic-bezier(.2,.8,.2,1)}
 .theme.ouvert .corps{grid-template-rows:1fr}
 .theme .corps>div{overflow:hidden;visibility:hidden;transition:visibility .38s} .theme.ouvert .corps>div{visibility:visible}
@@ -217,8 +237,8 @@ dialog p{margin:0 0 14px}
 #d-bot .gestes li.fini>b{color:var(--amis)} #d-bot .faute{color:var(--rouge);margin:0 0 10px} #d-bot .ok{color:var(--amis);font-weight:560;margin:0 0 10px} #d-bot .gestes .rang{margin-top:0}
 .reg small{display:block;margin-top:4px;font-size:13px}
 
-@media (max-width:1120px){.appli{grid-template-columns:188px minmax(0,1fr) 330px}.tete,.texte,.accueil,.idees{padding-inline-start:20px;padding-inline-end:20px}.onglets{margin:0 20px}.tour{grid-template-columns:48px minmax(0,1fr);column-gap:12px}.encours{padding-inline-start:60px}}
-@media (max-width:860px){body{overflow:auto}.appli{display:block;height:auto}.passe{padding-bottom:16px}.liste{max-height:150px}.centre{min-height:75vh}.prompt{min-height:80vh}}
+@media (max-width:1120px){.appli{grid-template-columns:188px minmax(0,1fr) 330px}.tete,.texte,.accueil,.idees{padding-inline-start:20px;padding-inline-end:20px}.onglets,.bilan{margin:0 20px}.tour{grid-template-columns:48px minmax(0,1fr);column-gap:12px}.encours{padding-inline-start:60px}}
+@media (max-width:860px){body{overflow:auto}.appli{display:block;height:auto}.passe{padding-bottom:16px}.menus{max-height:230px}.centre{min-height:75vh}.prompt{min-height:80vh}}
 @media (prefers-reduced-motion:reduce){*,::before,::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 /* autres écritures */
 html:lang(ar),html:lang(he),html:lang(ru),html:lang(uk),html:lang(bg),html:lang(el),html:lang(ja),html:lang(ko),html:lang(zh),html:lang(th),html:lang(hi){--ui:"Segoe UI Variable Text","Segoe UI","Leelawadee UI","Nirmala UI",system-ui,sans-serif}
@@ -232,9 +252,12 @@ html:lang(ar) *,html:lang(hi) *,html:lang(th) *,html:lang(ja) *,html:lang(ko) *,
 <div class="appli" id="appli">
   <nav class="passe" aria-label="Conversations">
     <button class="nom" id="b-accueil" title="Revenir à l’accueil">Parlote</button>
-    <h2>Conversations</h2>
-    <ul class="liste" id="liste"></ul>
-    <p class="rien" id="aucune" hidden>Tes conversations s’ajouteront ici.</p>
+    <div class="menus">
+      <section id="s-projets" aria-labelledby="t-projets" hidden><h2 id="t-projets">Projets</h2><ul class="liste" id="projets"></ul><details class="finis" id="finis" hidden><summary id="n-finis">Terminés</summary><ul class="liste" id="projets-finis"></ul></details></section>
+      <h2>Conversations</h2>
+      <ul class="liste" id="liste"></ul>
+      <p class="rien" id="aucune" hidden>Tes conversations s’ajouteront ici.</p>
+    </div>
     <footer id="pied"><button class="lien" id="b-reglages">Réglages</button><button class="soutien" id="b-soutien" title="Soutenir Parlote" aria-label="Soutenir Parlote"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="plein" d="M12 20.5C5.6 16.2 3 12.6 3 9.1 3 6.3 5.1 4.2 7.7 4.2c1.8 0 3.4 1 4.3 2.6.9-1.6 2.5-2.6 4.3-2.6 2.6 0 4.7 2.1 4.7 4.9 0 3.5-2.6 7.1-9 11.4z"/><path class="trait" d="M12 20.5C5.6 16.2 3 12.6 3 9.1 3 6.3 5.1 4.2 7.7 4.2c1.8 0 3.4 1 4.3 2.6.9-1.6 2.5-2.6 4.3-2.6 2.6 0 4.7 2.1 4.7 4.9 0 3.5-2.6 7.1-9 11.4z"/></svg><span>Soutenir</span></button></footer>
   </nav>
 
@@ -252,6 +275,7 @@ html:lang(ar) *,html:lang(hi) *,html:lang(th) *,html:lang(ja) *,html:lang(ko) *,
       <button role="tab" id="o-texte" aria-controls="texte">Conversation</button>
       <button class="lien" id="b-trier">Trier les idées</button>
     </div>
+    <div class="bilan" id="bilan" hidden><span></span><i aria-hidden="true"></i></div>
     <section class="idees" id="idees" role="tabpanel" aria-labelledby="o-idees" hidden></section>
     <section class="texte" id="texte" role="tabpanel" aria-labelledby="o-texte" hidden><div id="tours"></div><div class="encours" id="encours"></div></section>
   </main>
@@ -325,33 +349,35 @@ const nom=()=>{ const n=E.reglages.mon_nom; return !n||DEFAUTS.includes(n)?MOI:n
 /* ---------- tri des idées ---------- */
 @@TRI@@
 let onglet="texte", tri={etat:"",id:"",msg:""}, choisi=0;
-const idees=()=>conv&&conv.tri&&conv.tri.projets?conv.tri.projets:[], lot=p=>p.themes.filter(t=>t.choisi).map(t=>({t,l:t.idees.filter(i=>i.prise)})).filter(x=>x.l.length), prises=p=>lot(p).flatMap(x=>x.l), toutes=p=>p.themes.flatMap(t=>t.idees), vives=t=>t.idees.filter(i=>i.statut!=="ecartee");
-const norme=s=>s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[^a-z0-9]+/g," ").trim().replace(/^(les?|la|l|du|des?|une?|the|an?) (?=.)/,"");
+const idees=()=>conv&&conv.tri&&conv.tri.projets?conv.tri.projets:[], lot=p=>p.themes.filter(t=>t.choisi).map(t=>({t,l:t.idees.filter(i=>i.prise)})).filter(x=>x.l.length), prises=p=>lot(p).flatMap(x=>x.l), toutes=p=>p.themes.flatMap(t=>t.idees), vives=t=>t.idees.filter(i=>i.statut!=="ecartee"), restes=t=>vives(t).filter(i=>!i.faite);
+const norme=s=>s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[^\p{L}\p{M}\p{N}+#]+/gu," ").trim().replace(/^(les?|la|l|du|des?|une?|the|an?) (?=.)/,"");
 const nomT=t=>t.nom.trim()||"Idées", nbI=n=>n===1?"1 idée":f("{0} idées",n), nbE=n=>n===1?"1 idée écartée":f("{0} idées écartées",n);
 function ranger(t){ if(t&&t.projets) for(const p of t.projets) if(!p.themes){ p.themes=[{nom:"",idees:p.idees||[],choisi:true,ouvert:true}]; delete p.idees } return t } // tris faits avant les thèmes
 const sansTheme=()=>idees().length>0&&idees().every(p=>p.themes.length<2&&!p.themes[0]?.nom);
 const txt=(x,n)=>typeof x==="string"?x.trim().slice(0,n||400):"", listeTxt=(x,n)=>Array.isArray(x)?x.map(y=>txt(y)).filter(Boolean).slice(0,n):[];
 const pseudo=n=>{ const p=n.replace(/[\n\r:<>«»“”"]/g," ").trim()||(FR?"Ami":"Friend"); return p===nom()?p+(FR?" (ami)":" (friend)"):p };
 function demande(c){
-  const D=DEMANDES[FR?"fr":"en"], tri=c.tri&&c.tri.projets&&c.tri.projets.length?D.avant+JSON.stringify({projets:c.tri.projets.map(p=>({nom:p.nom,themes:p.themes.map(t=>({nom:t.nom,idees:t.idees.map(i=>({titre:i.titre,statut:i.statut,detail:i.detail}))}))}))})+"\n":"";
+  const D=DEMANDES[FR?"fr":"en"], net=x=>x.replace(/[\n\r<>«»“”"]/g," ").trim(), connus=lireProjets(c.id).filter(P=>net(P.nom)).slice(0,12).map(P=>D.connu(net(P.nom),[...new Set(P.groupes.map(g=>net(g[0].t.nom)).filter(Boolean))].slice(0,12)));
+  const tri=(connus.length?D.connus(connus.join(" ; ")):"")+(c.tri&&c.tri.projets&&c.tri.projets.length?D.avant+JSON.stringify({projets:c.tri.projets.map(p=>({nom:p.nom,themes:p.themes.map(t=>({nom:t.nom,idees:t.idees.map(i=>({titre:i.titre,statut:i.statut,detail:i.detail}))}))}))})+"\n":"");
   const l=c.lignes.map(x=>`${x.id}. ${x.garde?"★ ":""}${x.qui==="moi"?nom():x.nom?pseudo(x.nom):D.amis}${D.deux}${x.texte.replace(/<\/?conversation>/gi,"")}`).join("\n"), g=noms(c).map(n=>D.g(pseudo(n)));
   const v={GENS:g.length?D.gens(g.join(", ")):D.seuls,NOM:nom(),MOTS:E.reglages.vocabulaire||D.aucun,LANGUE:FR?nomL(E.reglages.langue_prompt,"fr").toLowerCase():nomL(E.reglages.langue_prompt,"en"),AVANT:tri,TEXTE:l}; return D.demande.replace(/\{\{(\w+)\}\}/g,(m,k)=>v[k]??m);
 }
 function comprendre(t,c){ // la réponse de Claude, vérifiée champ par champ
   const a=t.indexOf("{"), z=t.lastIndexOf("}"); if(a<0||z<a) throw 0; let j; t=t.slice(a,z+1); try{ j=JSON.parse(t) }catch{ j=JSON.parse(t.replace(/,(\s*[}\]])/g,"$1")) } if(!Array.isArray(j.projets)) throw 0;
   const vieux=c.tri&&c.tri.projets||[], avant=new Map(vieux.flatMap(p=>toutes(p).map(i=>[norme(i.titre),i]))), themesAv=new Map(vieux.flatMap(p=>p.themes.map(t=>[norme(t.nom),t]))), ids=new Set(c.lignes.map(x=>x.id)), projets=[];
-  const idee=i=>{ const s=["retenue","a_decider","ecartee"].includes(i.statut)?i.statut:"a_decider", titre=txt(i.titre,120), v=avant.get(norme(titre));
-    return {titre,genre:["fonction","bug","interface"].includes(i.genre)?i.genre:"autre",statut:s,detail:txt(i.detail,900),points:listeTxt(i.points,12),questions:listeTxt(i.questions,3),phrases:Array.isArray(i.phrases)?i.phrases.map(Number).filter(n=>ids.has(n)):[],prise:v&&v.statut===s?v.prise:s==="retenue"} };
+  const idee=i=>{ const s=["retenue","a_decider","ecartee"].includes(i.statut)?i.statut:"a_decider", titre=txt(i.titre,120), v=avant.get(norme(titre)), ph=Array.isArray(i.phrases)?i.phrases.map(Number).filter(n=>ids.has(n)):[];
+    const faite=(v||[...avant.values()].find(x=>x.faite&&ph.length&&x.phrases.filter(n=>ph.includes(n)).length>=.6*Math.max(ph.length,x.phrases.length)))?.faite; // déjà rayée, même si Claude a changé son titre
+    return {titre,genre:["fonction","bug","interface"].includes(i.genre)?i.genre:"autre",statut:s,detail:txt(i.detail,900),points:listeTxt(i.points,12),questions:listeTxt(i.questions,3),phrases:ph,prise:!faite&&(v&&v.statut===s?v.prise:s==="retenue"),...(faite&&s!=="ecartee"?{faite}:{})} };
   for(const p of j.projets){ // deux fois le même projet ou le même thème : on les réunit
     const nomP=txt(p.nom,80); let P=projets.find(x=>norme(x.nom)===norme(nomP)); if(!P) projets.push(P={nom:nomP,nouveau:p.nouveau===true,themes:[]});
-    for(const t of Array.isArray(p.themes)?p.themes:[{nom:"",idees:p.idees}]){ const l=(Array.isArray(t.idees)?t.idees:[]).map(idee).filter(i=>i.titre); if(!l.length) continue; const n=txt(t.nom,60), v=themesAv.get(norme(n)); let th=P.themes.find(x=>norme(x.nom)===norme(n)); if(!th) P.themes.push(th={nom:n,choisi:v?v.choisi!==false:true,ouvert:v?!!v.ouvert:false,idees:[]}); for(const i of l) if(!th.idees.some(x=>norme(x.titre)===norme(i.titre))) th.idees.push(i) } }
+    for(const t of Array.isArray(p.themes)?p.themes:[{nom:"",idees:p.idees}]){ const l=(Array.isArray(t.idees)?t.idees:[]).map(idee).filter(i=>i.titre); if(!l.length) continue; const n=txt(t.nom,60), v=themesAv.get(norme(n)); let th=P.themes.find(x=>norme(x.nom)===norme(n)); if(!th) P.themes.push(th={nom:n,choisi:v?v.choisi!==false:true,ouvert:v?!!v.ouvert:false,idees:[]}); for(const i of l) if(!th.idees.some(x=>norme(x.titre)===norme(i.titre)&&norme(i.titre))) th.idees.push(i) } }
   for(let i=projets.length;i--;) if(!projets[i].themes.length) projets.splice(i,1);
   const T=projets.flatMap(p=>p.themes); if(!T.some(t=>t.ouvert)){ if(T.reduce((a,t)=>a+t.idees.length,0)<=5) T.forEach(t=>t.ouvert=true); else if(T[0]) T[0].ouvert=true }
   return {titre:txt(j.titre,120),langue:E.reglages.langue_prompt,nb:c.lignes.length,projets};
 }
 function recevoir(c,t,nb){ // un tri vient d'arriver, de Claude Code ou de claude.ai
-  t.nb=nb; c.tri=t; tri={etat:"",id:""}; choisi=0; pas=0; copies.clear(); const m={id:c.id,tri:t}, s=E.conversations.find(x=>x.id===c.id); if(!c.titre&&t.titre){ m.titre=c.titre=t.titre; if(s) s.titre=c.titre }
-  api("conversation",m); if(conv&&conv.id===c.id){ conv.tri=t; conv.titre=c.titre; fige=false; vue(); dessinerIdees(true); majPrompt() } else dessinerListe(); vueTri();
+  t.nb=nb; c.tri=t; S.set(c.id,{id:c.id,titre:c.titre,debut:c.debut,seul:!c.lignes.some(x=>x.qui!=="moi"),tri:t,vu:JSON.stringify(t)}); tri={etat:"",id:""}; choisi=0; pas=0; copies.clear(); const m={id:c.id,tri:t}, s=E.conversations.find(x=>x.id===c.id); if(!c.titre&&t.titre){ m.titre=c.titre=t.titre; if(s) s.titre=c.titre }
+  api("conversation",m); if(conv&&conv.id===c.id){ conv.tri=t; conv.titre=c.titre; fige=false; vue(); dessinerIdees(true); majPrompt() } else { dessinerListe(); if(conv&&conv.projet&&!fige) ouvrirProjet(conv.projet) } vueTri();
 }
 async function trier(){
   if(!conv||!conv.lignes.length||tri.etat==="en_cours") return; if(E.reglages.tri==="site") return trierSite(); const c=conv, nb=c.lignes.length; tri={etat:"en_cours",id:c.id}; montrer("idees"); let r;
@@ -376,7 +402,42 @@ function gestes(){
   return o;
 }
 addEventListener("paste",e=>{ if(tri.etat==="site"&&conv&&tri.id===conv.id&&onglet==="idees"&&!e.target.closest?.("input,textarea")){ e.preventDefault(); coller(e.clipboardData.getData("text")) } });
-let ts; const garderTri=()=>{ clearTimeout(ts); const id=conv.id,t=conv.tri; ts=setTimeout(()=>api("conversation",{id,tri:t}),300) };
+let ts; const sale=new Set(), envoyer=()=>{ clearTimeout(ts); const l=[...sale]; sale.clear(); return Promise.all(l.map(id=>{ const c=S.get(id); if(!c) return; const v=JSON.stringify(c.tri); if(v===c.vu) return; c.vu=v; return api("conversation",{id,tri:c.tri}).catch(()=>{}) })) };
+const garderTri=()=>{ if(conv.projet) reporter(); else sale.add(conv.id); clearTimeout(ts); ts=setTimeout(envoyer,300); dessinerProjets() };
+
+/* ---------- projets : les idées de toutes les conversations, réunies par nom de projet ---------- */
+let S=new Map(); // les conversations triées ; ce sont les mêmes idées, en mémoire, que celles de la conversation ouverte
+const cleP=(c,p,n)=>norme(p.nom)||"?"+c.id+" "+n; // sans nom, un projet reste à part
+function lireProjets(sauf){
+  const M=new Map(); for(const c of [...S.values()].filter(c=>c.id!==sauf).sort((a,b)=>b.debut-a.debut)) (c.tri.projets||[]).forEach((p,n)=>{
+    const l=p.themes.flatMap(t=>vives(t).map(i=>({c,p,t,i}))); if(!l.length) return; const k=cleP(c,p,n); let P=M.get(k); if(!P) M.set(k,P={cle:k,nom:p.nom.trim(),sources:[],groupes:[]}); P.sources.push({c,p});
+    for(const r of l){ const x=norme(r.i.titre), g=x&&P.groupes.find(g=>g.x===x&&!g.some(y=>y.c===c)); if(g) g.push(r); else P.groupes.push(Object.assign([r],{x})) } }); // la même idée dans deux appels : une seule fois, avec l’état du dernier
+  for(const P of M.values()){ P.nb=P.groupes.length; P.faites=P.groupes.filter(g=>g[0].i.faite).length } return [...M.values()];
+}
+const fait=(n,k)=>f("Fait : {0} sur {1}",n,k), nomP=P=>P.nom||"Projet à préciser";
+function dessinerProjets(){
+  const L=lireProjets(), vieux=new Map([...document.querySelectorAll(".passe li[data-cle]")].map(e=>[e.dataset.cle,e])), finie=P=>P.faites===P.nb, la=conv&&conv.projet, premier=!vieux.size;
+  const ligne=P=>{ let e=vieux.get(P.cle); if(!e){ e=un("li",premier?"":"entre"); e.dataset.cle=P.cle; const b=un("button","avance"); b.append(auto(un("b")),un("span"),auto(un("small")),un("i")); b.onclick=()=>ouvrirProjet(P.cle,true); e.append(b) }
+    const b=e.firstChild, [n,s,d,i]=b.children, c=P.sources[0].c; n.textContent=nomP(P); s.textContent=f("{0} sur {1}",P.faites,P.nb); s.setAttribute("aria-label",fait(P.faites,P.nb)); d.textContent=P.nom?"":c.titre||jour(c.debut); i.style.setProperty("--p",100*P.faites/P.nb+"%"); la===P.cle?b.setAttribute("aria-current","true"):b.removeAttribute("aria-current"); return e };
+  const poser=(z,l)=>{ const n=l.map(ligne); if(n.length!==z.children.length||n.some((e,i)=>e!==z.children[i])){ const foc=document.activeElement; z.replaceChildren(...n); if(foc&&z.contains(foc)) foc.focus() } }, F=L.filter(finie);
+  poser($("#projets"),L.filter(P=>!finie(P))); poser($("#projets-finis"),F); $("#s-projets").hidden=!L.length; $("#finis").hidden=!F.length; $("#n-finis").textContent="Terminés"+" ("+F.length+")"; if(F.some(P=>P.cle===la)) $("#finis").open=true;
+}
+const plis=new Map(); // thèmes ouverts ou fermés à la main dans la page d’un projet
+function ouvrirProjet(k,arrive){
+  const P=lireProjets().find(x=>x.cle===k); if(!P) return $("#b-accueil").onclick(); const T=new Map(), refs=new Map();
+  for(const {p} of P.sources) for(const t of p.themes) if(t.choisi===false){ t.idees.forEach(i=>i.prise=false); t.choisi=true }
+  for(const g of P.groupes){ const {t,i,p}=g[0], n=norme(t.nom); let x=T.get(n); if(!x) T.set(n,x={nom:t.nom,choisi:true,idees:[],vrais:new Map()}); x.idees.push(i); refs.set(i,g); for(const r of g) if(norme(r.t.nom)===n) x.vrais.set(r.t,r.p) }
+  for(const [n,x] of T){ x.idees=[...restes(x),...x.idees.filter(i=>i.faite)]; x.ouvert=plis.get(k+"/"+n)??restes(x).length>0; x.pli=k+"/"+n }
+  const memeLieu=conv&&conv.projet===k, h=$("#idees").scrollTop, c=P.sources[0].c, themes=[...T.values()].sort((a,b)=>!restes(a).length-!restes(b).length);
+  conv={id:"projet "+k,projet:k,P,refs,titre:P.nom,debut:c.debut,lignes:[],tri:{langue:E.reglages.langue_prompt,nb:0,projets:[{nom:P.nom,nouveau:!P.faites&&P.sources.every(s=>s.p.nouveau),themes}]}};
+  if(!memeLieu||arrive){ fige=false; choisi=0; pas=0; copies.clear() } onglet="idees"; vue(); if(arrive) dessinerIdees(true); $("#idees").scrollTop=memeLieu&&!arrive?h:0; majPrompt();
+}
+function reporter(){ // la page d’un projet montre les vraies idées : il reste à prévenir leurs doubles et leurs conversations
+  for(const [i,g] of conv.refs) for(const r of g){ r.i.prise=i.prise; if(i.faite) r.i.faite=i.faite; else delete r.i.faite; sale.add(r.c.id) }
+}
+function rayer(t,i,oui){ if(oui){ i.faite=Date.now(); i.prise=false } else { delete i.faite; i.prise=i.statut==="retenue"; if(i.prise&&!t.choisi){ t.idees.forEach(x=>x.prise=x===i); t.choisi=true } } touche() }
+function majBilan(){ const b=$("#bilan"); b.hidden=!conv||!conv.projet; if(b.hidden) return; const l=[...conv.refs.keys()], n=l.filter(i=>i.faite).length; b.firstChild.textContent=fait(n,l.length); b.lastChild.style.setProperty("--p",100*n/l.length+"%") }
+function renommer(p,t,x){ const autre=p.themes.find(y=>y!==t&&norme(y.nom)===norme(x)); if(autre){ autre.idees.push(...t.idees); autre.ouvert=true; p.themes.splice(p.themes.indexOf(t),1) } else t.nom=x }
 function etape(titre,texte,...b){ const d=un("div","etape"); d.append(un("h2","",titre)); if(texte) d.append(un("p","",texte)); if(b.length){ const g=un("div","rang"); g.append(...b); d.append(g) } return d }
 const bouton=(t,fait,c)=>{ const b=un("button",c===undefined?"gros":c,t); b.onclick=()=>fait(b); return b };
 const gratuit=(t,garder,c)=>bouton(t,()=>trierSite(garder),c);
@@ -391,24 +452,27 @@ function dessinerIdees(neuf){
     d.append(gestes()); if(tri.msg){ const m=un("blockquote","",tri.msg); m.setAttribute("role","alert"); d.append(m) } g.append(bouton("J’ai un abonnement",()=>{ regle({tri:"auto"}); trier() },"lien")); if(conv.tri) g.append(bouton("Annuler",()=>{ tri={etat:"",id:""}; dessinerIdees(); vueTri() },"lien")); d.append(g); return z.replaceChildren(d) }
   if(!conv.tri) return z.replaceChildren(conv.id===E.active?etape("Les idées se trieront à la fin","Pas besoin de rester sur un seul sujet : à la fin, Claude range chaque idée dans son thème. Tu peux aussi trier maintenant ce qui a déjà été dit.",...(conv.lignes.length?[bouton("Trier maintenant",trier)]:[])):etape("Les idées ne sont pas encore triées","",bouton("Trier les idées",trier)));
   if(!idees().length) return z.replaceChildren(etape("Aucune idée à construire dans cet appel","Tout le texte est dans l’onglet Conversation. Surligne une phrase pour dire à Claude qu’elle compte, puis relance le tri.",bouton("Retrier",trier)));
-  const G={fonction:"Nouvelle fonction",bug:"Bug",interface:"Interface",autre:"Autre"}; let k=0;
-  const carte=(p,t,i,n)=>{ const dedans=t.choisi&&i.prise, a=un("article","idee"+(dedans?" prise":"")+(neuf&&t.ouvert?" arrive":"")); a.style.setProperty("--i",k++); const d=un("div"), h=un("h3"), b=un("button"), bas=un("footer"); b.append(auto(un("span","mots",i.titre))); b.setAttribute("aria-pressed",dedans); b.title="Mettre dans le prompt, ou l’enlever"; h.append(b); d.append(h,auto(un("p","",i.detail)));
-    if(i.points.length){ const u=un("ul"); i.points.forEach(x=>{ const l=un("li"); l.append(auto(un("span","",x))); u.append(l) }); d.append(u) } i.questions.forEach(q=>d.append(un("p","question",f("À décider : {0}",q))));
-    bas.append(un("span","",G[i.genre])); if(i.statut==="a_decider") bas.append(un("span","","Pas encore tranché")); if(i.phrases.length) bas.append(bouton("Relire le passage",()=>relire(i.phrases),"lien")); bas.append(deplacer(p,t,i)); d.append(bas); a.append(un("b","",n||""),d);
-    b.onclick=()=>{ if(!t.choisi){ t.idees.forEach(x=>x.prise=x===i); t.choisi=true } else i.prise=!i.prise; if(i.prise) choisi=idees().indexOf(p); touche() }; return a };
+  const G={fonction:"Nouvelle fonction",bug:"Bug",interface:"Interface",autre:"Autre"}; let rang=0;
+  const carte=(p,t,i)=>{ const dedans=t.choisi&&i.prise, a=un("article","idee"+(dedans?" prise":"")+(i.faite?" faite":"")+(neuf&&t.ouvert?" arrive":"")); a.style.setProperty("--i",rang++); const d=un("div"), h=un("h3"), b=un("button"), bas=un("footer"), de=un("div","detail"), dd=un("div"); b.append(auto(un("span","mots",i.titre))); b.setAttribute("aria-pressed",dedans); b.title=i.faite?"Remettre à faire":"Mettre dans le prompt, ou l’enlever"; h.append(b); de.append(dd); d.append(h,de); dd.append(auto(un("p","",i.detail)));
+    if(i.points.length){ const u=un("ul"); i.points.forEach(x=>{ const l=un("li"); l.append(auto(un("span","",x))); u.append(l) }); dd.append(u) } i.questions.forEach(q=>dd.append(un("p","question",f("À décider : {0}",q))));
+    bas.append(un("span","",G[i.genre])); if(i.statut==="a_decider") bas.append(un("span","","Pas encore tranché")); if(i.phrases.length) bas.append(bouton("Relire le passage",async()=>{ if(conv.projet) await ouvrir(conv.refs.get(i)[0].c.id); relire(i.phrases) },"lien")); if(!conv.projet) bas.append(deplacer(p,t,i)); dd.append(bas);
+    let k=un("span"); if(i.statut!=="ecartee"){ k=un("input"); k.type="checkbox"; k.checked=!!i.faite; k.title=i.faite?"Remettre à faire":"Marquer comme fait"; k.setAttribute("aria-label","Marquer comme fait"); k.onchange=()=>rayer(t,i,k.checked) } a.append(k,d);
+    b.onclick=()=>{ if(i.faite) return rayer(t,i,false); if(!t.choisi){ t.idees.forEach(x=>x.prise=x===i); t.choisi=true } else i.prise=!i.prise; if(i.prise) choisi=idees().indexOf(p); touche() }; return a };
   const deplacer=(p,t,i)=>{ const s=un("select"); s.setAttribute("aria-label","Changer de thème"); s.add(new Option("Changer de thème","")); p.themes.forEach((x,n)=>{ if(x!==t) s.add(new Option(nomT(x),n)) }); s.add(new Option("Nouveau thème…","+")); s.onchange=()=>{ let v; if(s.value==="+") p.themes.push(v={nom:"",choisi:true,ouvert:true,idees:[]}); else v=p.themes[+s.value]; t.idees.splice(t.idees.indexOf(i),1); v.idees.push(i); v.ouvert=true; if(!t.idees.length) p.themes.splice(p.themes.indexOf(t),1); touche(true); const e=themeDom(v); if(s.value==="+") e.querySelector(".renomme").click(); else viser(e) }; return s };
-  const theme=(p,t)=>{ const s=un("section","theme"+(t.ouvert?" ouvert":"")), h=un("header"), b=un("button","tete-t"), v=vives(t), e=t.idees.filter(i=>i.statut==="ecartee"), c=un("div","corps"), d=un("div"); s.t=t; const resume=()=>t.ouvert?nbI(v.length):v.map(i=>i.titre).join(", ")||nbE(e.length); const r=un("span","",resume()); b.append(auto(un("b","",nomT(t))),auto(r)); b.setAttribute("aria-expanded",!!t.ouvert);
-    b.onclick=()=>{ t.ouvert=!t.ouvert; s.classList.toggle("ouvert",t.ouvert); b.setAttribute("aria-expanded",t.ouvert); r.textContent=resume(); garderTri() };
-    const nr=bouton("Renommer",()=>{ const n=auto(un("input","nom-t")); n.value=t.nom; n.maxLength=60; n.placeholder="Nom du thème"; n.setAttribute("aria-label","Nom du thème"); b.replaceWith(n); n.focus(); n.select(); let fini=false; const ok=garde=>{ if(fini) return; fini=true; const x=n.value.trim(); if(garde&&x){ const autre=p.themes.find(y=>y!==t&&norme(y.nom)===norme(x)); if(autre){ autre.idees.push(...t.idees); autre.ouvert=true; p.themes.splice(p.themes.indexOf(t),1) } else t.nom=x } touche(true) }; n.onblur=()=>ok(true); n.onkeydown=k=>{ if(k.key==="Enter") ok(true); if(k.key==="Escape") ok(false) } },"lien renomme");
-    const cp=bouton("Copier ce thème",async()=>{ const l=t.idees.filter(i=>i.prise); await copier(prompt(p,[{t,l:l.length?l:v}])); cp.textContent="Copié"; setTimeout(()=>cp.textContent="Copier ce thème",1800) },"lien"); cp.disabled=!v.length; cp.title="Copie un prompt avec ce thème seulement";
-    h.append(b,nr,cp); v.forEach((i,n)=>d.append(carte(p,t,i,n+1))); if(e.length){ const x=un("details","non"); x.append(un("summary","",nbE(e.length)),...e.map(i=>carte(p,t,i))); d.append(x) } c.append(d); s.append(h,c); return s };
+  const v0=t=>vives(t).length>0&&!restes(t).length; // tout est fait
+  const theme=(p,t)=>{ const s=un("section","theme"+(t.ouvert?" ouvert":"")+(v0(t)?" finie":"")), h=un("header"), b=un("button","tete-t"), v=vives(t), e=t.idees.filter(i=>i.statut==="ecartee"), c=un("div","corps"), d=un("div"); s.t=t; const resume=()=>{ const n=v.filter(i=>i.faite).length; return n&&(t.ouvert||n===v.length)?fait(n,v.length):t.ouvert?nbI(v.length):restes(t).map(i=>i.titre).join(", ")||nbE(e.length) }; const r=un("span","",resume()); s.maj=()=>{ r.textContent=resume(); s.classList.toggle("finie",v0(t)); cp.disabled=!restes(t).length }; b.append(auto(un("b","",nomT(t))),auto(r)); b.setAttribute("aria-expanded",!!t.ouvert);
+    b.onclick=()=>{ t.ouvert=!t.ouvert; s.classList.toggle("ouvert",t.ouvert); b.setAttribute("aria-expanded",t.ouvert); r.textContent=resume(); if(conv.projet) plis.set(t.pli,t.ouvert); else garderTri() };
+    const nr=bouton("Renommer",()=>{ const n=auto(un("input","nom-t")); n.value=t.nom; n.maxLength=60; n.placeholder="Nom du thème"; n.setAttribute("aria-label","Nom du thème"); b.replaceWith(n); n.focus(); n.select(); let fini=false; const ok=garde=>{ if(fini) return; fini=true; const x=n.value.trim(); if(garde&&x){ if(conv.projet){ for(const [v,q] of t.vrais) renommer(q,v,x); garderTri(); plis.set(conv.projet+"/"+norme(x),true); return ouvrirProjet(conv.projet) } renommer(p,t,x) } touche(true) }; n.onblur=()=>ok(true); n.onkeydown=k=>{ if(k.key==="Enter") ok(true); if(k.key==="Escape") ok(false) } },"lien renomme");
+    const cp=bouton("Copier ce thème",async()=>{ const l=t.idees.filter(i=>i.prise); await copier(prompt(p,[{t,l:l.length?l:restes(t)}])); cp.textContent="Copié"; setTimeout(()=>cp.textContent="Copier ce thème",1800) },"lien"); cp.disabled=!restes(t).length; cp.title="Copie un prompt avec ce thème seulement";
+    h.append(b,nr,cp); v.forEach(i=>d.append(carte(p,t,i))); if(e.length){ const x=un("details","non"); x.append(un("summary","",nbE(e.length)),...e.map(i=>carte(p,t,i))); d.append(x) } c.append(d); s.append(h,c); return s };
+  if(conv.projet){ const s=un("section","projet"), p=idees()[0]; s.append(...p.themes.map(t=>theme(p,t))); return z.replaceChildren(s) }
   z.replaceChildren(...idees().map((p,x)=>{ const s=un("section","projet"), t=auto(un("input")); t.value=p.nom; t.placeholder="Projet à préciser"; t.maxLength=80; t.spellcheck=false; t.setAttribute("aria-label","Nom du projet"); t.oninput=()=>{ p.nom=t.value; choisi=x; garderTri(); if(!fige) majPrompt() }; t.onkeydown=e=>{ if(e.key==="Enter") t.blur() }; s.append(t,...p.themes.map(t=>theme(p,t))); return s }));
 }
 const themeDom=t=>[...document.querySelectorAll(".theme")].find(e=>e.t===t), viser=e=>{ if(!e) return; e.scrollIntoView({block:"nearest"}); e.classList.add("vise"); setTimeout(()=>e.classList.remove("vise"),1700) };
 function touche(structure){ // un choix a changé : idées surlignées, prompt et enregistrement suivent
-  copies.clear(); fige=false; garderTri(); if(structure){ const h=$("#idees").scrollTop; dessinerIdees(); $("#idees").scrollTop=h } else for(const e of document.querySelectorAll(".theme")) [...e.querySelectorAll(".idee")].forEach((a,n)=>{ const l=[...vives(e.t),...e.t.idees.filter(i=>i.statut==="ecartee")], on=e.t.choisi&&l[n].prise; a.classList.toggle("prise",on); a.querySelector("h3 button").setAttribute("aria-pressed",on) }); vueTri(); majPrompt() }
+  copies.clear(); fige=false; garderTri(); if(structure){ const h=$("#idees").scrollTop; dessinerIdees(); $("#idees").scrollTop=h } else for(const e of document.querySelectorAll(".theme")) e.maj(),[...e.querySelectorAll(".idee")].forEach((a,n)=>{ const l=[...vives(e.t),...e.t.idees.filter(i=>i.statut==="ecartee")], i=l[n], on=e.t.choisi&&i.prise, b=a.querySelector("h3 button"), k=a.firstChild; a.classList.toggle("prise",on); a.classList.toggle("faite",!!i.faite); b.setAttribute("aria-pressed",on); b.title=i.faite?"Remettre à faire":"Mettre dans le prompt, ou l’enlever"; if(k.type){ k.checked=!!i.faite; k.title=i.faite?"Remettre à faire":"Marquer comme fait" } }); vueTri(); majBilan(); majPrompt() }
 function relire(ids){ montrer("texte"); const e=ids.map(i=>document.querySelector(`.ligne[data-id="${i}"]`)).filter(Boolean); if(!e.length) return; e[0].scrollIntoView({block:"center"}); e.forEach(x=>{ x.classList.remove("vue"); void x.offsetWidth; x.classList.add("vue"); setTimeout(()=>x.classList.remove("vue"),2500) }) }
-function vueTri(){ const c=conv, n=idees().reduce((a,p)=>a+toutes(p).filter(i=>i.statut!=="ecartee").length,0), b=$("#b-trier"); $("#o-idees").replaceChildren("Idées"+(n?` (${n})`:"")); $("#o-texte").replaceChildren("Conversation"); for(const o of ["idees","texte"]){ const t=$("#o-"+o); t.setAttribute("aria-selected",onglet===o); if(onglet===o) t.append(un("i")) }
+function vueTri(){ const c=conv, n=idees().reduce((a,p)=>a+toutes(p).filter(i=>i.statut!=="ecartee").length,0), b=$("#b-trier"); if(c&&c.projet) return; $("#o-idees").replaceChildren("Idées"+(n?` (${n})`:"")); $("#o-texte").replaceChildren("Conversation"); for(const o of ["idees","texte"]){ const t=$("#o-"+o); t.setAttribute("aria-selected",onglet===o); if(onglet===o) t.append(un("i")) }
   b.hidden=!c||!c.lignes.length||finition||tri.etat==="en_cours"||(onglet==="idees"&&(!c.tri||tri.etat==="site"&&tri.id===c.id)); b.textContent=c&&c.tri?(c.lignes.length>c.tri.nb?"Retrier avec la suite":sansTheme()?"Ranger par thème":"Retrier"):"Trier les idées" }
 function montrer(o){ onglet=o; $("#idees").hidden=!conv||o!=="idees"; $("#texte").hidden=!conv||o!=="texte"; if(o==="idees") dessinerIdees(); vueTri() }
 $("#o-idees").onclick=()=>montrer("idees"); $("#o-texte").onclick=()=>montrer("texte"); $("#b-trier").onclick=trier;
@@ -423,7 +487,7 @@ let pas=0, mode="un"; const copies=new Set(); // copies : thèmes déjà copiés
 const net=t=>(/^(ja|zh)/.test(UI)?t.replace(/ +([「“])/g,"$1").replace(/([」”]) +/g,"$1").replace(/ {2,}/g,""):t).replace(/ +([.,。।])/g,"$1").replace(/ {2,}/g," ").trim(), g2=x=>{ const [a,b]="Copier « {0} »".split("{0}"); return (a.match(/[«»“”„‟"「」『』‹›]\s*$/)?.[0]||"")+x+(b.match(/^\s*[«»“”„‟"「」『』‹›]/)?.[0]||"") };
 if(!T[UI]) T[UI]={evol:n=>net(f("Je veux faire évoluer mon projet {0}.",n)),neuf:n=>net(f("Je veux créer un nouveau projet {0}.",n)),theme:(t,n)=>net(f("Je veux travailler sur le thème {0} de mon projet {1}.",t,n)),g:g2,liste:k=>k>1?"Voici les idées retenues, dans l’ordre où je veux les faire.":"Voici l’idée retenue.",genre:{bug:" ("+"bug à corriger"+")",interface:" ("+(UI==="de"?"Interface":"Interface".toLowerCase())+")"},q:"À décider : {0}",avant:"Avant de coder :",reste:l=>f("Reste sur ce thème. Les autres viendront dans une autre demande : {0}.",l.join(", ")),code:"Regarde le code du projet et dis-moi en quelques lignes ce que tu as compris.",rien:"Dis-moi en quelques lignes ce que tu as compris et quelles technologies tu conseilles.",qs:"Pose-moi les questions marquées « À décider », et seulement celles qui te bloquent en plus.",bug:"Pour un bug, trouve d’abord la cause et explique-la-moi.",maq:"Pour ce qui se voit à l’écran, montre-moi une maquette avant.",plan:"Propose un plan court, puis attends mon accord avant de modifier des fichiers."};
 function prompt(p,L){ // L : les thèmes à écrire, chacun avec ses idées
-  const l=L.flatMap(x=>x.l); if(!l.length) return ""; const t=T[conv.tri.langue]||T[UI], n=p.nom.trim()?t.g(p.nom.trim()):"", seul=!conv.lignes.some(x=>x.qui!=="moi"), un1=L.length===1&&L[0].t.nom.trim(), autres=un1?p.themes.filter(x=>x!==L[0].t&&x.nom.trim()&&vives(x).length).map(x=>x.nom.trim()):[];
+  const l=L.flatMap(x=>x.l); if(!l.length) return ""; const t=T[conv.tri.langue]||T[UI], n=p.nom.trim()?t.g(p.nom.trim()):"", seul=conv.projet?conv.P.sources.every(s=>s.c.seul):!conv.lignes.some(x=>x.qui!=="moi"), un1=L.length===1&&L[0].t.nom.trim(), autres=un1?p.themes.filter(x=>x!==L[0].t&&x.nom.trim()&&restes(x).length).map(x=>x.nom.trim()):[];
   const o=[un1?t.theme(t.g(un1),n,p.nouveau):(p.nouveau?t.neuf:t.evol)(n),t.liste(l.length,seul,L.length>1),""]; let k=0;
   for(const x of L){ if(L.length>1) o.push("## "+nomT(x.t),""); for(const i of x.l){ const r=l.length>1?"   ":""; o.push((l.length>1?++k+". ":"")+i.titre+(t.genre[i.genre]||""),r+i.detail,...i.points.map(y=>r+"- "+y),...i.questions.map(y=>r+f(t.q,y)),"") } }
   o.push(t.avant); if(autres.length) o.push("- "+t.reste(autres)); o.push("- "+(p.nouveau?t.rien:t.code)); if(l.some(i=>i.questions.length)) o.push("- "+t.qs); if(l.some(i=>i.genre==="bug")) o.push("- "+t.bug); if(l.some(i=>i.genre==="interface")) o.push("- "+t.maq); o.push("- "+t.plan); return o.join("\n");
@@ -432,12 +496,12 @@ function coche(nom,nb,etat,fait,c){ const l=un("label",c||""), i=un("input"); i.
 function majPrompt(force,glisse){
   if(force) fige=false; const P=idees(), b=$("#base"), r=$("#b-base"), c=$("#choix"); if(!P[choisi]) choisi=0; const p=P[choisi];
   c.hidden=P.length<2; c.replaceChildren(...P.map((q,x)=>{ const k=bouton(q.nom.trim()||"Projet à préciser",()=>{ choisi=x; pas=0; copies.clear(); fige=false; majPrompt() },""); k.setAttribute("aria-pressed",x===choisi); return k }));
-  const L=p?lot(p):[], th=p?p.themes.filter(t=>t.idees.length):[], par=mode==="par"&&L.length>1; pas=Math.max(0,Math.min(pas,L.length-1));
+  const L=p?lot(p):[], th=p?p.themes.filter(t=>restes(t).length||t.idees.length&&!vives(t).length):[], par=mode==="par"&&L.length>1; pas=Math.max(0,Math.min(pas,L.length-1));
   const z=$("#coches"), foc=[...z.querySelectorAll("input")].indexOf(document.activeElement); z.hidden=th.length<2;
-  z.replaceChildren(...(th.length<2?[]:[coche("Tout","",L.length===0?false:th.every(t=>L.some(x=>x.t===t))?true:null,on=>{ th.forEach(t=>{ t.choisi=on; if(on&&!t.idees.some(i=>i.prise)) vives(t).forEach(i=>i.prise=true) }); touche() },"tout"),...th.map(t=>{ const x=L.find(y=>y.t===t), n=x?x.l.length:0, v=vives(t).length; return coche(nomT(t),par&&copies.has(t)?"Copié":n&&n<v?f("{0} sur {1}",n,v):nbI(n||v),n>0,on=>{ t.choisi=on; if(on&&!t.idees.some(i=>i.prise)) (v?vives(t):t.idees).forEach(i=>i.prise=true); touche() }) })])); if(foc>=0) z.querySelectorAll("input")[foc]?.focus();
+  z.replaceChildren(...(th.length<2?[]:[coche("Tout","",L.length===0?false:th.every(t=>L.some(x=>x.t===t))?true:null,on=>{ th.forEach(t=>{ t.choisi=on; if(on&&!t.idees.some(i=>i.prise)) restes(t).forEach(i=>i.prise=true) }); touche() },"tout"),...th.map(t=>{ const x=L.find(y=>y.t===t), n=x?x.l.length:0, v=restes(t).length; return coche(nomT(t),par&&copies.has(t)?"Copié":n&&n<v?f("{0} sur {1}",n,v):nbI(n||v),n>0,on=>{ t.choisi=on; if(on&&!t.idees.some(i=>i.prise)) (v?restes(t):t.idees).forEach(i=>i.prise=true); touche() }) })])); if(foc>=0) z.querySelectorAll("input")[foc]?.focus();
   $("#mode").hidden=L.length<2; $("#mode").querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",(x.dataset.m==="par")===par)); $("#pas").hidden=!par; if(par){ $("#pas-nom").textContent="\u2068"+nomT(L[pas].t)+"\u2069, "+f("{0} sur {1}",pas+1,L.length); $("#pas-av").disabled=pas===0; $("#pas-ap").disabled=pas===L.length-1 }
   const n=par?L[pas].l.length:L.reduce((a,x)=>a+x.l.length,0), s=$("#sortie"); if(!fige){ const h=s.scrollTop; s.value=p?prompt(p,par?[L[pas]]:L):""; s.scrollTop=glisse?0:h; if(glisse){ s.classList.remove("glisse"); void s.offsetWidth; s.classList.add("glisse") } }
-  s.placeholder=P.length?"Coche un thème ou clique une idée pour la mettre dans le prompt.":"Le prompt s’écrit ici une fois les idées triées."; b.replaceChildren(); r.textContent="Repartir des idées"; r.hidden=!fige;
+  const V=P.flatMap(q=>q.themes.flatMap(vives)); s.placeholder=V.length&&V.every(i=>i.faite)?fait(V.length,V.length):P.length?"Coche un thème ou clique une idée pour la mettre dans le prompt.":"Le prompt s’écrit ici une fois les idées triées."; b.replaceChildren(); r.textContent="Repartir des idées"; r.hidden=!fige;
   if(fige) b.textContent="Modifié à la main"; else if(n) b.append(un("mark","",nbI(n))); const k=$("#b-copier"); k.disabled=!s.value.trim(); if(!k.classList.contains("fait")) k.textContent=par?f("Copier « {0} »",nomT(L[pas].t)):"Copier le prompt";
 }
 $("#mode").onclick=e=>{ const m=e.target.dataset?.m; if(!m||m===mode) return; mode=m; pas=0; copies.clear(); fige=false; majPrompt(false,true) };
@@ -467,17 +531,17 @@ function dessiner(neuf){
   for(const x of conv?conv.lignes:[]){ const k=x.qui+(x.nom||""); if(k!==q){ q=k; t=un("div","tour "+x.qui); const c=un("div"), h=un("h3","",x.qui==="moi"?nom():x.nom||"Amis"); if(x.nom) h.style.setProperty("--h",[168,45,345,285,230,315][gens.indexOf(x.nom)%6]); t.append(h,c); z.append(t); t=c } t.append(domLigne(x,x.id===neuf)) }
   if(neuf&&enBas) b.scrollTop=b.scrollHeight;
 }
-function dessinerListe(){
+function dessinerListe(){ dessinerProjets();
   const u=$("#liste"); u.replaceChildren(); $("#aucune").hidden=E.conversations.length>0;
   for(const c of E.conversations){ const li=un("li"), b=un("button"); b.append(auto(un("b","",c.titre||jour(c.debut))),un("span","",c.id===E.active?(finition?"Je termine d’écrire…":"En cours"):(c.titre?jour(c.debut)+", ":"")+(c.nb===1?"1 phrase":f("{0} phrases",c.nb)))); if(conv&&conv.id===c.id) b.setAttribute("aria-current","true"); b.onclick=()=>ouvrir(c.id); li.append(b); u.append(li) }
 }
-async function ouvrir(id){ conv=await api("conversation?id="+encodeURIComponent(id)); ranger(conv.tri); fige=false; choisi=0; pas=0; copies.clear(); onglet=id===E.active&&!conv.tri&&tri.id!==id?"texte":"idees"; vue(); dessiner(); $("#idees").scrollTop=0; if(id===E.active) $("#texte").scrollTop=1e9; else $("#texte").scrollTop=0; majPrompt() }
+async function ouvrir(id){ await envoyer(); const c=await api("conversation?id="+encodeURIComponent(id)); if(S.has(id)) c.tri=S.get(id).tri; else ranger(c.tri); conv=c; fige=false; choisi=0; pas=0; copies.clear(); onglet=id===E.active&&!conv.tri&&tri.id!==id?"texte":"idees"; vue(); dessiner(); $("#idees").scrollTop=0; if(id===E.active) $("#texte").scrollTop=1e9; else $("#texte").scrollTop=0; majPrompt() }
 
 /* ---------- vues ---------- */
 function vue(){
   const m=E.modele, vide=!conv; $("#appli").classList.toggle("ecoute",ecoute()); $("#appli").classList.toggle("seul",E.sources.amis==="seul"); document.title=ecoute()?"● "+"Parlote écoute":"Parlote";
-  $("#accueil").hidden=!vide; $("#onglets").hidden=vide; montrer(onglet); $("#titre").hidden=vide; $("#b-suppr").hidden=vide||conv.id===E.active; $("#tete").hidden=vide&&!ecoute();
-  if(conv){ if(document.activeElement!==$("#titre")) $("#titre").value=conv.titre; $("#titre").placeholder=jour(conv.debut) }
+  $("#accueil").hidden=!vide; $("#onglets").hidden=vide||!!conv.projet; majBilan(); montrer(conv&&conv.projet?"idees":onglet); $("#titre").hidden=vide; $("#b-suppr").hidden=vide||!!conv.projet||conv.id===E.active; $("#tete").hidden=vide&&!ecoute();
+  if(conv){ if(document.activeElement!==$("#titre")) $("#titre").value=conv.titre; $("#titre").placeholder=conv.projet?"Projet à préciser":jour(conv.debut); $("#titre").setAttribute("aria-label",conv.projet?"Nom du projet":"Titre de la conversation") }
   const b=$("#b-ecoute"); b.classList.toggle("stop",ecoute()); b.disabled=finition||!m.present; if(finition) b.textContent="Je termine d’écrire…"; else if(!ecoute()) b.textContent="Commencer à noter"; else tic();
   $("#n-moi").textContent=nom(); dessinerListe(); avis(); if(vide) accueil(); enCours();
 }
@@ -530,8 +594,9 @@ const demarrer=async seul=>{ $("#d-accord").close(); RB.length=0; await api("dem
 $("#b-ecoute").onclick=()=>{ if(ecoute()){ api("arreter",{}) } else demander() };
 $("#b-accueil").onclick=()=>{ if(!conv||!E) return; $("#titre").blur(); conv=null; fige=false; choisi=0; pas=0; copies.clear(); vue(); majPrompt() };
 $("#b-suppr").onclick=()=>$("#d-suppr").showModal();
-$("#b-suppr-oui").onclick=async()=>{ const id=conv.id; $("#d-suppr").close(); await api("conversation",{id,supprimer:true}); E.conversations=E.conversations.filter(c=>c.id!==id); conv=null; fige=false; vue(); majPrompt() };
-let tt; $("#titre").oninput=()=>{ conv.titre=$("#titre").value; const c=E.conversations.find(x=>x.id===conv.id); if(c) c.titre=conv.titre; dessinerListe(); clearTimeout(tt); const id=conv.id,v=conv.titre; tt=setTimeout(()=>api("conversation",{id,titre:v}),400) }; $("#titre").onkeydown=e=>{ if(e.key==="Enter") e.target.blur() };
+$("#b-suppr-oui").onclick=async()=>{ const id=conv.id; $("#d-suppr").close(); await api("conversation",{id,supprimer:true}); E.conversations=E.conversations.filter(c=>c.id!==id); S.delete(id); sale.delete(id); conv=null; fige=false; vue(); majPrompt() };
+let tt; $("#titre").onblur=()=>{ if(!conv||!conv.projet) return; const v=$("#titre").value.trim(), P=conv.P; if(v===P.nom) return; if(!v) return $("#titre").value=P.nom; const k=norme(v), {c,p}=P.sources[0]; for(const s of P.sources){ s.p.nom=v; sale.add(s.c.id) } clearTimeout(ts); ts=setTimeout(envoyer,300); ouvrirProjet(k||cleP(c,p,c.tri.projets.indexOf(p))) }; // un nom déjà pris réunit les deux projets
+$("#titre").oninput=()=>{ if(conv.projet) return; conv.titre=$("#titre").value; const c=E.conversations.find(x=>x.id===conv.id); if(c) c.titre=conv.titre; if(S.has(conv.id)) S.get(conv.id).titre=conv.titre; dessinerListe(); clearTimeout(tt); const id=conv.id,v=conv.titre; tt=setTimeout(()=>api("conversation",{id,titre:v}),400) }; $("#titre").onkeydown=e=>{ if(e.key==="Enter") e.target.blur() };
 document.querySelectorAll("[data-ferme]").forEach(b=>b.onclick=()=>b.closest("dialog").close());
 document.querySelectorAll("dialog").forEach(d=>d.addEventListener("click",e=>{ if(e.target===d){ const r=d.getBoundingClientRect(); if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom) d.close() } }));
 
@@ -590,7 +655,7 @@ function recu(e){
   if(e.type==="moteur"){ E.moteur=e; avis(); enCours(); return }
   if(e.type==="modele"){ E.modele=e.modele; vue(); return }
 }
-async function etat(){ const n=await api("etat"); const a=conv&&conv.id; E=n; const c=E.conversations.find(x=>x.id===E.active); E.debut=c?c.debut:0; if(!$("#d-reg").open) remplir(); const id=a&&E.conversations.some(x=>x.id===a)?a:E.active; if(id) await ouvrir(id); else { conv=null; vue(); majPrompt() } }
+async function etat(){ await envoyer(); const [n,l]=await Promise.all([api("etat"),api("projets")]); const a=conv&&conv.id, k=conv&&conv.projet; E=n; S=new Map(l.map(c=>{ c.vu=JSON.stringify(c.tri); ranger(c.tri); return [c.id,c] })); const c=E.conversations.find(x=>x.id===E.active); E.debut=c?c.debut:0; if(!$("#d-reg").open) remplir(); if(k&&!E.active) return ouvrirProjet(k); const id=a&&E.conversations.some(x=>x.id===a)?a:E.active; if(id) await ouvrir(id); else { conv=null; vue(); majPrompt() } }
 function brancher(){ const flux=new EventSource("/api/flux?cle="+encodeURIComponent(cle||"")); flux.onopen=()=>etat().catch(()=>{}); flux.onmessage=e=>{ if(E) recu(JSON.parse(e.data)) }; flux.onerror=()=>{ if(flux.readyState===2) setTimeout(brancher,1500) } }
 addEventListener("beforeunload",e=>{ if(E&&E.active&&!recharge) e.preventDefault() }); addEventListener("resize",ruban);
 const pied=()=>{ const p=$("#pied"); p.classList.remove("court"); const a=p.firstElementChild.getBoundingClientRect(), z=p.lastElementChild.getBoundingClientRect(); p.classList.toggle("court",a.width+z.width+12>p.clientWidth-36) }; addEventListener("resize",pied); document.fonts.ready.then(pied); // pas la place : le cœur seul

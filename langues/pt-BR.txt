@@ -138,6 +138,11 @@ Texto do prompt
 Copiar o prompt
 Tudo
 {0} de {1}
+Projetos
+Concluídos
+Feito: {0} de {1}
+Marcar como feito
+Voltar para pendente
 Marque um tema ou clique em uma ideia para colocá-la no prompt.
 O prompt aparece aqui quando as ideias estiverem organizadas.
 Recomeçar pelas ideias

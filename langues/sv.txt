@@ -138,6 +138,11 @@ Promptens text
 Kopiera prompten
 Allt
 {0} av {1}
+Projekt
+Avslutade
+Klart: {0} av {1}
+Markera som klart
+Markera som ej klart
 Bocka för ett tema eller klicka på en idé för att lägga den i prompten.
 Prompten visas här när idéerna är sorterade.
 Börja om från idéerna

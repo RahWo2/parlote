@@ -138,6 +138,11 @@ Tekst promptu
 Kopiuj prompt
 Wszystko
 {0} z {1}
+Projekty
+Ukończone
+Zrobione: {0} z {1}
+Oznacz jako zrobione
+Przywróć do zrobienia
 Zaznacz temat albo kliknij pomysł, żeby dodać go do promptu.
 Prompt pojawi się tutaj, gdy pomysły będą uporządkowane.
 Zacznij znowu od pomysłów

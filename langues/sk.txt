@@ -138,6 +138,11 @@ Text promptu
 Kopírovať prompt
 Všetko
 {0} z {1}
+Projekty
+Dokončené
+Hotovo: {0} z {1}
+Označiť ako hotové
+Vrátiť medzi nehotové
 Zaškrtni tému alebo klikni na nápad a pridaj ho do promptu.
 Prompt sa tu objaví, keď budú nápady roztriedené.
 Začať znova od nápadov

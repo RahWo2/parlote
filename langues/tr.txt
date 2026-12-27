@@ -138,6 +138,11 @@ Sonraki konu
 İstemi kopyala
 Hepsi
 {0} / {1}
+Projeler
+Tamamlananlar
+Yapıldı: {0} / {1}
+Yapıldı olarak işaretle
+Yapılmadı olarak işaretle
 İsteme eklemek için bir konuyu işaretle veya bir fikre tıkla.
 Fikirler sıralanınca istem burada görünür.
 Yeniden fikirlerden başla
