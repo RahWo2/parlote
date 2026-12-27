@@ -10,12 +10,12 @@
 @@POLICES@@
 :root{--ui:Bricolage,system-ui,sans-serif;--texte:Literata,Georgia,serif;
   --fond:#e9eef3; --marge:#dbe3eb; --feuille:#f6f9fb; --encre:#14213b; --doux:#54627d; --trait:#c3cfdb;
-  --moi:#3a49c4; --amis:#08705d; --fluo:#ffe14a; --sur-fluo:#14213b; --rouge:#c9283a; --vl:.5; --action:#14213b; --sur-action:#f6f9fb;
+  --moi:#3a49c4; --voix:#d6a400; --voix-t:#7a5e00; --amis:#08705d; --fluo:#ffe14a; --sur-fluo:#14213b; --rouge:#c9283a; --vl:.5; --action:#14213b; --sur-action:#f6f9fb;
   color-scheme:light;
 }
 @media (prefers-color-scheme:dark){:root{
   --fond:#18233a; --marge:#121b2e; --feuille:#1f2c47; --encre:#e8eef7; --doux:#a3b2cb; --trait:#34435f;
-  --moi:#a9b6ff; --amis:#62d6b8; --fluo:#ffe14a; --sur-fluo:#14213b; --rouge:#ff6b78; --vl:.82; --action:#e8eef7; --sur-action:#14213b;
+  --moi:#a9b6ff; --voix:#ffe14a; --voix-t:#ffe14a; --amis:#62d6b8; --fluo:#ffe14a; --sur-fluo:#14213b; --rouge:#ff6b78; --vl:.82; --action:#e8eef7; --sur-action:#14213b;
   color-scheme:dark;
 }}
 *{box-sizing:border-box}
@@ -66,14 +66,14 @@ button:disabled{cursor:default;opacity:.5}
 .ecoute .voix{height:92px}
 .voix canvas{position:absolute;left:28px;right:28px;top:6px;width:calc(100% - 56px);height:80px}
 .voix span{position:absolute;inset-inline-start:28px;font-weight:620;font-size:13px;background:linear-gradient(90deg,var(--fond) 70%,transparent);padding-inline-end:18px}
-.voix .vm{top:14px;color:var(--moi)} .voix .va{bottom:18px;color:var(--amis)}
+.voix .vm{top:14px;color:var(--voix-t)} .voix .va{bottom:18px;color:var(--amis)}
 .avis{margin:0 28px;padding:9px 12px;border-inline-start:3px solid var(--fluo);background:var(--feuille);font-size:14px}
 .avis+.avis{margin-top:6px}
 
 .texte{flex:1;overflow:auto;padding:12px 28px 60px;scroll-behavior:smooth}
 .tour{display:grid;grid-template-columns:62px minmax(0,66ch);column-gap:18px;margin:0 0 14px}
 .tour>h3{margin:0;font-size:14px;font-weight:650;text-align:end;line-height:28px}
-.tour.moi>h3{color:var(--moi)} .tour.amis>h3{color:var(--amis)}
+.tour.moi>h3{color:var(--voix-t)} .tour.amis>h3{color:var(--amis)}
 .noms .tour{grid-template-columns:96px minmax(0,66ch)} .noms .tour>h3{overflow-wrap:anywhere;line-height:20px;padding-top:4px} .noms+.encours{padding-inline-start:114px}
 .tour>h3[style]{color:oklch(var(--vl) .13 var(--h))}
 .ligne{position:relative;font:400 17px/28px var(--texte);padding-inline-end:0;cursor:pointer}
@@ -464,7 +464,7 @@ function domLigne(x,neuve){
 const noms=c=>[...new Set(c.lignes.filter(x=>x.nom).map(x=>x.nom))];
 function dessiner(neuf){
   const z=$("#tours"), b=$("#texte"), enBas=b.scrollHeight-b.scrollTop-b.clientHeight<90, gens=conv?noms(conv):[]; z.replaceChildren(); z.classList.toggle("noms",gens.length>0); let q="",t;
-  for(const x of conv?conv.lignes:[]){ const k=x.qui+(x.nom||""); if(k!==q){ q=k; t=un("div","tour "+x.qui); const c=un("div"), h=un("h3","",x.qui==="moi"?nom():x.nom||"Amis"); if(x.nom) h.style.setProperty("--h",[168,45,345,100,215,300][gens.indexOf(x.nom)%6]); t.append(h,c); z.append(t); t=c } t.append(domLigne(x,x.id===neuf)) }
+  for(const x of conv?conv.lignes:[]){ const k=x.qui+(x.nom||""); if(k!==q){ q=k; t=un("div","tour "+x.qui); const c=un("div"), h=un("h3","",x.qui==="moi"?nom():x.nom||"Amis"); if(x.nom) h.style.setProperty("--h",[168,45,345,285,230,315][gens.indexOf(x.nom)%6]); t.append(h,c); z.append(t); t=c } t.append(domLigne(x,x.id===neuf)) }
   if(neuf&&enBas) b.scrollTop=b.scrollHeight;
 }
 function dessinerListe(){
@@ -519,7 +519,7 @@ setInterval(tic,1000);
 /* ---------- ruban des voix ---------- */
 const RB=[]; function ruban(){ const c=$("#ruban"), w=c.clientWidth, h=c.clientHeight; if(!w||!ecoute()) return; const r=devicePixelRatio||1; if(c.width!==Math.round(w*r)){c.width=Math.round(w*r);c.height=Math.round(h*r)} const g=c.getContext("2d"), s=getComputedStyle(document.documentElement); g.setTransform(r,0,0,r,0,0); g.clearRect(0,0,w,h);
   const pas=5, n=Math.floor((w-64)/pas), y=h/2; g.fillStyle=s.getPropertyValue("--trait"); g.fillRect(64,y-.5,w-64,1);
-  for(let i=0;i<Math.min(n,RB.length);i++){ const q=RB[RB.length-1-i], x=w-(i+1)*pas; for(const [v,on,k,d] of [[q.m,q.mp,"--moi",-1],[q.a,q.ap,"--amis",1]]){ const l=on?3+v*(y-6):v>.05?2:0; if(!l) continue; g.globalAlpha=on?1:.35; g.fillStyle=s.getPropertyValue(k); g.beginPath(); g.roundRect(x,d<0?y-2-l:y+2,3,l,1.5); g.fill() } } g.globalAlpha=1 }
+  for(let i=0;i<Math.min(n,RB.length);i++){ const q=RB[RB.length-1-i], x=w-(i+1)*pas; for(const [v,on,k,d] of [[q.m,q.mp,"--voix",-1],[q.a,q.ap,"--amis",1]]){ const l=on?3+v*(y-6):v>.05?2:0; if(!l) continue; g.globalAlpha=on?1:.35; g.fillStyle=s.getPropertyValue(k); g.beginPath(); g.roundRect(x,d<0?y-2-l:y+2,3,l,1.5); g.fill() } } g.globalAlpha=1 }
 
 /* ---------- écoute ---------- */
 const MSG={en:"I have an app that writes down what we say to sort our ideas. The audio stays on my PC and isn\u2019t kept, but the text is sent to Claude, an AI. Are you all OK with that?",fr:"J\u2019ai une appli qui écrit ce qu\u2019on dit pour trier nos idées. Le son reste sur mon PC et n\u2019est pas gardé, mais le texte est envoyé à Claude, une IA. Vous êtes d\u2019accord ?"}; MSG[UI]="J’ai une appli qui écrit ce qu’on dit pour trier nos idées. Le son reste sur mon PC et n’est pas gardé, mais le texte est envoyé à Claude, une IA. Vous êtes d’accord ?"; const autreL=UI==="en"?"fr":"en"; let ml=UI;
