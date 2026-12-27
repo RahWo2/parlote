@@ -167,6 +167,7 @@ Moje imię w notatkach
 Zamknij
 Otwórz folder z notatkami
 Wesprzyj Parlote
+Wesprzyj
 
 Bot Discorda
 Dołącza do twojego kanału głosowego i odbiera głos każdej osoby osobno. Nie może wejść do rozmów prywatnych.

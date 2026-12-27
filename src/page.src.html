@@ -41,10 +41,10 @@ button:disabled{cursor:default;opacity:.5}
 .liste b{display:block;font-weight:560;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .liste span{font-size:13px;color:var(--doux)}
 .passe .rien{padding:0 18px;color:var(--doux);font-size:14px}
-.passe footer{padding:10px 18px 0;margin-top:auto}
+.passe footer{padding:10px 18px 0;margin-top:auto;display:flex;align-items:center;gap:12px;white-space:nowrap} .passe footer.court .soutien span{display:none}
 .lien{color:var(--doux);text-decoration:underline;text-underline-offset:3px;text-decoration-color:var(--trait);font-size:14px}
 .lien:hover{color:var(--encre);text-decoration-color:currentColor}
-.soutien{display:inline-flex;align-items:center;gap:6px;margin-inline-start:auto;color:var(--doux);font-size:14px;transition:color .25s} .soutien:hover,.soutien:focus-visible{color:var(--encre)}
+.soutien{display:inline-flex;align-items:center;gap:6px;margin-inline-start:auto;color:var(--doux);font-size:14px;padding:1px 0 3px;transition:color .25s} .soutien:hover,.soutien:focus-visible{color:var(--encre)}
 .soutien svg{width:17px;height:17px;overflow:visible} .soutien .trait{fill:none;stroke:currentColor;stroke-width:1.8;stroke-linejoin:round} .soutien .plein{fill:var(--fluo);clip-path:inset(100% 0 0 0);transition:clip-path .45s cubic-bezier(.2,.8,.2,1)}
 .soutien:hover .plein,.soutien:focus-visible .plein{clip-path:inset(0)} .soutien:hover svg{animation:battre .7s .28s cubic-bezier(.3,.7,.3,1)} @keyframes battre{0%,100%{transform:none}25%{transform:scale(1.2)}50%{transform:scale(.97)}70%{transform:scale(1.1)}}
 .soutien span{background:linear-gradient(currentColor,currentColor) no-repeat 0 100%/0 1px;line-height:1.25;transition:background-size .35s cubic-bezier(.2,.8,.2,1)} [dir=rtl] .soutien span{background-position:100% 100%} .soutien:hover span{background-size:100% 1px}
@@ -235,7 +235,7 @@ html:lang(ar) *,html:lang(hi) *,html:lang(th) *,html:lang(ja) *,html:lang(ko) *,
     <h2>Conversations</h2>
     <ul class="liste" id="liste"></ul>
     <p class="rien" id="aucune" hidden>Tes conversations s’ajouteront ici.</p>
-    <footer><button class="lien" id="b-reglages">Réglages</button></footer>
+    <footer id="pied"><button class="lien" id="b-reglages">Réglages</button><button class="soutien" id="b-soutien" title="Soutenir Parlote" aria-label="Soutenir Parlote"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="plein" d="M12 20.5C5.6 16.2 3 12.6 3 9.1 3 6.3 5.1 4.2 7.7 4.2c1.8 0 3.4 1 4.3 2.6.9-1.6 2.5-2.6 4.3-2.6 2.6 0 4.7 2.1 4.7 4.9 0 3.5-2.6 7.1-9 11.4z"/><path class="trait" d="M12 20.5C5.6 16.2 3 12.6 3 9.1 3 6.3 5.1 4.2 7.7 4.2c1.8 0 3.4 1 4.3 2.6.9-1.6 2.5-2.6 4.3-2.6 2.6 0 4.7 2.1 4.7 4.9 0 3.5-2.6 7.1-9 11.4z"/></svg><span>Soutenir</span></button></footer>
   </nav>
 
   <main class="centre">
@@ -289,7 +289,7 @@ html:lang(ar) *,html:lang(hi) *,html:lang(th) *,html:lang(ja) *,html:lang(ko) *,
     <label class="champ">Langue de Parlote<select id="r-ui"></select></label>
     <label class="champ">Mon nom dans les notes<input id="r-nom" maxlength="30" spellcheck="false"></label>
   </div>
-  <div class="rang"><button class="gros" data-ferme>Fermer</button><button class="lien" id="b-dossier">Ouvrir le dossier des notes</button><button class="soutien" id="b-soutien"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="plein" d="M12 20.5C5.6 16.2 3 12.6 3 9.1 3 6.3 5.1 4.2 7.7 4.2c1.8 0 3.4 1 4.3 2.6.9-1.6 2.5-2.6 4.3-2.6 2.6 0 4.7 2.1 4.7 4.9 0 3.5-2.6 7.1-9 11.4z"/><path class="trait" d="M12 20.5C5.6 16.2 3 12.6 3 9.1 3 6.3 5.1 4.2 7.7 4.2c1.8 0 3.4 1 4.3 2.6.9-1.6 2.5-2.6 4.3-2.6 2.6 0 4.7 2.1 4.7 4.9 0 3.5-2.6 7.1-9 11.4z"/></svg><span>Soutenir Parlote</span></button></div>
+  <div class="rang"><button class="gros" data-ferme>Fermer</button><button class="lien" id="b-dossier">Ouvrir le dossier des notes</button></div>
 </dialog>
 
 <dialog id="d-bot" aria-labelledby="t-bot">
@@ -593,6 +593,7 @@ function recu(e){
 async function etat(){ const n=await api("etat"); const a=conv&&conv.id; E=n; const c=E.conversations.find(x=>x.id===E.active); E.debut=c?c.debut:0; if(!$("#d-reg").open) remplir(); const id=a&&E.conversations.some(x=>x.id===a)?a:E.active; if(id) await ouvrir(id); else { conv=null; vue(); majPrompt() } }
 function brancher(){ const flux=new EventSource("/api/flux?cle="+encodeURIComponent(cle||"")); flux.onopen=()=>etat().catch(()=>{}); flux.onmessage=e=>{ if(E) recu(JSON.parse(e.data)) }; flux.onerror=()=>{ if(flux.readyState===2) setTimeout(brancher,1500) } }
 addEventListener("beforeunload",e=>{ if(E&&E.active&&!recharge) e.preventDefault() }); addEventListener("resize",ruban);
+const pied=()=>{ const p=$("#pied"); p.classList.remove("court"); const a=p.firstElementChild.getBoundingClientRect(), z=p.lastElementChild.getBoundingClientRect(); p.classList.toggle("court",a.width+z.width+12>p.clientWidth-36) }; addEventListener("resize",pied); document.fonts.ready.then(pied); // pas la place : le cœur seul
 brancher();
 </script>
 </body>

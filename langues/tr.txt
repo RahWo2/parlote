@@ -167,6 +167,7 @@ Notlardaki adım
 Kapat
 Not klasörünü aç
 Parlote’a destek ol
+Destek ol
 
 Discord botu
 Ses kanalına katılır ve herkesin sesini ayrı ayrı alır. Özel aramalara giremez.

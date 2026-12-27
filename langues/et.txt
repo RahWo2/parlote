@@ -167,6 +167,7 @@ Minu nimi märkmetes
 Sulge
 Ava märkmete kaust
 Toeta Parlotet
+Toeta
 
 Discordi bot
 See tuleb sinu kõnekanalisse ja saab iga inimese hääle eraldi. Erakõnedesse see ei pääse.

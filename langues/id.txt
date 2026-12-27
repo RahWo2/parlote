@@ -167,6 +167,7 @@ Namaku di catatan
 Tutup
 Buka folder catatan
 Dukung Parlote
+Dukung
 
 Bot Discord
 Bot masuk ke kanal suaramu dan menerima suara setiap orang secara terpisah. Bot tidak bisa masuk ke panggilan pribadi.

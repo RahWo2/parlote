@@ -167,6 +167,7 @@ Tên của tôi trong ghi chép
 Đóng
 Mở thư mục ghi chép
 Ủng hộ Parlote
+Ủng hộ
 
 Bot Discord
 Bot vào kênh thoại của bạn và nhận riêng giọng của từng người. Bot không vào được cuộc gọi riêng.

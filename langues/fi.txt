@@ -167,6 +167,7 @@ Nimeni muistiinpanoissa
 Sulje
 Avaa muistiinpanokansio
 Tue Parlotea
+Tue
 
 Discord-botti
 Se tulee puhekanavallesi ja saa jokaisen äänen erikseen. Yksityispuheluihin se ei pääse.

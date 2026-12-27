@@ -167,6 +167,7 @@ Moje meno v poznámkach
 Zavrieť
 Otvoriť priečinok s poznámkami
 Podporiť Parlote
+Podporiť
 
 Discord bot
 Pripojí sa do tvojho hlasového kanála a dostáva hlas každého zvlášť. Do súkromných hovorov nemôže.

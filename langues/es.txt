@@ -167,6 +167,7 @@ Mi nombre en las notas
 Cerrar
 Abrir la carpeta de notas
 Apoyar Parlote
+Apoyar
 
 El bot de Discord
 Entra en tu canal de voz y recibe la voz de cada uno por separado. No puede entrar en llamadas privadas.

@@ -167,6 +167,7 @@ A nevem a jegyzetekben
 Bezárás
 Jegyzetmappa megnyitása
 Parlote támogatása
+Támogatás
 
 A Discord-bot
 Belép a hangcsatornádba, és mindenki hangját külön kapja meg. Privát hívásokba nem tud belépni.

@@ -167,6 +167,7 @@ Mano vardas užrašuose
 Uždaryti
 Atidaryti užrašų aplanką
 Paremti Parlote
+Paremti
 
 Discord botas
 Jis prisijungia prie tavo balso kanalo ir gauna kiekvieno balsą atskirai. Į privačius pokalbius patekti negali.

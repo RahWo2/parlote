@@ -167,6 +167,7 @@ Mitt namn i anteckningarna
 Stäng
 Öppna anteckningsmappen
 Stöd Parlote
+Stöd
 
 Discord-boten
 Den går in i din röstkanal och får varje persons röst för sig. Den kan inte gå in i privata samtal.

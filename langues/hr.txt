@@ -167,6 +167,7 @@ Moje ime u bilješkama
 Zatvori
 Otvori mapu s bilješkama
 Podrži Parlote
+Podrži
 
 Discord bot
 Ulazi u tvoj glasovni kanal i prima glas svake osobe zasebno. Ne može ući u privatne pozive.

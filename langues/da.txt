@@ -167,6 +167,7 @@ Mit navn i noterne
 Luk
 Åbn notemappen
 Støt Parlote
+Støt
 
 Discord-botten
 Den kommer ind i din talekanal og får hver persons stemme for sig. Den kan ikke komme ind i private opkald.

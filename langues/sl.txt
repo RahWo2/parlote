@@ -167,6 +167,7 @@ Moje ime v zapiskih
 Zapri
 Odpri mapo z zapiski
 Podpri Parlote
+Podpri
 
 Discord bot
 Pridruži se tvojemu glasovnemu kanalu in prejme glas vsakega posebej. V zasebne klice ne more vstopiti.
