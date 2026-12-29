@@ -146,6 +146,16 @@ Mark as not done
 Delete this idea
 Idea deleted
 Undo
+New version available
+Your conversations and settings don’t change.
+Update
+See what’s new
+Updating
+Parlote is restarting…
+The update didn’t work. Your current version still works.
+Download it yourself
+Version {0}
+Parlote is up to date: version {0}
 Delete this project?
 Its ideas will be erased for good. The text of the conversations stays.
 Its ideas will also disappear from your projects.

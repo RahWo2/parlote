@@ -146,6 +146,16 @@ Przywróć do zrobienia
 Usuń ten pomysł
 Pomysł usunięty
 Cofnij
+Dostępna jest nowa wersja
+Twoje rozmowy i ustawienia się nie zmienią.
+Zaktualizuj
+Zobacz nowości
+Trwa aktualizacja
+Parlote uruchamia się ponownie…
+Aktualizacja się nie udała. Twoja obecna wersja nadal działa.
+Pobierz ręcznie
+Wersja {0}
+Parlote jest aktualne: wersja {0}
 Usunąć ten projekt?
 Jego pomysły zostaną trwale usunięte. Tekst rozmów pozostanie.
 Jej pomysły znikną też z projektów.

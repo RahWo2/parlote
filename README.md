@@ -176,6 +176,14 @@ In both cases, it's up to you to ask your friends for their consent. Parlote giv
 
 The translations were made with AI. If a sentence sounds wrong in your language, correct it in [`langues/`](langues) or [open an issue](https://github.com/RahWo2/parlote/issues).
 
+## Updates
+
+<p><img src="docs/guide/update.png" width="212" alt="In the menu, Parlote says that a new version is available, with an Update button"></p>
+
+When a new version is out, Parlote tells you in the menu. Click **Update**: it downloads the new version, restarts and keeps your conversations and settings. It never updates by itself or during a call. [See what's new](CHANGELOG.md).
+
+If your settings don't show a version number, your Parlote is older than 1.1.0 and can't update itself: download it again and replace the file.
+
 ## Something isn't working?
 
 The shared bot is brand new. If you run into a problem that isn't listed here, please [open an issue](https://github.com/RahWo2/parlote/issues).
@@ -197,6 +205,7 @@ The shared bot is brand new. If you run into a problem that isn't listed here, p
 - The text of the call is sent to Claude when it's sorted, with your own account.
 - The notes are saved on your PC, in `Documents\Parlote`.
 - To make the bot work, a small server keeps your Discord ID and name. They are erased when you click **Sign out**, or otherwise after at least six months without using the bot.
+- Parlote asks its website whether a newer version exists, when it opens and then every six hours. Apart from your IP address, this request only contains Parlote's version number.
 
 Everything is explained in the [privacy policy](https://rahwo2.github.io/parlote/privacy.html). The shared bot also has [terms of service](https://rahwo2.github.io/parlote/terms.html).
 

@@ -146,6 +146,16 @@ Palauta tekemättömäksi
 Poista tämä idea
 Idea poistettu
 Kumoa
+Uusi versio saatavilla
+Keskustelusi ja asetuksesi eivät muutu.
+Päivitä
+Katso uutuudet
+Päivitetään
+Parlote käynnistyy uudelleen…
+Päivitys ei onnistunut. Nykyinen versiosi toimii yhä.
+Lataa itse
+Versio {0}
+Parlote on ajan tasalla: versio {0}
 Poistetaanko tämä projekti?
 Sen ideat poistetaan lopullisesti. Keskustelujen teksti säilyy.
 Sen ideat katoavat myös projekteista.

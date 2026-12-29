@@ -5,6 +5,7 @@ A Windows app in C++ and Rust (a single .exe). The window is an HTML page opened
 - `src/audio.cpp`: microphone and Discord sound (WASAPI, per-process loopback)
 - `src/appli.cpp`: speech splitting, conversations, model download, local server, Ctrl+Alt+G shortcut
 - `src/robot.h`: starts the Discord bot (`Parlote.exe --bot`) and receives each person's voice
+- `src/maj.h`: updates. Parlote reads `https://rahwo2.github.io/parlote/version.json`, downloads the file, checks its size and SHA-256, and puts the old version back if the new one doesn't start
 - `src/moteur.cpp`: transcription with whisper.cpp, in a separate process
 - `src/tri.js`: the sorting request, in French and in English, sent to Claude Code (`claude -p`, with no tools) or copied for claude.ai with a free account
 - `src/page.src.html`: the whole interface and the prompt texts, in French
@@ -24,5 +25,11 @@ The paths are written for `/home/claude`: change them in `construire.sh`, `mingw
    `-fno-ipa-ra` is essential: without it, the engine crashes on the first computation.
 3. Build the bot: in `bot/`, `cargo build --release --lib --target x86_64-pc-windows-gnu`, with the `x86_64-w64-mingw32-*-posix` compilers (the released .exe was built with `-Zbuild-std=std,panic_abort` on top).
 4. `python3 outils/page.py`, then `./construire.sh`.
+
+## Releasing a version
+
+1. `python3 outils/version.py 1.2.0`, then describe the changes in `CHANGELOG.md`.
+2. Build, copy `Parlote.exe` into `telecharger/`, commit and push.
+3. `python3 outils/version.py` writes `docs/version.json` with the address of the file in that commit, its size and its SHA-256. Commit and push: once the site is online, Parlote offers the new version when it opens, or at its next check, every six hours.
 
 `python3 outils/licences.py` rebuilds `THIRD-PARTY-LICENSES.md`.

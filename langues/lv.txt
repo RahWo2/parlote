@@ -146,6 +146,16 @@ Atzīmēt kā nepaveiktu
 Dzēst šo ideju
 Ideja izdzēsta
 Atjaunot
+Pieejama jauna versija
+Tavas sarunas un iestatījumi nemainās.
+Atjaunināt
+Skatīt jaunumus
+Notiek atjaunināšana
+Parlote tiek restartēta…
+Atjaunināšana neizdevās. Tava pašreizējā versija joprojām darbojas.
+Lejupielādēt pašam
+Versija {0}
+Parlote ir atjaunināta: versija {0}
 Vai dzēst šo projektu?
 Tā idejas tiks dzēstas neatgriezeniski. Sarunu teksts paliks.
 Tās idejas pazudīs arī no projektiem.

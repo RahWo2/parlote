@@ -146,6 +146,16 @@ Markeren als niet klaar
 Dit idee verwijderen
 Idee verwijderd
 Ongedaan maken
+Nieuwe versie beschikbaar
+Je gesprekken en instellingen veranderen niet.
+Bijwerken
+Bekijk wat er nieuw is
+Bezig met bijwerken
+Parlote start opnieuw…
+Het bijwerken is niet gelukt. Je huidige versie werkt nog.
+Zelf downloaden
+Versie {0}
+Parlote is bijgewerkt: versie {0}
 Dit project verwijderen?
 De ideeën worden voorgoed gewist. De tekst van de gesprekken blijft.
 De ideeën verdwijnen ook uit de projecten.

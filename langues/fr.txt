@@ -146,6 +146,16 @@ Remettre à faire
 Supprimer cette idée
 Idée supprimée
 Rétablir
+Nouvelle version disponible
+Tes conversations et tes réglages ne changent pas.
+Mettre à jour
+Voir les nouveautés
+Mise à jour en cours
+Parlote redémarre…
+La mise à jour n’a pas marché. Ta version actuelle fonctionne toujours.
+Télécharger à la main
+Version {0}
+Parlote est à jour : version {0}
 Supprimer ce projet ?
 Ses idées seront effacées pour de bon. Le texte des conversations reste.
 Ses idées disparaîtront aussi des projets.

@@ -146,6 +146,16 @@ Vrni med nedokončane
 Izbriši to idejo
 Ideja izbrisana
 Razveljavi
+Na voljo je nova različica
+Tvoji pogovori in nastavitve se ne spremenijo.
+Posodobi
+Oglej si novosti
+Posodabljanje
+Parlote se znova zaganja…
+Posodobitev ni uspela. Tvoja sedanja različica še vedno deluje.
+Prenesi ročno
+Različica {0}
+Parlote je posodobljen: različica {0}
 Izbrišem ta projekt?
 Njegove ideje bodo dokončno izbrisane. Besedilo pogovorov ostane.
 Njegove ideje bodo izginile tudi iz projektov.

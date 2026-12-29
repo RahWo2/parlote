@@ -146,6 +146,16 @@ Merk som ikke gjort
 Slett denne ideen
 Idé slettet
 Angre
+Ny versjon tilgjengelig
+Samtalene og innstillingene dine endres ikke.
+Oppdater
+Se hva som er nytt
+Oppdaterer
+Parlote starter på nytt…
+Oppdateringen mislyktes. Versjonen du har nå, virker fortsatt.
+Last ned selv
+Versjon {0}
+Parlote er oppdatert: versjon {0}
 Slette dette prosjektet?
 Ideene slettes for godt. Teksten i samtalene blir værende.
 Ideene forsvinner også fra prosjektene.

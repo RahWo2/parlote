@@ -146,6 +146,16 @@ Yapılmadı olarak işaretle
 Bu fikri sil
 Fikir silindi
 Geri al
+Yeni sürüm var
+Konuşmaların ve ayarların değişmez.
+Güncelle
+Yenilikleri gör
+Güncelleniyor
+Parlote yeniden başlıyor…
+Güncelleme başarısız oldu. Şu anki sürümün hâlâ çalışıyor.
+Elle indir
+Sürüm {0}
+Parlote güncel: sürüm {0}
 Bu proje silinsin mi?
 Fikirleri kalıcı olarak silinecek. Konuşmaların metni kalır.
 Fikirleri projelerden de kaybolacak.

@@ -146,6 +146,16 @@ Dự án
 Xóa ý tưởng này
 Đã xóa ý tưởng
 Hoàn tác
+Có phiên bản mới
+Các cuộc trò chuyện và cài đặt của bạn không đổi.
+Cập nhật
+Xem có gì mới
+Đang cập nhật
+Parlote đang khởi động lại…
+Cập nhật không thành công. Phiên bản hiện tại vẫn dùng được.
+Tự tải xuống
+Phiên bản {0}
+Parlote đã được cập nhật: phiên bản {0}
 Xóa dự án này?
 Các ý tưởng của dự án sẽ bị xóa vĩnh viễn. Văn bản cuộc trò chuyện vẫn còn.
 Các ý tưởng của nó cũng sẽ biến mất khỏi dự án.

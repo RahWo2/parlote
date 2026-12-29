@@ -146,6 +146,16 @@ Marchează ca nefăcut
 Șterge această idee
 Idee ștearsă
 Restabilește
+Versiune nouă disponibilă
+Conversațiile și setările tale nu se schimbă.
+Actualizează
+Vezi noutățile
+Se actualizează
+Parlote repornește…
+Actualizarea nu a reușit. Versiunea ta actuală funcționează în continuare.
+Descarcă manual
+Versiunea {0}
+Parlote este la zi: versiunea {0}
 Ștergi acest proiect?
 Ideile lui vor fi șterse definitiv. Textul conversațiilor rămâne.
 Ideile ei vor dispărea și din proiecte.

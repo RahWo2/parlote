@@ -146,6 +146,16 @@ Märgi tegemata
 Kustuta see idee
 Idee kustutatud
 Võta tagasi
+Saadaval on uus versioon
+Sinu vestlused ja seaded ei muutu.
+Uuenda
+Vaata uuendusi
+Uuendamine
+Parlote taaskäivitub…
+Uuendamine ei õnnestunud. Sinu praegune versioon töötab edasi.
+Laadi ise alla
+Versioon {0}
+Parlote on ajakohane: versioon {0}
 Kas kustutada see projekt?
 Selle ideed kustutatakse jäädavalt. Vestluste tekst jääb alles.
 Selle ideed kaovad ka projektidest.

@@ -146,6 +146,16 @@ Vissza a teendőkhöz
 Ötlet törlése
 Ötlet törölve
 Visszavonás
+Új verzió érhető el
+A beszélgetéseid és a beállításaid nem változnak.
+Frissítés
+Újdonságok
+Frissítés folyamatban
+A Parlote újraindul…
+A frissítés nem sikerült. A jelenlegi verziód továbbra is működik.
+Letöltés kézzel
+{0} verzió
+A Parlote naprakész: {0} verzió
 Törlöd ezt a projektet?
 Az ötletei végleg törlődnek. A beszélgetések szövege megmarad.
 Az ötletei a projektekből is eltűnnek.

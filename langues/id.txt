@@ -146,6 +146,16 @@ Tandai belum selesai
 Hapus ide ini
 Ide dihapus
 Urungkan
+Versi baru tersedia
+Percakapan dan setelanmu tidak berubah.
+Perbarui
+Lihat yang baru
+Sedang memperbarui
+Parlote dimulai ulang…
+Pembaruan gagal. Versimu yang sekarang tetap berfungsi.
+Unduh sendiri
+Versi {0}
+Parlote sudah terbaru: versi {0}
 Hapus proyek ini?
 Ide-idenya akan dihapus permanen. Teks percakapan tetap ada.
 Ide-idenya juga akan hilang dari proyek.

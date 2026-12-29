@@ -146,6 +146,16 @@ Segna come da fare
 Elimina questa idea
 Idea eliminata
 Ripristina
+Nuova versione disponibile
+Le tue conversazioni e impostazioni non cambiano.
+Aggiorna
+Vedi le novità
+Aggiornamento in corso
+Parlote si riavvia…
+L’aggiornamento non è riuscito. La tua versione attuale funziona ancora.
+Scarica a mano
+Versione {0}
+Parlote è aggiornato: versione {0}
 Eliminare questo progetto?
 Le sue idee saranno cancellate per sempre. Il testo delle conversazioni resta.
 Le sue idee spariranno anche dai progetti.

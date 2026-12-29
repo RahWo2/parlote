@@ -146,6 +146,16 @@ Wieder auf offen setzen
 Diese Idee löschen
 Idee gelöscht
 Rückgängig
+Neue Version verfügbar
+Deine Gespräche und Einstellungen bleiben gleich.
+Aktualisieren
+Neuigkeiten ansehen
+Aktualisierung läuft
+Parlote startet neu…
+Die Aktualisierung hat nicht geklappt. Deine jetzige Version läuft weiter.
+Selbst herunterladen
+Version {0}
+Parlote ist aktuell: Version {0}
 Dieses Projekt löschen?
 Seine Ideen werden endgültig gelöscht. Der Text der Gespräche bleibt.
 Seine Ideen verschwinden auch aus den Projekten.

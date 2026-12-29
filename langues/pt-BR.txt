@@ -146,6 +146,16 @@ Voltar para pendente
 Excluir esta ideia
 Ideia excluída
 Desfazer
+Nova versão disponível
+Suas conversas e configurações não mudam.
+Atualizar
+Ver as novidades
+Atualizando
+O Parlote está reiniciando…
+A atualização não deu certo. Sua versão atual continua funcionando.
+Baixar manualmente
+Versão {0}
+O Parlote está atualizado: versão {0}
 Excluir este projeto?
 As ideias dele serão apagadas de vez. O texto das conversas permanece.
 As ideias dela também sairão dos projetos.

@@ -146,6 +146,16 @@ Markér som ikke klaret
 Slet denne idé
 Idé slettet
 Fortryd
+Ny version klar
+Dine samtaler og indstillinger ændres ikke.
+Opdater
+Se nyhederne
+Opdaterer
+Parlote genstarter…
+Opdateringen lykkedes ikke. Din nuværende version virker stadig.
+Hent den selv
+Version {0}
+Parlote er opdateret: version {0}
 Slet dette projekt?
 Dets idéer slettes for altid. Samtalernes tekst bliver.
 Dens idéer forsvinder også fra projekterne.

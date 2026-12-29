@@ -146,6 +146,16 @@ Volver a pendiente
 Eliminar esta idea
 Idea eliminada
 Deshacer
+Nueva versión disponible
+Tus conversaciones y tus ajustes no cambian.
+Actualizar
+Ver las novedades
+Actualizando
+Parlote se está reiniciando…
+La actualización no ha funcionado. Tu versión actual sigue funcionando.
+Descargar a mano
+Versión {0}
+Parlote está al día: versión {0}
 ¿Eliminar este proyecto?
 Sus ideas se borrarán para siempre. El texto de las conversaciones se conserva.
 Sus ideas también desaparecerán de los proyectos.

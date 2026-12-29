@@ -39,6 +39,8 @@ static const char* MODELE_SHA1="e050f7970618a659205450ad97eb95a18d69c9ee";
 std::string u8(const wchar_t* w){ if(!w) return {}; int n=WideCharToMultiByte(CP_UTF8,0,w,-1,nullptr,0,nullptr,nullptr); std::string s(n>0?n-1:0,0); if(n>1) WideCharToMultiByte(CP_UTF8,0,w,-1,&s[0],n,nullptr,nullptr); return s; }
 std::wstring w16(const std::string& s){ int n=MultiByteToWideChar(CP_UTF8,0,s.c_str(),(int)s.size(),nullptr,0); std::wstring w(n,0); if(n) MultiByteToWideChar(CP_UTF8,0,s.c_str(),(int)s.size(),&w[0],n); return w; }
 static fs::path g_dir, g_docs;
+// Jamais de detach() : avec winpthreads, un fil détaché qui finit vite peut emporter le suivant. Celui-ci reste, le processus s'arrête sans l'attendre.
+template<class F> static void lancer(F f){ new std::thread(std::move(f)); }
 void journal(const char* f,...){
   static std::mutex m; std::lock_guard<std::mutex> l(m); char b[1024]; va_list a; va_start(a,f); vsnprintf(b,sizeof b,f,a); va_end(a);
   SYSTEMTIME t; GetLocalTime(&t); FILE* o=_wfopen((g_dir/L"journal.txt").c_str(),L"a"); if(o){ fprintf(o,"%04d-%02d-%02d %02d:%02d:%02d  %s\n",t.wYear,t.wMonth,t.wDay,t.wHour,t.wMinute,t.wSecond,b); fclose(o); }
@@ -315,6 +317,9 @@ static json demander_claude(const std::string& demande){
   return {{"etat",cx?"connexion":"erreur"},{"texte",t}};
 }
 
+// ---------- mise à jour ----------
+#include "maj.h"
+
 // ---------- fenêtre ----------
 static std::wstring chemin_appli(const wchar_t* exe){ for(HKEY r:{HKEY_LOCAL_MACHINE,HKEY_CURRENT_USER}){ wchar_t b[MAX_PATH]; DWORD n=sizeof b; if(!RegGetValueW(r,(L"SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\App Paths\\"+std::wstring(exe)).c_str(),nullptr,RRF_RT_REG_SZ,nullptr,b,&n)&&GetFileAttributesW(b)!=INVALID_FILE_ATTRIBUTES) return b; } return L""; }
 static void ouvrir_fenetre(const std::string& url){
@@ -325,8 +330,10 @@ static void ouvrir_fenetre(const std::string& url){
 }
 
 static int appli(){
+  std::string suite=env(L"PARLOTE_SUITE"); SetEnvironmentVariableW(L"PARLOTE_SUITE",nullptr); // « ok » : on prend la suite de l'ancienne version ; « rate » : la nouvelle n'a pas démarré
   HANDLE mx=CreateMutexW(nullptr,TRUE,L"Local\\Parlote-une-seule-fenetre");
-  if(GetLastError()==ERROR_ALREADY_EXISTS){ std::string u=lire_f(g_dir/L"adresse.txt"); if(!u.empty()) ouvrir_fenetre(u); return 0; } (void)mx;
+  for(int i=0;i<60&&!suite.empty()&&GetLastError()==ERROR_ALREADY_EXISTS;i++){ if(mx) CloseHandle(mx); Sleep(250); mx=CreateMutexW(nullptr,TRUE,L"Local\\Parlote-une-seule-fenetre"); }
+  if(GetLastError()==ERROR_ALREADY_EXISTS){ std::string u=lire_f(g_dir/L"adresse.txt"); if(!u.empty()) ouvrir_fenetre(u); return 0; }
   SetEnvironmentVariableW(L"GGML_DISABLE_VULKAN",L"1"); _putenv("GGML_DISABLE_VULKAN=1"); whisper_log_set([](ggml_log_level,const char*,void*){},nullptr);
   g_job=CreateJobObjectW(nullptr,nullptr); if(g_job){ JOBOBJECT_EXTENDED_LIMIT_INFORMATION i{}; i.BasicLimitInformation.LimitFlags=JOB_OBJECT_LIMIT_KILL_ON_JOB_CLOSE; SetInformationJobObject(g_job,JobObjectExtendedLimitInformation,&i,sizeof i); }
   g_moi.moi=true; lire_langues(); charger(); bot_charger();
@@ -345,7 +352,7 @@ static int appli(){
   S.Get("/api/etat",[&](const httplib::Request&,httplib::Response& r){
     json m=json::array(); for(auto&x:lister_micros()) m.push_back({{"id",x.id},{"nom",x.nom}});
     std::lock_guard<std::recursive_mutex> l(g_m); json c=json::array(); for(auto i=g_convs.rbegin();i!=g_convs.rend();++i) c.push_back(jc(i->second,false));
-    rep(r,{{"active",g_active},{"reglages",g_reg},{"modele",jmod()},{"moteur",{{"etat",g_moteur},{"gpu",g_gpu},{"cpu_force",g_force_cpu}}},{"sources",{{"moi",g_moi.etat},{"amis",g_amis.etat}}},{"micros",m},{"conversations",c},{"bot",jbot()},{"langues_voix",langues_voix()},{"discord",trouver_discord()!=0},{"dossier",u8(g_docs.c_str())}}); });
+    rep(r,{{"active",g_active},{"version",VERSION},{"maj",jmaj()},{"reglages",g_reg},{"modele",jmod()},{"moteur",{{"etat",g_moteur},{"gpu",g_gpu},{"cpu_force",g_force_cpu}}},{"sources",{{"moi",g_moi.etat},{"amis",g_amis.etat}}},{"micros",m},{"conversations",c},{"bot",jbot()},{"langues_voix",langues_voix()},{"discord",trouver_discord()!=0},{"dossier",u8(g_docs.c_str())}}); });
   S.Get("/api/flux",[&](const httplib::Request&,httplib::Response& r){ g_clients++; g_vu=true; uint64_t d; { std::lock_guard<std::mutex> l(ev_m); d=ev_n; } auto p=std::make_shared<uint64_t>(d); r.set_header("Cache-Control","no-store");
     r.set_chunked_content_provider("text/event-stream",[p](size_t,httplib::DataSink& s){ std::string b; { std::unique_lock<std::mutex> l(ev_m); ev_cv.wait_for(l,std::chrono::seconds(2),[&]{ return g_fin||ev_n>*p; }); for(auto&e:ev_q) if(e.first>*p) b+="data: "+e.second+"\n\n"; *p=ev_n; } if(g_fin) return false; if(b.empty()) b=": \n\n"; return s.write(b.data(),b.size()); },[](bool){ g_clients--; }); });
   S.Post("/api/demarrer",[&](const httplib::Request& q,httplib::Response& r){ json b=corps(q);
@@ -366,7 +373,7 @@ static int appli(){
   S.Post("/api/ligne",[&](const httplib::Request& q,httplib::Response& r){ json b=corps(q); std::lock_guard<std::recursive_mutex> l(g_m); auto i=g_convs.find(b.value("conv","")); if(i==g_convs.end()){ r.status=404; return; } auto& L=i->second.l; int id=b.value("id",0); auto x=std::find_if(L.begin(),L.end(),[&](const Ligne& y){return y.id==id;}); if(x==L.end()){ r.status=404; return; }
     if(b.value("supprimer",false)) L.erase(x); else { if(b.contains("garde")&&b["garde"].is_boolean()) x->garde=b["garde"]; if(b.contains("texte")&&b["texte"].is_string()) x->texte=b["texte"]; } sauver(i->second); rep(r,json::object()); });
   S.Post("/api/reglages",[&](const httplib::Request& q,httplib::Response& r){ json b=corps(q); bool son=false; { std::lock_guard<std::recursive_mutex> l(g_m); for(auto&k:b.items()) if(g_reg.contains(k.key())&&g_reg[k.key()].type()==k.value().type()){ if((k.key()=="micro"||k.key()=="source")&&g_reg[k.key()]!=k.value()) son=true; g_reg[k.key()]=k.value(); } ecrire(g_dir/L"reglages.json",g_reg.dump(1,' ',false,json::error_handler_t::replace)); } if(son&&g_ecoute) ouvrir_captures(); std::lock_guard<std::recursive_mutex> l(g_m); rep(r,g_reg); });
-  S.Post("/api/modele",[&](const httplib::Request& q,httplib::Response& r){ if(corps(q).value("arreter",false)){ g_dl_stop=true; return rep(r,jmod()); } if(!modele_la()&&!g_dl.exchange(true)){ g_dl_stop=false; { std::lock_guard<std::recursive_mutex> l(g_m); g_dl_err=""; } std::thread(telecharger).detach(); } rep(r,jmod()); });
+  S.Post("/api/modele",[&](const httplib::Request& q,httplib::Response& r){ if(corps(q).value("arreter",false)){ g_dl_stop=true; return rep(r,jmod()); } if(!modele_la()&&!g_dl.exchange(true)){ g_dl_stop=false; { std::lock_guard<std::recursive_mutex> l(g_m); g_dl_err=""; } lancer(telecharger); } rep(r,jmod()); });
   S.Get("/api/claude",[&](const httplib::Request&,httplib::Response& r){ rep(r,{{"present",!trouver_claude().empty()}}); });
   S.Post("/api/claude",[&](const httplib::Request& q,httplib::Response& r){ json b=corps(q); if(b.value("site",false)) ShellExecuteW(nullptr,L"open",L"https://claude.ai/new",nullptr,nullptr,SW_SHOWNORMAL); else console_claude(b.value("connecter",false)); rep(r,json::object()); });
   S.Get("/connexion",[&](const httplib::Request& q,httplib::Response& r){ // le navigateur revient de Discord, avec un code qui ne sert qu'une fois
@@ -384,17 +391,25 @@ static int appli(){
   S.Post("/api/presse",[&](const httplib::Request&,httplib::Response& r){ rep(r,lire_presse()); });
   S.Post("/api/trier",[&](const httplib::Request& q,httplib::Response& r){ rep(r,demander_claude(corps(q).value("demande",""))); });
   S.Post("/api/soutien",[&](const httplib::Request&,httplib::Response& r){ ShellExecuteW(nullptr,L"open",L"https://github.com/RahWo2/parlote#support-parlote",nullptr,nullptr,SW_SHOWNORMAL); rep(r,json::object()); });
+  S.Post("/api/maj",[&](const httplib::Request& q,httplib::Response& r){ json b=corps(q); std::string o=b.value("ouvrir","");
+    if(o=="page") ShellExecuteW(nullptr,L"open",L"https://rahwo2.github.io/parlote/",nullptr,nullptr,SW_SHOWNORMAL); else if(o=="nouveautes") ShellExecuteW(nullptr,L"open",L"https://github.com/RahWo2/parlote/blob/main/CHANGELOG.md",nullptr,nullptr,SW_SHOWNORMAL);
+    else { std::lock_guard<std::recursive_mutex> l(g_m); if(!g_active.empty()||g_ecoute){ r.status=409; return; } if((g_maj=="dispo"||g_maj=="erreur")&&!g_maj_va.exchange(true)){ bool encore=g_maj=="erreur"; g_maj_recu=0; dire_maj("charge"); lancer([encore]{ installer_maj(encore); }); } }
+    rep(r,jmaj()); });
   S.Post("/api/dossier",[&](const httplib::Request&,httplib::Response& r){ ShellExecuteW(nullptr,L"open",g_docs.c_str(),nullptr,nullptr,SW_SHOWNORMAL); rep(r,json::object()); });
 
-  std::string pf=env(L"PARLOTE_PORT"); if(!pf.empty()){ port=atoi(pf.c_str()); if(!S.bind_to_port("127.0.0.1",port)) port=-1; } else port=S.bind_to_any_port("127.0.0.1");
+  std::string pf=env(L"PARLOTE_PORT"); if(!pf.empty()){ port=atoi(pf.c_str()); bool pris=S.bind_to_port("127.0.0.1",port); for(int i=0;i<40&&!pris&&!suite.empty();i++){ Sleep(250); pris=S.bind_to_port("127.0.0.1",port); } if(!pris) port=suite.empty()?-1:S.bind_to_any_port("127.0.0.1"); SetEnvironmentVariableW(L"PARLOTE_PORT",nullptr); SetEnvironmentVariableW(L"PARLOTE_CLE",nullptr); } else port=S.bind_to_any_port("127.0.0.1");
   if(port<=0){ MessageBoxW(nullptr,w16(tr("Parlote n’a pas pu démarrer : Windows refuse d’ouvrir un port local.")).c_str(),L"Parlote",MB_ICONERROR); return 1; }
-  hote="127.0.0.1:"+std::to_string(port); std::string url="http://"+hote+"/?cle="+CLE; ecrire(g_dir/L"adresse.txt",url); journal("demarrage, port %d",port);
+  hote="127.0.0.1:"+std::to_string(port); std::string url="http://"+hote+"/?cle="+CLE; ecrire(g_dir/L"adresse.txt",url); journal("demarrage %s, port %d%s%s",VERSION,port,suite.empty()?"":", suite : ",suite.c_str()); if(suite=="rate"){ std::lock_guard<std::recursive_mutex> l(g_m); g_maj="erreur"; }
   std::thread http([&]{ S.listen_after_bind(); }), mo(fil_moteur), pa(fil_parole);
   std::thread touche([]{ if(!RegisterHotKey(nullptr,1,MOD_CONTROL|MOD_ALT|0x4000,'G')) journal("raccourci Ctrl+Alt+G deja pris"); MSG m; while(!g_fin){ while(PeekMessageW(&m,nullptr,0,0,PM_REMOVE)) if(m.message==WM_HOTKEY) marquer(); Sleep(60); } UnregisterHotKey(nullptr,1); });
-  if(env(L"PARLOTE_SANS_FENETRE").empty()) ouvrir_fenetre(url);
-  int64_t seul=maintenant(); while(true){ Sleep(250); if(g_clients>0) seul=maintenant(); else if(maintenant()-seul>(g_vu?6000:180000)) break; }
+  bool fen=env(L"PARLOTE_SANS_FENETRE").empty(); if(suite.empty()&&fen) ouvrir_fenetre(url);
+  if(suite=="ok") if(HANDLE h=OpenEventW(EVENT_MODIFY_STATE,FALSE,L"Local\\Parlote-nouvelle-version-prete")){ SetEvent(h); CloseHandle(h); }
+  lancer([]{ menage_maj(); }); lancer([]{ Sleep(2000); for(int essais=0;!g_fin;){ bool ok=chercher_maj(); int s=ok||++essais>5?21600:essais*20; if(s==21600) essais=0; for(int i=0;i<s&&!g_fin;i++) Sleep(1000); } });
+  if(!suite.empty()) for(int i=0;i<80&&!g_clients;i++) Sleep(250); // la fenêtre déjà ouverte se rebranche toute seule ; si elle a été fermée entre-temps, on en ouvre une
+  if(!suite.empty()&&!g_clients&&fen) ouvrir_fenetre(url);
+  int64_t seul=maintenant(); while(!g_redemarrer){ Sleep(250); if(g_clients>0) seul=maintenant(); else if(maintenant()-seul>(g_vu?6000:180000)) break; }
   // la fenêtre est fermée : on n'écoute plus rien
-  arreter_ecoute(45000); g_dl_stop=true; g_fin=true; ev_cv.notify_all(); S.stop(); http.join(); mo.join(); pa.join(); touche.join(); std::error_code e; fs::remove(g_dir/L"adresse.txt",e); journal("arret"); return 0;
+  arreter_ecoute(45000); g_dl_stop=true; g_fin=true; ev_cv.notify_all(); S.stop(); http.join(); mo.join(); pa.join(); touche.join(); std::error_code e; fs::remove(g_dir/L"adresse.txt",e); journal("arret"); if(g_redemarrer){ if(mx) CloseHandle(mx); if(g_job){ CloseHandle(g_job); g_job=nullptr; } passer_la_main(port,CLE); } return 0;
 }
 
 int WINAPI wWinMain(HINSTANCE,HINSTANCE,PWSTR,int){

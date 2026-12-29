@@ -146,6 +146,16 @@ Vrati u nedovršeno
 Obriši ovu ideju
 Ideja obrisana
 Vrati
+Dostupna je nova verzija
+Tvoji razgovori i podešavanja se ne menjaju.
+Ažuriraj
+Pogledaj novosti
+Ažuriranje je u toku
+Parlote se ponovo pokreće…
+Ažuriranje nije uspelo. Tvoja sadašnja verzija i dalje radi.
+Preuzmi ručno
+Verzija {0}
+Parlote je ažuran: verzija {0}
 Obrisati ovaj projekat?
 Njegove ideje biće trajno obrisane. Tekst razgovora ostaje.
 Njegove ideje nestaće i iz projekata.

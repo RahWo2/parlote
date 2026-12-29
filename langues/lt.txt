@@ -146,6 +146,16 @@ Grąžinti į neatliktus
 Ištrinti šią idėją
 Idėja ištrinta
 Atkurti
+Yra nauja versija
+Tavo pokalbiai ir nustatymai nesikeičia.
+Atnaujinti
+Žiūrėti naujienas
+Atnaujinama
+Parlote paleidžiama iš naujo…
+Atnaujinti nepavyko. Dabartinė versija vis dar veikia.
+Atsisiųsti pačiam
+Versija {0}
+Parlote atnaujinta: versija {0}
 Ištrinti šį projektą?
 Jo idėjos bus ištrintos visam laikui. Pokalbių tekstas liks.
 Jo idėjos dings ir iš projektų.

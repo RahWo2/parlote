@@ -146,6 +146,16 @@ Vrátiť medzi nehotové
 Odstrániť tento nápad
 Nápad odstránený
 Vrátiť späť
+K dispozícii je nová verzia
+Tvoje konverzácie a nastavenia sa nezmenia.
+Aktualizovať
+Pozrieť novinky
+Prebieha aktualizácia
+Parlote sa reštartuje…
+Aktualizácia sa nepodarila. Tvoja súčasná verzia ďalej funguje.
+Stiahnuť ručne
+Verzia {0}
+Parlote je aktuálne: verzia {0}
 Odstrániť tento projekt?
 Jeho nápady budú navždy zmazané. Text konverzácií zostane.
 Jej nápady zmiznú aj z projektov.

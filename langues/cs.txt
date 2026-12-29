@@ -146,6 +146,16 @@ Vrátit mezi nehotové
 Smazat tento nápad
 Nápad smazán
 Vrátit zpět
+Je k dispozici nová verze
+Tvoje konverzace a nastavení se nezmění.
+Aktualizovat
+Zobrazit novinky
+Probíhá aktualizace
+Parlote se restartuje…
+Aktualizace se nepovedla. Tvoje současná verze dál funguje.
+Stáhnout ručně
+Verze {0}
+Parlote je aktuální: verze {0}
 Smazat tento projekt?
 Jeho nápady budou nadobro smazány. Text konverzací zůstane.
 Její nápady zmizí i z projektů.
