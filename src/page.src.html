@@ -276,7 +276,7 @@ html:lang(ar) *,html:lang(hi) *,html:lang(th) *,html:lang(ja) *,html:lang(ko) *,
       <button class="direct" id="m-direct" hidden><i aria-hidden="true"></i><b>En cours</b></button>
     </div>
     <section class="maj" id="maj" aria-live="polite" hidden></section>
-    <footer id="pied"><button class="lien" id="b-reglages">Réglages</button><button class="soutien" id="b-soutien" title="Soutenir Parlote" aria-label="Soutenir Parlote"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="plein" d="M12 20.5C5.6 16.2 3 12.6 3 9.1 3 6.3 5.1 4.2 7.7 4.2c1.8 0 3.4 1 4.3 2.6.9-1.6 2.5-2.6 4.3-2.6 2.6 0 4.7 2.1 4.7 4.9 0 3.5-2.6 7.1-9 11.4z"/><path class="trait" d="M12 20.5C5.6 16.2 3 12.6 3 9.1 3 6.3 5.1 4.2 7.7 4.2c1.8 0 3.4 1 4.3 2.6.9-1.6 2.5-2.6 4.3-2.6 2.6 0 4.7 2.1 4.7 4.9 0 3.5-2.6 7.1-9 11.4z"/></svg><span>Soutenir</span></button></footer>
+    <footer id="pied"><button class="lien" id="b-reglages">Réglages</button><button class="soutien" id="b-soutien" hidden title="Soutenir Parlote" aria-label="Soutenir Parlote"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="plein" d="M12 20.5C5.6 16.2 3 12.6 3 9.1 3 6.3 5.1 4.2 7.7 4.2c1.8 0 3.4 1 4.3 2.6.9-1.6 2.5-2.6 4.3-2.6 2.6 0 4.7 2.1 4.7 4.9 0 3.5-2.6 7.1-9 11.4z"/><path class="trait" d="M12 20.5C5.6 16.2 3 12.6 3 9.1 3 6.3 5.1 4.2 7.7 4.2c1.8 0 3.4 1 4.3 2.6.9-1.6 2.5-2.6 4.3-2.6 2.6 0 4.7 2.1 4.7 4.9 0 3.5-2.6 7.1-9 11.4z"/></svg><span>Soutenir</span></button></footer>
   </nav>
 
   <main class="centre">
@@ -701,7 +701,7 @@ $("#b-bot-oubli").onclick=async()=>{ E.bot=await api("bot",{oublier:true}); E.re
 addEventListener("focus",()=>{ if(botInvite&&botPerso&&$("#d-bot").open&&!E.bot.serveurs.length) actualiserBot() });
 $("#r-micro").onchange=e=>regle({micro:e.target.value}); $("#r-source").onchange=e=>{ regle({source:e.target.value}); majBot(); if(e.target.value==="bot"&&!E.bot.la) ouvrirBot() }; $("#r-plus").onchange=e=>{ const v=e.target.value; if(!v) return; const l=E.reglages.langues; regle({langues:v==="*"||l==="*"?v:l+","+v}); puces() }; $("#r-lp").onchange=e=>regle({langue_prompt:e.target.value}); $("#r-tri").onchange=e=>{ regle({tri:e.target.value}); if(tri.etat&&tri.etat!=="en_cours"){ tri={etat:"",id:""}; dessinerIdees(); vueTri() } }; $("#r-voc").oninput=e=>regle({vocabulaire:e.target.value},500);
 let recharge=false; $("#r-ui").onchange=async e=>{ const v=e.target.value; clearTimeout(tr); const b={...at,interface:v}; if((b.langue_prompt??E.reglages.langue_prompt)===UI) b.langue_prompt=v; at={}; await api("reglages",b); recharge=true; location.reload() };
-$("#r-nom").oninput=e=>{ regle({mon_nom:e.target.value.trim()===MOI?"":e.target.value.trim()},500); vue(); dessiner() }; $("#b-dossier").onclick=()=>api("dossier",{}); $("#b-soutien").onclick=()=>api("soutien",{});
+$("#r-nom").oninput=e=>{ regle({mon_nom:e.target.value.trim()===MOI?"":e.target.value.trim()},500); vue(); dessiner() }; $("#b-dossier").onclick=()=>api("dossier",{}); $("#b-soutien").onclick=()=>api("soutien",{}); const DONS=false; $("#b-soutien").hidden=!DONS; // à passer à true quand la page GitHub Sponsors sera acceptée
 
 /* ---------- direct ---------- */
 const resume=c=>({id:c.id,titre:c.titre,debut:c.debut,fin:c.fin,nb:c.lignes?c.lignes.length:c.nb});

@@ -1,5 +1,9 @@
 # What's new in Parlote
 
+## 1.1.1
+
+- The **Support** button is hidden for now. It will come back when the donation page is ready.
+
 ## 1.1.0
 
 - **Updates in one click.** When a new version is out, Parlote tells you in the menu. Click **Update**: Parlote downloads it, restarts and picks up where you left off. Your conversations and settings don't change, and nothing happens during a call.
