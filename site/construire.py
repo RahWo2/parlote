@@ -148,5 +148,5 @@ for l,t in T.items():
 </div>
 </div></main>''',SUIVI)
     for f,k,X in (('privacy.html','conf',legal.P),('terms.html','cond',legal.C)):
-        page(l,f,t[k]+' | Parlote',t[k]+', Parlote',f'''  <div class="titre"><h1>{t[k]}</h1><p>{t['maj']}</p></div>''',f'<main id="contenu" class="papier"><div class="texte">\n{X[l].strip().replace("@@MAIL@@",MAIL).replace("@@SORTIR@@",lire(l)[FR.index("Se déconnecter")])}\n</div></main>',classe='juridique')
+        page(l,f,t[k]+' | Parlote',t[k]+', Parlote',f'''  <div class="titre"><h1>{t[k]}</h1><p>{t['majv' if k=='conf' else 'maj']}</p></div>''',f'<main id="contenu" class="papier"><div class="texte">\n{X[l].strip().replace("@@MAIL@@",MAIL).replace("@@SORTIR@@",lire(l)[FR.index("Se déconnecter")])}\n</div></main>',classe='juridique')
 print('site écrit dans docs/')
